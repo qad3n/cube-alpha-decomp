@@ -3,6 +3,6 @@
 #define CUBE_UI_BUTTON_H
 #include "../include/cube_types.h"
 
-void plasma::Button::vfunc_7(void);
+void __thiscall plasma::Button::vfunc_7(Button *this);
 
 #endif

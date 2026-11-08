@@ -6,24 +6,23 @@
  * RTTI AVButton@plasma@@=plasma::Button (base AVAdaptionWidget@cube@@). Body calls base cube::AdaptionWidget::vfunc_7, rebuilds child list@+0x220, relayouts after onContentResized, filters children +0x38==1 & +0x22c==2. Callers=derived PopUp/ScrollButton vfunc_7. Engine UI, not CRT/STL.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-void plasma::Button::vfunc_7(void)
+void __thiscall plasma::Button::vfunc_7(Button *this)
 
 {
-  int *piVar1;
+  Button *pBVar1;
   undefined4 *puVar2;
   void *pvVar3;
   int iVar4;
-  undefined4 uVar5;
-  int in_ECX;
+  int *piVar5;
   int *piVar6;
-  int *piVar7;
+  Button *pBVar7;
   int *local_2c;
   undefined4 local_28;
   int *local_24;
   undefined4 local_20;
-  int local_1c;
-  int local_18;
-  int local_14;
+  Button *local_1c;
+  Button *local_18;
+  Button *local_14;
   void *local_10;
   undefined1 *puStack_c;
   int local_8;
@@ -32,130 +31,142 @@ void plasma::Button::vfunc_7(void)
   puStack_c = &LAB_006f76e0;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  local_14 = in_ECX;
-  cube::AdaptionWidget::vfunc_7(DAT_0076aa78 ^ (uint)&stack0xfffffffc);
-  puVar2 = *(undefined4 **)(in_ECX + 0x220);
-  piVar1 = (int *)(in_ECX + 0x220);
+  local_14 = this;
+  cube::AdaptionWidget::vfunc_7((AdaptionWidget *)this);
+  puVar2 = *(undefined4 **)(this + 0x220);
+  pBVar1 = this + 0x220;
   pvVar3 = (void *)*puVar2;
   *puVar2 = puVar2;
-  *(int *)(*piVar1 + 4) = *piVar1;
-  *(undefined4 *)(in_ECX + 0x224) = 0;
-  if (pvVar3 != (void *)*piVar1) {
+  *(int *)(*(int *)pBVar1 + 4) = *(int *)pBVar1;
+  *(undefined4 *)(this + 0x224) = 0;
+  if (pvVar3 != *(void **)pBVar1) {
     operator_delete(pvVar3);
   }
-  iVar4 = AdaptionWidget_onContentResized();
-  if ((*(uint *)(*(int *)(in_ECX + 0x148) + 200) >> 4 & 1) != 0) {
-    if (iVar4 == 0) goto LAB_0066580d;
-    iVar4 = AdaptionWidget_onContentResized();
+  pvVar3 = (void *)AdaptionWidget_onContentResized(this);
+  if ((*(uint *)(*(int *)(this + 0x148) + 200) >> 4 & 1) != 0) {
+    if (pvVar3 == (void *)0x0) goto LAB_0066580d;
+    pvVar3 = (void *)AdaptionWidget_onContentResized(pvVar3);
   }
-  if (iVar4 != 0) {
-    tree_clear(&local_24);
+  if (pvVar3 != (void *)0x0) {
+    tree_clear(pvVar3,&local_24);
     local_8._0_1_ = 0;
     local_8._1_3_ = 0;
-    piVar7 = (int *)*local_24;
-    piVar6 = local_24;
-    if (piVar7 != local_24) {
+    piVar6 = (int *)*local_24;
+    piVar5 = local_24;
+    if (piVar6 != local_24) {
       do {
-        if ((*(uint *)(*(int *)(in_ECX + 0x148) + 200) >> 4 & 1) != 0) {
-          tree_clear(&local_2c);
+        if ((*(uint *)(*(int *)(this + 0x148) + 200) >> 4 & 1) != 0) {
+          tree_clear((void *)piVar6[2],&local_2c);
           local_8._0_1_ = 1;
-          piVar7 = (int *)*local_2c;
-          piVar6 = local_2c;
-          if (piVar7 != local_2c) {
+          piVar6 = (int *)*local_2c;
+          piVar5 = local_2c;
+          if (piVar6 != local_2c) {
             do {
-              local_18 = piVar7[2];
-              if ((local_18 == 0) || (*(int *)(local_18 + 0x38) != 1)) {
-                local_18 = 0;
+              local_18 = (Button *)piVar6[2];
+              if ((local_18 == (Button *)0x0) || (*(int *)(local_18 + 0x38) != 1)) {
+                local_18 = (Button *)0x0;
               }
-              if (((local_18 != 0) && (local_18 != local_14)) && (*(int *)(local_18 + 0x22c) == 2))
-              {
-                local_1c = *piVar1;
+              if (((local_18 != (Button *)0x0) && (local_18 != local_14)) &&
+                 (*(int *)(local_18 + 0x22c) == 2)) {
+                local_1c = *(Button **)pBVar1;
                 iVar4 = IntMap_SetScalar(local_1c,*(undefined4 *)(local_1c + 4),&local_18);
-                if (*(int *)(in_ECX + 0x224) == 0x15555554) {
+                if (*(int *)(this + 0x224) == 0x15555554) {
 LAB_00665836:
                   std::_Xlength_error("list<T> too long");
                 }
-                *(int *)(in_ECX + 0x224) = *(int *)(in_ECX + 0x224) + 1;
+                *(int *)(this + 0x224) = *(int *)(this + 0x224) + 1;
                 *(int *)(local_1c + 4) = iVar4;
                 **(int **)(iVar4 + 4) = iVar4;
-                piVar6 = local_2c;
+                piVar5 = local_2c;
               }
-              piVar7 = (int *)*piVar7;
-            } while (piVar7 != piVar6);
+              piVar6 = (int *)*piVar6;
+            } while (piVar6 != piVar5);
           }
-          piVar1 = (int *)*piVar6;
-          *piVar6 = (int)piVar6;
+          piVar6 = (int *)*piVar5;
+          *piVar5 = (int)piVar5;
           local_8 = (uint)local_8._1_3_ << 8;
           local_2c[1] = (int)local_2c;
           local_28 = 0;
-          if (piVar1 == local_2c) {
+          if (piVar6 == local_2c) {
             operator_delete(local_2c);
           }
-          operator_delete(piVar1);
+          operator_delete(piVar6);
         }
-        local_1c = piVar7[2];
-        if ((local_1c == 0) || (*(int *)(local_1c + 0x38) != 1)) {
-          local_1c = 0;
+        local_1c = (Button *)piVar6[2];
+        if ((local_1c == (Button *)0x0) || (*(int *)(local_1c + 0x38) != 1)) {
+          local_1c = (Button *)0x0;
         }
-        if (((local_1c != 0) && (local_1c != in_ECX)) && (*(int *)(local_1c + 0x22c) == 2)) {
-          local_18 = *piVar1;
+        if (((local_1c != (Button *)0x0) && (local_1c != this)) && (*(int *)(local_1c + 0x22c) == 2)
+           ) {
+          local_18 = *(Button **)pBVar1;
           iVar4 = IntMap_SetScalar(local_18,*(undefined4 *)(local_18 + 4),&local_1c);
-          if (*(int *)(in_ECX + 0x224) == 0x15555554) goto LAB_00665836;
-          *(int *)(in_ECX + 0x224) = *(int *)(in_ECX + 0x224) + 1;
+          if (*(int *)(this + 0x224) == 0x15555554) goto LAB_00665836;
+          *(int *)(this + 0x224) = *(int *)(this + 0x224) + 1;
           *(int *)(local_18 + 4) = iVar4;
           **(int **)(iVar4 + 4) = iVar4;
-          piVar6 = local_24;
+          piVar5 = local_24;
         }
-        piVar7 = (int *)*piVar7;
-      } while (piVar7 != piVar6);
+        piVar6 = (int *)*piVar6;
+      } while (piVar6 != piVar5);
     }
-    piVar1 = (int *)*piVar6;
-    *piVar6 = (int)piVar6;
+    piVar6 = (int *)*piVar5;
+    *piVar5 = (int)piVar5;
     local_8 = 0xffffffff;
     local_24[1] = (int)local_24;
     local_20 = 0;
-    if (piVar1 == local_24) {
+    if (piVar6 == local_24) {
       operator_delete(local_24);
     }
-    operator_delete(piVar1);
+    operator_delete(piVar6);
   }
 LAB_0066580d:
-  if (*(char *)(local_14 + 0x15c) != '\0') {
+  pBVar1 = local_14;
+  if (local_14[0x15c] != (Button)0x0) {
+    pvVar3 = *(void **)(local_14 + 0x148);
     if (*(int *)(local_14 + 0x22c) == 0) {
-      iVar4 = local_14 + 0x178;
+      pBVar7 = local_14 + 0x178;
     }
     else {
-      AdaptionWidget_apply_to_attributes(local_14 + 0x1c0,0);
-      uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x1c0);
-      AdaptionWidget_relayout(uVar5);
-      AdaptionWidget_apply_attributes_v2();
-      iVar4 = local_14 + 0x1d8;
+      pBVar7 = local_14 + 0x1c0;
+      AdaptionWidget_apply_to_attributes(pvVar3,pBVar7,0);
+      pvVar3 = *(void **)(pBVar1 + 0x148);
+      iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar7);
+      AdaptionWidget_relayout(pvVar3,iVar4);
+      AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+      pvVar3 = *(void **)(pBVar1 + 0x148);
+      pBVar7 = pBVar1 + 0x1d8;
     }
-    AdaptionWidget_apply_to_attributes(iVar4,0);
-    uVar5 = AdaptionWidget_compute_max_content_width(iVar4);
-    AdaptionWidget_relayout(uVar5);
-    AdaptionWidget_apply_attributes_v2();
-    AdaptionWidget_apply_to_attributes(local_14 + 0x178,0);
-    uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x178);
-    AdaptionWidget_relayout(uVar5);
-    AdaptionWidget_apply_attributes_v2();
-    AdaptionWidget_apply_to_attributes(local_14 + 0x1a8,0);
-    uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x1a8);
-    AdaptionWidget_relayout(uVar5);
-    AdaptionWidget_apply_attributes_v2();
-    if (*(char *)(local_14 + 0x229) != '\0') {
-      AdaptionWidget_apply_to_attributes(local_14 + 0x160,0);
-      uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x160);
-      AdaptionWidget_relayout(uVar5);
-      AdaptionWidget_apply_attributes_v2();
-      AdaptionWidget_apply_to_attributes(local_14 + 0x1d8,0);
-      uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x1d8);
-      AdaptionWidget_relayout(uVar5);
-      AdaptionWidget_apply_attributes_v2();
-      AdaptionWidget_apply_to_attributes(local_14 + 0x208,0);
-      uVar5 = AdaptionWidget_compute_max_content_width(local_14 + 0x208);
-      AdaptionWidget_relayout(uVar5);
-      AdaptionWidget_apply_attributes_v2();
+    AdaptionWidget_apply_to_attributes(pvVar3,pBVar7,0);
+    pvVar3 = *(void **)(pBVar1 + 0x148);
+    iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar7);
+    AdaptionWidget_relayout(pvVar3,iVar4);
+    AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+    AdaptionWidget_apply_to_attributes(*(void **)(pBVar1 + 0x148),pBVar1 + 0x178,0);
+    pvVar3 = *(void **)(pBVar1 + 0x148);
+    iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar1 + 0x178);
+    AdaptionWidget_relayout(pvVar3,iVar4);
+    AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+    AdaptionWidget_apply_to_attributes(*(void **)(pBVar1 + 0x148),pBVar1 + 0x1a8,0);
+    pvVar3 = *(void **)(pBVar1 + 0x148);
+    iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar1 + 0x1a8);
+    AdaptionWidget_relayout(pvVar3,iVar4);
+    AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+    if (pBVar1[0x229] != (Button)0x0) {
+      AdaptionWidget_apply_to_attributes(*(void **)(pBVar1 + 0x148),pBVar1 + 0x160,0);
+      pvVar3 = *(void **)(pBVar1 + 0x148);
+      iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar1 + 0x160);
+      AdaptionWidget_relayout(pvVar3,iVar4);
+      AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+      AdaptionWidget_apply_to_attributes(*(void **)(pBVar1 + 0x148),pBVar1 + 0x1d8,0);
+      pvVar3 = *(void **)(pBVar1 + 0x148);
+      iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar1 + 0x1d8);
+      AdaptionWidget_relayout(pvVar3,iVar4);
+      AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
+      AdaptionWidget_apply_to_attributes(*(void **)(pBVar1 + 0x148),pBVar1 + 0x208,0);
+      pvVar3 = *(void **)(pBVar1 + 0x148);
+      iVar4 = AdaptionWidget_compute_max_content_width(pvVar3,pBVar1 + 0x208);
+      AdaptionWidget_relayout(pvVar3,iVar4);
+      AdaptionWidget_apply_attributes_v2(*(void **)(pBVar1 + 0x148));
     }
   }
   ExceptionList = local_10;

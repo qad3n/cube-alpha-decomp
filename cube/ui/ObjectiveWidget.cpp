@@ -3,10 +3,11 @@
 
 /* cube::ObjectiveWidget::ctor_0 @ 004ce180 */
 
-void cube::ObjectiveWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+ObjectiveWidget * __thiscall
+cube::ObjectiveWidget::ctor_0
+          (ObjectiveWidget *this,undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  undefined4 *in_ECX;
   void *local_28 [4];
   undefined4 local_18;
   uint local_14;
@@ -21,20 +22,20 @@ void cube::ObjectiveWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefin
   local_14 = 7;
   local_18 = 0;
   local_28[0] = (void *)((uint)local_28[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_28,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,local_28);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,local_28);
   if (7 < local_14) {
     operator_delete(local_28[0]);
   }
-  *in_ECX = vftable;
-  in_ECX[9] = vftable;
-  in_ECX[0x58] = 0;
-  in_ECX[0x59] = 0;
-  in_ECX[0x5a] = 0;
-  in_ECX[0x5b] = param_3;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = 0;
+  *(undefined4 *)(this + 0x168) = 0;
+  *(undefined4 *)(this + 0x16c) = param_3;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -42,19 +43,17 @@ void cube::ObjectiveWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefin
 
 /* cube::ObjectiveWidget::vfunc_0 @ 004ce240 */
 
-void cube::ObjectiveWidget::vfunc_0(byte param_1)
+ObjectiveWidget * __thiscall cube::ObjectiveWidget::vfunc_0(ObjectiveWidget *this,byte param_1)
 
 {
-  void *in_ECX;
-  
-  if (*(void **)((int)in_ECX + 0x160) != (void *)0x0) {
-    operator_delete(*(void **)((int)in_ECX + 0x160));
+  if (*(void **)(this + 0x160) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x160));
   }
-  plasma::Widget::ctor_0();
+  plasma::Widget::ctor_0((Widget *)this);
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

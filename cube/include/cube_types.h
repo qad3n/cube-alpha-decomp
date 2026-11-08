@@ -1215,6 +1215,10 @@ enum cube_Creature_offsets
     CUBE_CREATURE_buffListHead = 0x1178,
     /* i32: count of buff nodes */
     CUBE_CREATURE_buffCount = 0x117c,
+    /* i32: hand/stance flag; stat_calcAttackDamage@6202, combat_selectAttackVariant */
+    CUBE_CREATURE_handFlag = 0x070,
+    /* Item[]: equipment array, stride 0x118 (Item struct=0x118 bytes), byte[0]=item category; stat_calcAttackDamage checks slots 0..5 @0x530/0x648/0x760/0x878/0x990/0xaa8 for categories 3..7 (VERIFIED stride) */
+    CUBE_CREATURE_equipment = 0x530,
     /* map: std::map<int,int> ability cooldowns (key=abilityId val=remaining ms); MSVC _Tree; re_findings */
     CUBE_CREATURE_cooldownMap = 0x139c
 };

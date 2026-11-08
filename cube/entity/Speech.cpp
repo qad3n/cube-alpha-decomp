@@ -7,15 +7,13 @@
  */
 /* Global::xml_memoryPool_ctor @ 004d6d10 */
 
-void xml_memoryPool_ctor(void)
+void * __thiscall xml_memoryPool_ctor(void *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = 0;
-  in_ECX[1] = 0;
-  xml_memoryPool_initArena();
-  return;
+  *(undefined4 *)this = 0;
+  *(undefined4 *)((int)this + 4) = 0;
+  xml_memoryPool_initArena(this);
+  return this;
 }
 
 
@@ -27,14 +25,13 @@ void xml_memoryPool_ctor(void)
  */
 /* Global::xml_iterator_notEqual @ 004d6d40 */
 
-uint xml_iterator_notEqual(uint *param_1)
+uint __thiscall xml_iterator_notEqual(void *this,uint *param_1)
 
 {
   uint uVar1;
-  uint *in_ECX;
   
-  uVar1 = *in_ECX;
-  if ((uVar1 == *param_1) && (uVar1 = in_ECX[1], uVar1 == param_1[1])) {
+  uVar1 = *(uint *)this;
+  if ((uVar1 == *param_1) && (uVar1 = *(uint *)((int)this + 4), uVar1 == param_1[1])) {
     return uVar1 & 0xffffff00;
   }
   return CONCAT31((int3)(uVar1 >> 8),1);
@@ -49,12 +46,10 @@ uint xml_iterator_notEqual(uint *param_1)
  */
 /* Global::xml_iterator_isValid @ 004d6d60 */
 
-int xml_iterator_isValid(void)
+int __thiscall xml_iterator_isValid(void *this)
 
 {
-  int *in_ECX;
-  
-  return (*in_ECX != 0) - 1;
+  return (*(int *)this != 0) - 1;
 }
 
 
@@ -66,14 +61,12 @@ int xml_iterator_isValid(void)
  */
 /* Global::xml_iterator_deref_advance @ 004d6d70 */
 
-void xml_iterator_deref_advance(int *param_1)
+void __thiscall xml_iterator_deref_advance(void *this,undefined4 *param_2)
 
 {
-  int *in_ECX;
-  
-  *param_1 = *in_ECX;
-  param_1[1] = in_ECX[1];
-  *in_ECX = *(int *)(*in_ECX + 0x18);
+  *param_2 = *(undefined4 *)this;
+  param_2[1] = *(undefined4 *)((int)this + 4);
+  *(undefined4 *)this = *(undefined4 *)(*(int *)this + 0x18);
   return;
 }
 
@@ -86,22 +79,21 @@ void xml_iterator_deref_advance(int *param_1)
  */
 /* Global::xml_node_findChildByName @ 004d7020 */
 
-void xml_node_findChildByName(int *param_1,ushort *param_2)
+void __thiscall xml_node_findChildByName(void *this,int *param_1,ushort *param_2)
 
 {
   ushort uVar1;
   int iVar2;
   ushort *puVar3;
   uint uVar4;
-  int *in_ECX;
   ushort *puVar5;
   bool bVar6;
   
-  if (*in_ECX == 0) {
+  if (*(int *)this == 0) {
     *param_1 = 0;
     return;
   }
-  iVar2 = *(int *)(*in_ECX + 0x1c);
+  iVar2 = *(int *)(*(int *)this + 0x1c);
   do {
     if (iVar2 == 0) {
       *param_1 = 0;
@@ -145,13 +137,12 @@ LAB_004d707b:
  */
 /* Global::xml_node_firstChild @ 004d70a0 */
 
-void xml_node_firstChild(undefined4 *param_1)
+void __thiscall xml_node_firstChild(void *this,undefined4 *param_1)
 
 {
   int iVar1;
-  int *in_ECX;
   
-  iVar1 = *in_ECX;
+  iVar1 = *(int *)this;
   if (iVar1 != 0) {
     *param_1 = *(undefined4 *)(iVar1 + 0x10);
     param_1[1] = iVar1;
@@ -171,22 +162,21 @@ void xml_node_firstChild(undefined4 *param_1)
  */
 /* Global::xml_node_findAttributeByName @ 004d70d0 */
 
-void xml_node_findAttributeByName(int *param_1,ushort *param_2)
+void __thiscall xml_node_findAttributeByName(void *this,int *param_1,ushort *param_2)
 
 {
   ushort uVar1;
   int iVar2;
   ushort *puVar3;
   uint uVar4;
-  int *in_ECX;
   ushort *puVar5;
   bool bVar6;
   
-  if (*in_ECX == 0) {
+  if (*(int *)this == 0) {
     *param_1 = 0;
     return;
   }
-  iVar2 = *(int *)(*in_ECX + 0x10);
+  iVar2 = *(int *)(*(int *)this + 0x10);
   do {
     if (iVar2 == 0) {
       *param_1 = 0;
@@ -230,14 +220,14 @@ LAB_004d712b:
  */
 /* Global::xml_document_firstElementNode @ 004d7150 */
 
-undefined ** xml_document_firstElementNode(void)
+undefined ** __thiscall xml_document_firstElementNode(void *this)
 
 {
   uint *puVar1;
-  int *in_ECX;
   
-  if (*in_ECX != 0) {
-    for (puVar1 = *(uint **)(*in_ECX + 0x10); puVar1 != (uint *)0x0; puVar1 = (uint *)puVar1[6]) {
+  if (*(int *)this != 0) {
+    for (puVar1 = *(uint **)(*(int *)this + 0x10); puVar1 != (uint *)0x0; puVar1 = (uint *)puVar1[6]
+        ) {
       if ((puVar1[3] != 0) && (((*puVar1 & 7) == 3 || ((*puVar1 & 7) == 4)))) {
         return (undefined **)puVar1[3];
       }
@@ -255,18 +245,17 @@ undefined ** xml_document_firstElementNode(void)
  */
 /* Global::xml_memoryPool_initArena @ 004d72f0 */
 
-void xml_memoryPool_initArena(void)
+void __thiscall xml_memoryPool_initArena(void *this)
 
 {
   int iVar1;
   undefined4 uVar2;
-  int *in_ECX;
   uint *puVar3;
   undefined4 *puVar4;
   undefined4 *puVar5;
   
-  xml_memoryPool_freeAll();
-  puVar5 = (undefined4 *)((int)in_ECX + 0x27U & 0xffffffe0);
+  xml_memoryPool_freeAll(this);
+  puVar5 = (undefined4 *)((int)this + 0x27U & 0xffffffe0);
   if (puVar5 != (undefined4 *)0x0) {
     *puVar5 = 0;
     puVar5[1] = 0;
@@ -293,9 +282,9 @@ void xml_memoryPool_initArena(void)
     puVar5[0xf] = 0;
     puVar5[0x10] = 0;
   }
-  *in_ECX = (int)puVar3;
+  *(uint **)this = puVar3;
   puVar3[5] = (uint)puVar3;
-  iVar1 = *in_ECX;
+  iVar1 = *(int *)this;
   uVar2 = puVar5[4];
   puVar4 = (undefined4 *)(iVar1 + 0x20);
   *puVar4 = puVar5;
@@ -313,20 +302,19 @@ void xml_memoryPool_initArena(void)
  */
 /* Global::xml_memoryPool_freeAll @ 004d77d0 */
 
-void xml_memoryPool_freeAll(void)
+void __thiscall xml_memoryPool_freeAll(void *this)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  int *in_ECX;
   undefined4 *puVar3;
   
-  if (in_ECX[1] != 0) {
-    (*(code *)PTR_free_007663b0)(in_ECX[1]);
-    in_ECX[1] = 0;
+  if (*(int *)((int)this + 4) != 0) {
+    (*(code *)PTR_free_007663b0)(*(int *)((int)this + 4));
+    *(undefined4 *)((int)this + 4) = 0;
   }
-  if ((uint *)*in_ECX != (uint *)0x0) {
-    puVar3 = (undefined4 *)(*(uint *)*in_ECX & 0xffffffe0);
+  if (*(uint **)this != (uint *)0x0) {
+    puVar3 = (undefined4 *)(**(uint **)this & 0xffffffe0);
     iVar2 = puVar3[3];
     while (iVar2 != 0) {
       puVar1 = (undefined4 *)(iVar2 + 4);
@@ -337,7 +325,7 @@ void xml_memoryPool_freeAll(void)
     puVar3[3] = 0;
     puVar3[5] = 0;
     puVar3[4] = 0;
-    *in_ECX = 0;
+    *(undefined4 *)this = 0;
   }
   return;
 }
@@ -351,16 +339,15 @@ void xml_memoryPool_freeAll(void)
  */
 /* Global::xml_node_ctor_setParent @ 004d7840 */
 
-void xml_node_ctor_setParent(undefined4 *param_1)
+undefined4 * __thiscall xml_node_ctor_setParent(void *this,undefined4 *param_1)
 
 {
   undefined4 uVar1;
-  undefined4 *in_ECX;
   
-  uVar1 = *in_ECX;
+  uVar1 = *(undefined4 *)this;
   *param_1 = 0;
   param_1[1] = uVar1;
-  return;
+  return param_1;
 }
 
 
@@ -372,13 +359,11 @@ void xml_node_ctor_setParent(undefined4 *param_1)
  */
 /* Global::xml_document_firstNode @ 004d7860 */
 
-void xml_document_firstNode(undefined4 *param_1)
+void __thiscall xml_document_firstNode(void *this,undefined4 *param_1)
 
 {
-  int *in_ECX;
-  
-  if (*in_ECX != 0) {
-    *param_1 = *(undefined4 *)(*in_ECX + 0x10);
+  if (*(int *)this != 0) {
+    *param_1 = *(undefined4 *)(*(int *)this + 0x10);
     return;
   }
   *param_1 = 0;
@@ -394,8 +379,9 @@ void xml_document_firstNode(undefined4 *param_1)
  */
 /* Global::xml_document_parseWithEncoding @ 004d7b00 */
 
-void xml_document_parseWithEncoding(undefined8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+undefined8 * __thiscall
+xml_document_parseWithEncoding(void *this,undefined8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,
+            undefined4 param_5)
 
 {
   undefined8 uVar1;
@@ -404,10 +390,9 @@ void xml_document_parseWithEncoding(undefined8 *param_1,int param_2,undefined4 p
   undefined4 uVar4;
   char cVar5;
   undefined8 *puVar6;
-  undefined4 *in_ECX;
   undefined1 local_10 [12];
   
-  xml_memoryPool_initArena();
+  xml_memoryPool_initArena(this);
   uVar4 = param_3;
   iVar2 = param_2;
   param_5 = xml_detectEncoding(param_5,param_2,param_3);
@@ -418,16 +403,16 @@ void xml_document_parseWithEncoding(undefined8 *param_1,int param_2,undefined4 p
   if (cVar5 == '\0') {
     *param_1 = 3;
     *(undefined4 *)(param_1 + 1) = 0;
-    return;
+    return param_1;
   }
-  puVar6 = (undefined8 *)xml_parse_setjmpWrapper(local_10,param_2,param_3,*in_ECX,param_4);
+  puVar6 = (undefined8 *)xml_parse_setjmpWrapper(local_10,param_2,param_3,*(undefined4 *)this,param_4);
   uVar1 = *puVar6;
   if (iVar3 != iVar2) {
-    in_ECX[1] = iVar3;
+    *(int *)((int)this + 4) = iVar3;
   }
   *param_1 = uVar1;
   *(undefined4 *)(param_1 + 1) = param_5;
-  return;
+  return param_1;
 }
 
 
@@ -439,13 +424,13 @@ void xml_document_parseWithEncoding(undefined8 *param_1,int param_2,undefined4 p
  */
 /* Global::xml_document_root @ 004d7bc0 */
 
-undefined ** xml_document_root(void)
+undefined ** __thiscall xml_document_root(void *this)
 
 {
   undefined **ppuVar1;
-  int *in_ECX;
   
-  if ((*in_ECX == 0) || (ppuVar1 = *(undefined ***)(*in_ECX + 8), ppuVar1 == (undefined **)0x0)) {
+  if ((*(int *)this == 0) ||
+     (ppuVar1 = *(undefined ***)(*(int *)this + 8), ppuVar1 == (undefined **)0x0)) {
     ppuVar1 = &PTR_006fccac;
   }
   return ppuVar1;
@@ -460,53 +445,54 @@ undefined ** xml_document_root(void)
  */
 /* Global::xml_parse_setjmpWrapper @ 004d8410 */
 
-void xml_parse_setjmpWrapper(undefined8 *param_1,int param_2,int param_3,int param_4,undefined4 param_5)
+undefined8
+xml_parse_setjmpWrapper(undefined8 *param_1,ushort *param_2,int param_3,undefined4 *param_4,uint param_5)
 
 {
-  short sVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  undefined8 uVar6;
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  undefined4 local_54;
+  undefined4 local_50;
   undefined1 local_4c [64];
   int local_c;
   uint local_8;
   
   local_8 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
-  *(int *)(param_4 + 0x28) = param_2;
+  param_4[10] = param_2;
   if (param_3 == 0) {
-    uVar6 = 0;
+    uVar4 = 0;
   }
   else {
-    uVar2 = *(undefined4 *)(param_4 + 0x20);
-    uVar3 = *(undefined4 *)(param_4 + 0x24);
+    local_54 = param_4[8];
+    local_50 = param_4[9];
     local_c = 0;
-    sVar1 = *(short *)(param_2 + -2 + param_3 * 2);
-    *(undefined2 *)(param_2 + -2 + param_3 * 2) = 0;
-    iVar4 = setjmp3(local_4c,0);
-    if (iVar4 == 0) {
-      xml_parseNodeTree(param_2,param_4,param_5,sVar1);
+    uVar1 = param_2[param_3 + -1];
+    param_2[param_3 + -1] = 0;
+    iVar2 = setjmp3(local_4c,0);
+    if (iVar2 == 0) {
+      xml_parseNodeTree(&local_54,param_2,param_4,param_5,(uint)uVar1);
     }
     if (local_c == 0) {
-      iVar5 = 0;
+      iVar3 = 0;
     }
     else {
-      iVar5 = local_c - param_2 >> 1;
+      iVar3 = local_c - (int)param_2 >> 1;
     }
-    *(undefined4 *)(param_4 + 0x20) = uVar2;
-    *(undefined4 *)(param_4 + 0x24) = uVar3;
-    if ((iVar4 == 0) && (sVar1 == 0x3c)) {
-      uVar6 = CONCAT44(param_3,5);
+    param_4[8] = local_54;
+    param_4[9] = local_50;
+    if ((iVar2 == 0) && (uVar1 == 0x3c)) {
+      uVar4 = CONCAT44(param_3,5);
     }
     else {
-      uVar6 = CONCAT44(iVar5,iVar4);
+      uVar4 = CONCAT44(iVar3,iVar2);
     }
   }
-  *param_1 = uVar6;
+  *param_1 = uVar4;
   *(undefined4 *)(param_1 + 1) = 0;
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar4 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar4;
 }
 
 
@@ -518,7 +504,7 @@ void xml_parse_setjmpWrapper(undefined8 *param_1,int param_2,int param_3,int par
  */
 /* Global::QuestText_copyTree_b @ 004e03c0 */
 
-void QuestText_copyTree_b(int *srcRoot,undefined4 param_2)
+void __thiscall QuestText_copyTree_b(void *this,int *srcRoot,undefined4 param_2)
 
 {
   char cVar1;
@@ -527,18 +513,17 @@ void QuestText_copyTree_b(int *srcRoot,undefined4 param_2)
   int *child;
   int parent;
   int *leaf;
-  undefined4 uVar7;
-  int *in_ECX;
+  undefined4 *puVar7;
   
-  dstNode = *in_ECX;
-  uVar7 = rbtree_copyTreeNode_b(*(undefined4 *)(*srcRoot + 4),dstNode,param_2);
-  *(undefined4 *)(dstNode + 4) = uVar7;
-  root = (int *)*in_ECX;
-  in_ECX[1] = srcRoot[1];
+  dstNode = *(int *)this;
+  puVar7 = rbtree_copyTreeNode_b(this,*(undefined4 **)(*srcRoot + 4),dstNode,param_2);
+  *(undefined4 **)(dstNode + 4) = puVar7;
+  root = *(int **)this;
+  *(int *)((int)this + 4) = srcRoot[1];
   child = (int *)root[1];
   if (*(char *)((int)child + 0xd) != '\0') {
     *root = (int)root;
-    *(int *)(*in_ECX + 8) = *in_ECX;
+    *(int *)(*(int *)this + 8) = *(int *)this;
     return;
   }
   cVar1 = *(char *)(*child + 0xd);
@@ -549,7 +534,7 @@ void QuestText_copyTree_b(int *srcRoot,undefined4 param_2)
     leaf = (int *)*leaf;
   }
   *root = (int)child;
-  dstNode = *(int *)(*in_ECX + 4);
+  dstNode = *(int *)(*(int *)this + 4);
   parent = *(int *)(dstNode + 8);
   cVar1 = *(char *)(parent + 0xd);
   while (cVar1 == '\0') {
@@ -557,7 +542,7 @@ void QuestText_copyTree_b(int *srcRoot,undefined4 param_2)
     dstNode = parent;
     parent = *(int *)(parent + 8);
   }
-  *(int *)(*in_ECX + 8) = dstNode;
+  *(int *)(*(int *)this + 8) = dstNode;
   return;
 }
 
@@ -570,15 +555,14 @@ void QuestText_copyTree_b(int *srcRoot,undefined4 param_2)
  */
 /* Global::std_list_resize_insert @ 004e16b0 */
 
-void std_list_resize_insert(undefined4 *param_1,undefined4 *param_2)
+void __thiscall std_list_resize_insert(void *this,undefined4 *param_1,undefined4 *param_2)
 
 {
   int iVar1;
   int iVar2;
-  int *in_ECX;
   int *piVar3;
   uint uStack_28;
-  undefined1 local_18 [4];
+  void *local_18;
   undefined1 *local_14;
   void *local_10;
   undefined1 *puStack_c;
@@ -589,26 +573,27 @@ void std_list_resize_insert(undefined4 *param_1,undefined4 *param_2)
   uStack_28 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   local_14 = (undefined1 *)&uStack_28;
   ExceptionList = &local_10;
-  piVar3 = (int *)*in_ECX;
+  piVar3 = *(int **)this;
   local_8 = 0;
+  local_18 = this;
   for (; piVar3 = (int *)*piVar3, param_1 != param_2; param_1 = (undefined4 *)*param_1) {
-    if (piVar3 == (int *)*in_ECX) goto LAB_004e1715;
+    if (piVar3 == *(int **)this) goto LAB_004e1715;
     if (piVar3 + 2 != param_1 + 2) {
-      u16string_replaceRange(param_1 + 2,0,0xffffffff);
+      u16string_replaceRange(piVar3 + 2,param_1 + 2,0,0xffffffff);
     }
   }
 LAB_004e176e:
-  std_list_erase_range(local_18,piVar3,*in_ECX);
+  std_list_erase_range(this,&local_18,piVar3,*(int **)this);
   ExceptionList = local_10;
   return;
 LAB_004e1715:
   for (; param_1 != param_2; param_1 = (undefined4 *)*param_1) {
-    iVar1 = *in_ECX;
+    iVar1 = *(int *)this;
     iVar2 = map_insertVal_strKey(iVar1,*(undefined4 *)(iVar1 + 4),param_1 + 2);
-    if (in_ECX[1] == 0x7fffffe) {
+    if (*(int *)((int)this + 4) == 0x7fffffe) {
       std::_Xlength_error("list<T> too long");
     }
-    in_ECX[1] = in_ECX[1] + 1;
+    *(int *)((int)this + 4) = *(int *)((int)this + 4) + 1;
     *(int *)(iVar1 + 4) = iVar2;
     **(int **)(iVar2 + 4) = iVar2;
   }
@@ -629,62 +614,104 @@ LAB_004e1715:
  * Speech ctor at 0x4e2b10 (ctor_0). Belongs in a cube::Speech unit, not crt_stl.cpp; kept here
  * pending a reclassified regen. Provenance: scratchpad/re_findings.md, scratchpad/loc/. */
 
-void cube::Speech::ctor_1(void)
+void __thiscall
+cube::Speech::ctor_1
+          (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this)
 
 {
   short sVar1;
-  undefined4 ****ppppuVar2;
-  undefined1 uVar3;
-  char cVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  short *psVar7;
-  int iVar8;
-  undefined4 ****ppppuVar9;
-  basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *pbVar10;
-  undefined4 *puVar11;
-  undefined4 *in_ECX;
-  short *psVar12;
-  uint uVar13;
+  undefined1 uVar2;
+  char cVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  uint *puVar6;
+  uint uVar7;
+  void *pvVar8;
+  undefined **ppuVar9;
+  void *this_00;
+  void *this_01;
+  int iVar10;
+  void *this_02;
+  undefined4 *****pppppuVar11;
+  int *this_03;
+  void *this_04;
+  void *this_05;
+  void *this_06;
+  void *this_07;
+  basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *pbVar12;
+  undefined4 *puVar13;
+  QuestText *pQVar14;
+  void *this_08;
+  void *this_09;
+  void *this_10;
+  void *this_11;
+  void *this_12;
+  void *this_13;
+  void *this_14;
+  void *this_15;
+  void *this_16;
+  void *this_17;
+  void *this_18;
+  void *this_19;
+  undefined **ppuVar15;
+  uint uVar16;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *pbVar17;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *pbVar18;
+  undefined8 uVar19;
   uint local_2c0;
-  undefined1 *puStack_2bc;
-  void *pvStack_2b8;
-  undefined4 ****ppppuStack_2b4;
+  ushort *puVar20;
+  wchar_t *pwVar21;
   int iStack_28c;
   undefined **local_288 [3];
   int iStack_27c;
   undefined *local_278;
   undefined **local_270 [2];
   basic_iostream<wchar_t,std::char_traits<wchar_t>_> local_268 [72];
-  basic_ios<wchar_t,std::char_traits<wchar_t>_> local_220 [132];
+  basic_ios<wchar_t,std::char_traits<wchar_t>_> local_220 [72];
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_1d8;
+  int local_1d4;
+  undefined4 local_1d0 [2];
+  int local_1c8 [2];
+  int local_1c0;
+  undefined4 local_1bc [2];
+  int local_1b4;
+  undefined4 local_1b0 [2];
+  int local_1a8;
+  int local_1a4;
+  int local_1a0;
   uint local_19c;
-  undefined4 *local_198;
-  undefined4 *local_18c;
-  undefined4 *local_188;
-  undefined4 *local_184;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_198;
+  Database local_194 [8];
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_18c;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_188;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_184;
   uint local_180;
   void *local_17c;
   void *local_178;
   undefined4 local_174;
   undefined4 local_170;
-  undefined4 *local_16c;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_16c;
+  undefined4 local_168 [2];
+  undefined4 local_160 [2];
   basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *local_158;
   int local_154;
   int local_150;
-  undefined4 ****local_14c;
+  undefined4 *local_14c;
   int local_148;
   undefined4 local_144;
-  undefined4 *local_140;
-  undefined4 *local_134;
-  undefined1 local_68 [12];
-  void *local_5c;
-  undefined4 local_4c;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_140;
+  undefined4 local_13c [2];
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_134;
+  undefined1 local_130 [200];
+  undefined8 local_68;
+  void *local_5c [4];
+  uint local_4c;
   uint local_48;
   void *local_44 [4];
   int local_34;
   uint local_30;
   undefined4 ****local_2c [4];
-  int local_1c;
+  uint local_1c;
   uint local_18;
   uint local_14;
   void *local_10;
@@ -696,82 +723,83 @@ void cube::Speech::ctor_1(void)
   local_10 = ExceptionList;
   local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  uVar13 = 0;
+  uVar16 = 0;
   local_180 = 0;
-  *in_ECX = cube::Speech::vftable;
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  local_140 = in_ECX;
-  uVar5 = node_alloc();
-  in_ECX[1] = uVar5;
-  puVar11 = in_ECX + 3;
+  *(undefined ***)this = cube::Speech::vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  local_1d8 = this;
+  local_140 = this;
+  uVar4 = node_alloc();
+  *(undefined4 *)(this + 4) = uVar4;
+  pbVar18 = this + 0xc;
   local_8 = 0;
-  *puVar11 = 0;
-  in_ECX[4] = 0;
-  local_198 = puVar11;
-  uVar5 = object_alloc();
-  *puVar11 = uVar5;
-  puVar11 = in_ECX + 5;
+  *(undefined4 *)pbVar18 = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  local_198 = pbVar18;
+  uVar4 = object_alloc();
+  *(undefined4 *)pbVar18 = uVar4;
+  pbVar18 = this + 0x14;
   local_8._0_1_ = 1;
-  *puVar11 = 0;
-  in_ECX[6] = 0;
-  local_184 = puVar11;
-  uVar5 = object_alloc();
-  *puVar11 = uVar5;
-  puVar11 = in_ECX + 7;
+  *(undefined4 *)pbVar18 = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  local_184 = pbVar18;
+  uVar4 = object_alloc();
+  *(undefined4 *)pbVar18 = uVar4;
+  pbVar18 = this + 0x1c;
   local_8._0_1_ = 2;
-  *puVar11 = 0;
-  in_ECX[8] = 0;
-  local_18c = puVar11;
-  uVar5 = object_alloc();
-  *puVar11 = uVar5;
-  puVar11 = in_ECX + 9;
+  *(undefined4 *)pbVar18 = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  local_18c = pbVar18;
+  uVar4 = object_alloc();
+  *(undefined4 *)pbVar18 = uVar4;
+  pbVar18 = this + 0x24;
   local_8._0_1_ = 3;
-  *puVar11 = 0;
-  in_ECX[10] = 0;
-  local_188 = puVar11;
-  uVar5 = object_alloc();
-  *puVar11 = uVar5;
+  *(undefined4 *)pbVar18 = 0;
+  *(undefined4 *)(this + 0x28) = 0;
+  local_188 = pbVar18;
+  uVar4 = object_alloc();
+  *(undefined4 *)pbVar18 = uVar4;
   local_8._0_1_ = 4;
-  in_ECX[0xb] = 0;
-  in_ECX[0xc] = 0;
-  uVar5 = object_alloc();
-  in_ECX[0xb] = uVar5;
-  puVar11 = in_ECX + 0xd;
+  *(undefined4 *)(this + 0x2c) = 0;
+  *(undefined4 *)(this + 0x30) = 0;
+  uVar4 = object_alloc();
+  *(undefined4 *)(this + 0x2c) = uVar4;
+  pbVar18 = this + 0x34;
   local_8._0_1_ = 5;
-  *puVar11 = 0;
-  in_ECX[0xe] = 0;
-  local_16c = puVar11;
-  uVar5 = object_alloc();
-  *puVar11 = uVar5;
+  *(undefined4 *)pbVar18 = 0;
+  *(undefined4 *)(this + 0x38) = 0;
+  local_16c = pbVar18;
+  uVar4 = object_alloc();
+  pbVar17 = local_140;
+  *(undefined4 *)pbVar18 = uVar4;
   local_8._0_1_ = 6;
-  local_134 = local_140 + 0xf;
-  *local_134 = 0;
-  local_140[0x10] = 0;
-  uVar5 = std_list_alloc_sentinel_0x2c();
-  local_140[0xf] = uVar5;
+  local_134 = local_140 + 0x3c;
+  *(undefined4 *)local_134 = 0;
+  *(undefined4 *)(local_140 + 0x40) = 0;
+  uVar4 = std_list_alloc_sentinel_0x2c();
+  *(undefined4 *)(pbVar17 + 0x3c) = uVar4;
   local_8._0_1_ = 7;
-  local_140[0x11] = 0;
-  local_140[0x12] = 0;
-  uVar5 = std_list_alloc_sentinel_0x2c();
-  local_140[0x11] = uVar5;
+  *(undefined4 *)(pbVar17 + 0x44) = 0;
+  *(undefined4 *)(pbVar17 + 0x48) = 0;
+  uVar4 = std_list_alloc_sentinel_0x2c();
+  *(undefined4 *)(pbVar17 + 0x44) = uVar4;
   local_8._0_1_ = 8;
-  local_140[0x13] = 0;
-  local_140[0x14] = 0;
-  uVar5 = std_list_alloc_sentinel_0x2c();
-  local_140[0x13] = uVar5;
+  *(undefined4 *)(pbVar17 + 0x4c) = 0;
+  *(undefined4 *)(pbVar17 + 0x50) = 0;
+  uVar4 = std_list_alloc_sentinel_0x2c();
+  *(undefined4 *)(pbVar17 + 0x4c) = uVar4;
   local_8._0_1_ = 9;
-  xml_memoryPool_ctor();
+  xml_memoryPool_ctor(local_130);
   local_8._0_1_ = 10;
-  cube::Database::ctor_1();
+  cube::Database::ctor_1(local_194);
   local_8._0_1_ = 0xb;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffffff00);
-  ppppuStack_2b4 = (undefined4 ****)0x4e1af0;
-  string_assignPtrLen();
+  string_assignPtrLen(local_2c,"data4.db",8);
   local_8._0_1_ = 0xc;
-  db_openBlobStore();
+  db_openBlobStore(local_194,local_2c);
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
@@ -783,144 +811,163 @@ void cube::Speech::ctor_1(void)
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffffff00);
-  ppppuStack_2b4 = (undefined4 ****)0x4e1b61;
-  string_assignPtrLen();
+  string_assignPtrLen(local_2c,"dict_en.xml",0xb);
   local_8._0_1_ = 0xe;
-  ppppuStack_2b4 = (undefined4 ****)0x4e1b7b;
-  db_getBlobInto();
+  db_getBlobInto(local_194,local_2c,&local_17c);
   local_8 = CONCAT31(local_8._1_3_,0xd);
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
-  blob_deobfuscate();
+  blob_deobfuscate(&local_17c);
   if (0 < (int)local_178 - (int)local_17c) {
     local_144 = 0;
-    pvStack_2b8 = local_17c;
+    pvVar8 = local_17c;
     if (local_17c == local_178) {
-      pvStack_2b8 = (void *)0x0;
+      pvVar8 = (void *)0x0;
     }
-    puStack_2bc = local_68;
     local_2c0 = 0x4e1bdb;
-    ppppuStack_2b4 = (undefined4 ****)((int)local_178 - (int)local_17c);
-    piVar6 = (int *)xml_document_parseWithEncoding();
-    if (*piVar6 == 0) {
-      xml_document_firstNode();
-      xml_node_firstChild();
-      xml_node_ctor_setParent();
-      cVar4 = xml_iterator_notEqual();
-      while (cVar4 != '\0') {
-        noop();
-        psVar7 = (short *)xml_document_root();
+    piVar5 = (int *)xml_document_parseWithEncoding(local_130,&local_68,(int)pvVar8,(int)local_178 - (int)local_17c,
+                                 0x74,0);
+    if (*piVar5 == 0) {
+      xml_document_firstNode(local_130,&local_144);
+      xml_node_firstChild(&local_144,local_13c);
+      puVar6 = (uint *)xml_node_ctor_setParent(&local_144,local_1bc);
+      uVar7 = xml_iterator_notEqual(local_13c,puVar6);
+      cVar3 = (char)uVar7;
+      while (cVar3 != '\0') {
+        pvVar8 = (void *)noop();
+        ppuVar9 = xml_document_root(pvVar8);
         local_48 = 7;
         local_4c = 0;
-        local_5c = (void *)((uint)local_5c & 0xffff0000);
-        sVar1 = *psVar7;
-        while (sVar1 != 0) {
-          sVar1 = *psVar7;
-          psVar7 = psVar7 + 1;
+        local_5c[0] = (void *)((uint)local_5c[0] & 0xffff0000);
+        if (*(short *)ppuVar9 == 0) {
+          uVar7 = 0;
         }
-        ppppuStack_2b4 = (undefined4 ****)0x4e1c7f;
-        u16string_assignPtrLen();
+        else {
+          ppuVar15 = ppuVar9;
+          do {
+            sVar1 = *(short *)ppuVar15;
+            ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+          } while (sVar1 != 0);
+          uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+        }
+        u16string_assignPtrLen(local_5c,ppuVar9,uVar7);
+        puVar20 = (ushort *)&DAT_00703b8c;
+        piVar5 = &local_1b4;
         local_8._0_1_ = 0xf;
-        ppppuStack_2b4 = (undefined4 ****)0x4e1c9a;
-        noop();
-        ppppuStack_2b4 = (undefined4 ****)0x4e1ca1;
-        xml_node_findChildByName();
-        psVar7 = (short *)xml_document_root();
+        pvVar8 = (void *)noop();
+        xml_node_findChildByName(pvVar8,piVar5,puVar20);
+        ppuVar9 = xml_document_root(this_00);
         local_30 = 7;
         local_34 = 0;
         local_44[0] = (void *)((uint)local_44[0] & 0xffff0000);
-        sVar1 = *psVar7;
-        while (sVar1 != 0) {
-          sVar1 = *psVar7;
-          psVar7 = psVar7 + 1;
+        if (*(short *)ppuVar9 == 0) {
+          uVar7 = 0;
         }
-        ppppuStack_2b4 = (undefined4 ****)0x4e1ce9;
-        u16string_assignPtrLen();
+        else {
+          ppuVar15 = ppuVar9;
+          do {
+            sVar1 = *(short *)ppuVar15;
+            ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+          } while (sVar1 != 0);
+          uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+        }
+        u16string_assignPtrLen(local_44,ppuVar9,uVar7);
         local_8._0_1_ = 0x10;
-        uVar3 = (undefined1)local_8;
+        uVar2 = (undefined1)local_8;
         local_8._0_1_ = 0x10;
+        pbVar17 = local_140;
         if (local_34 != 0) {
-          ppppuStack_2b4 = (undefined4 ****)local_4c;
-          pvStack_2b8 = (void *)0x0;
-          puStack_2bc = (undefined1 *)0x4e1d0b;
-          local_154 = u16string_compare();
+          uVar19 = u16string_compare(local_5c,0,local_4c,(ushort *)L"name",4);
+          local_154 = (int)uVar19;
           if (local_154 == 0) {
             local_150 = local_154;
             local_154 = object_alloc();
             local_8._0_1_ = 0x11;
-            local_14c = (undefined4 ****)0x0;
+            local_14c = (undefined4 *)0x0;
             local_148 = 0;
-            ppppuStack_2b4 = (undefined4 ****)0x4e1d57;
-            local_14c = (undefined4 ****)list_allocNode32();
+            local_14c = (undefined4 *)list_allocNode32();
+            puVar13 = local_168;
             local_8 = CONCAT31(local_8._1_3_,0x12);
-            noop();
-            xml_node_firstChild();
-            noop();
-            xml_node_ctor_setParent();
-            cVar4 = xml_iterator_notEqual();
-            while (cVar4 != '\0') {
-              noop();
-              iVar8 = xml_document_root();
-              if (iVar8 != 0) {
-                noop();
-                iVar8 = xml_document_firstElementNode();
-                if (iVar8 != 0) {
-                  noop();
-                  xml_document_root();
-                  u16string_assignCStr();
+            pvVar8 = (void *)noop();
+            xml_node_firstChild(pvVar8,puVar13);
+            puVar13 = local_1b0;
+            pvVar8 = (void *)noop();
+            puVar6 = (uint *)xml_node_ctor_setParent(pvVar8,puVar13);
+            uVar7 = xml_iterator_notEqual(local_168,puVar6);
+            cVar3 = (char)uVar7;
+            while (cVar3 != '\0') {
+              pvVar8 = (void *)noop();
+              ppuVar9 = xml_document_root(pvVar8);
+              if (ppuVar9 != (undefined **)0x0) {
+                pvVar8 = (void *)noop();
+                ppuVar9 = xml_document_firstElementNode(pvVar8);
+                if (ppuVar9 != (undefined **)0x0) {
+                  pvVar8 = (void *)noop();
+                  ppuVar9 = xml_document_root(pvVar8);
+                  u16string_assignCStr(local_2c,(short *)ppuVar9);
                   local_8._0_1_ = 0x13;
-                  noop();
-                  psVar7 = (short *)xml_document_firstElementNode();
-                  rbtree_eraseByStringKey();
-                  sVar1 = *psVar7;
-                  while (sVar1 != 0) {
-                    sVar1 = *psVar7;
-                    psVar7 = psVar7 + 1;
+                  pvVar8 = (void *)noop();
+                  ppuVar9 = xml_document_firstElementNode(pvVar8);
+                  pvVar8 = (void *)rbtree_eraseByStringKey(&local_154,local_2c);
+                  if (*(short *)ppuVar9 == 0) {
+                    uVar7 = 0;
                   }
-                  ppppuStack_2b4 = (undefined4 ****)0x4e1e4f;
-                  u16string_assignPtrLen();
+                  else {
+                    ppuVar15 = ppuVar9;
+                    do {
+                      sVar1 = *(short *)ppuVar15;
+                      ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+                    } while (sVar1 != 0);
+                    uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+                  }
+                  u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
                   local_8 = CONCAT31(local_8._1_3_,0x12);
                   if (7 < local_18) {
                     operator_delete(local_2c[0]);
                   }
                 }
               }
-              ppppuStack_2b4 = (undefined4 ****)0x4e1e78;
-              xml_iterator_deref_advance();
-              noop();
-              xml_node_ctor_setParent();
-              cVar4 = xml_iterator_notEqual();
+              xml_iterator_deref_advance(local_168);
+              puVar13 = local_1b0;
+              pvVar8 = (void *)noop();
+              puVar6 = (uint *)xml_node_ctor_setParent(pvVar8,puVar13);
+              uVar7 = xml_iterator_notEqual(local_168,puVar6);
+              cVar3 = (char)uVar7;
             }
-            ppppuStack_2b4 = (undefined4 ****)0x4e1ebc;
-            noop();
-            ppppuStack_2b4 = (undefined4 *****)0x4e1ec3;
-            xml_node_findChildByName();
-            iVar8 = xml_iterator_isValid();
-            if (iVar8 != -1) {
-              ppppuStack_2b4 = (undefined4 ****)0x4e1eea;
-              noop();
-              ppppuStack_2b4 = (undefined4 ****)0x4e1ef1;
-              xml_node_findChildByName();
-              psVar7 = (short *)xml_document_root();
+            pwVar21 = L"tags";
+            piVar5 = local_1c8;
+            pvVar8 = (void *)noop();
+            xml_node_findChildByName(pvVar8,piVar5,(ushort *)pwVar21);
+            iVar10 = xml_iterator_isValid(this_01);
+            if (iVar10 != -1) {
+              pwVar21 = L"tags";
+              piVar5 = &local_1d4;
+              pvVar8 = (void *)noop();
+              xml_node_findChildByName(pvVar8,piVar5,(ushort *)pwVar21);
+              ppuVar9 = xml_document_root(this_02);
               local_18 = 7;
               local_1c = 0;
               local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffff0000);
-              sVar1 = *psVar7;
-              while (sVar1 != 0) {
-                sVar1 = *psVar7;
-                psVar7 = psVar7 + 1;
+              if (*(short *)ppuVar9 == 0) {
+                uVar7 = 0;
               }
-              ppppuStack_2b4 = (undefined4 ****)0x4e1f39;
-              u16string_assignPtrLen();
+              else {
+                ppuVar15 = ppuVar9;
+                do {
+                  sVar1 = *(short *)ppuVar15;
+                  ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+                } while (sVar1 != 0);
+                uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+              }
+              u16string_assignPtrLen(local_2c,ppuVar9,uVar7);
               local_8._0_1_ = 0x14;
               local_288[0] = &PTR_006fcd00;
               local_278 = &DAT_006fcd08;
               std::basic_ios<wchar_t,std::char_traits<wchar_t>_>::
               basic_ios<wchar_t,std::char_traits<wchar_t>_>(local_220);
-              local_180 = uVar13 | 1;
+              local_180 = uVar16 | 1;
               local_8 = CONCAT31(local_8._1_3_,0x15);
-              ppppuStack_2b4 = (undefined4 ****)0x4e1f7f;
               std::basic_iostream<wchar_t,std::char_traits<wchar_t>_>::
               basic_iostream<wchar_t,std::char_traits<wchar_t>_>
                         ((basic_iostream<wchar_t,std::char_traits<wchar_t>_> *)local_288,
@@ -933,41 +980,37 @@ void cube::Speech::ctor_1(void)
               local_158 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)local_270;
               std::basic_streambuf<wchar_t,std::char_traits<wchar_t>_>::
               basic_streambuf<wchar_t,std::char_traits<wchar_t>_>(local_158);
-              ppppuStack_2b4 = local_2c;
+              pppppuVar11 = local_2c;
               if (7 < local_18) {
-                ppppuStack_2b4 = local_2c[0];
+                pppppuVar11 = (undefined4 *****)local_2c[0];
               }
               local_8 = CONCAT31(local_8._1_3_,0x17);
               local_270[0] = vftable;
-              pvStack_2b8 = (void *)0x4e1feb;
-              strstreambuf_init();
+              strstreambuf_init(local_270,pppppuVar11,local_1c,0);
               if (7 < local_18) {
                 operator_delete(local_2c[0]);
               }
-              iVar8 = *(int *)((int)&iStack_27c + (int)local_288[0][1]);
-              while (local_8._1_3_ = (undefined3)((uint)local_8 >> 8), iVar8 == 0) {
+              iVar10 = *(int *)((int)&iStack_27c + (int)local_288[0][1]);
+              while (local_8._1_3_ = (undefined3)((uint)local_8 >> 8), iVar10 == 0) {
                 local_18 = 7;
                 local_1c = 0;
                 local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffff0000);
                 local_8 = CONCAT31(local_8._1_3_,0x1a);
-                ppppuStack_2b4 = (undefined4 *****)0x4e2048;
                 std_operator_wistream_wstring();
-                ppppuVar2 = local_14c;
+                puVar13 = local_14c;
                 if (local_1c != 0) {
-                  ppppuStack_2b4 = local_14c;
-                  pvStack_2b8 = (void *)0x4e206a;
-                  ppppuVar9 = (undefined4 ****)map_insertVal_strKey();
+                  iVar10 = map_insertVal_strKey();
                   if (local_148 == 0x7fffffe) {
                     std::_Xlength_error("list<T> too long");
                   }
                   local_148 = local_148 + 1;
-                  ppppuVar2[1] = ppppuVar9;
-                  *ppppuVar9[1] = ppppuVar9;
+                  puVar13[1] = iVar10;
+                  **(int **)(iVar10 + 4) = iVar10;
                 }
                 if (7 < local_18) {
                   operator_delete(local_2c[0]);
                 }
-                iVar8 = *(int *)((int)&iStack_27c + (int)local_288[0][1]);
+                iVar10 = *(int *)((int)&iStack_27c + (int)local_288[0][1]);
               }
               local_8 = CONCAT31(local_8._1_3_,0x12);
               *(undefined ***)((int)local_288 + (int)local_288[0][1]) =
@@ -975,7 +1018,7 @@ void cube::Speech::ctor_1(void)
                    vftable;
               *(undefined **)((int)&iStack_28c + (int)local_288[0][1]) = local_288[0][1] + -0x68;
               local_270[0] = vftable;
-              strstreambuf_tidy();
+              strstreambuf_tidy(local_270);
               std::basic_streambuf<wchar_t,std::char_traits<wchar_t>_>::
               ~basic_streambuf<wchar_t,std::char_traits<wchar_t>_>
                         ((basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)local_270);
@@ -984,219 +1027,243 @@ void cube::Speech::ctor_1(void)
               std::basic_ios<wchar_t,std::char_traits<wchar_t>_>::
               ~basic_ios<wchar_t,std::char_traits<wchar_t>_>(local_220);
             }
-            piVar6 = (int *)map_insert_string_key2();
-            if (piVar6 != &local_154) {
+            map_insert_string_key2(local_140 + 4,local_44);
+            if (this_03 != &local_154) {
               rbtree_destroyRecursive();
               local_19c = local_19c & 0xffffff00;
-              *(int *)(*piVar6 + 4) = *piVar6;
-              *(int *)*piVar6 = *piVar6;
-              *(int *)(*piVar6 + 8) = *piVar6;
-              piVar6[1] = 0;
-              ppppuStack_2b4 = (undefined4 *****)0x4e2171;
-              QuestText_copyTree_b();
+              *(int *)(*this_03 + 4) = *this_03;
+              *(int *)*this_03 = *this_03;
+              *(int *)(*this_03 + 8) = *this_03;
+              this_03[1] = 0;
+              QuestText_copyTree_b(this_03,&local_154,local_19c);
             }
-            if ((undefined4 *****)(piVar6 + 2) != &local_14c) {
-              ppppuStack_2b4 = (undefined4 *****)0x4e218c;
-              std_list_resize_insert();
+            if ((undefined4 **)(this_03 + 2) != &local_14c) {
+              std_list_resize_insert(this_03 + 2,(undefined4 *)*local_14c,local_14c);
             }
             local_8 = CONCAT31(local_8._1_3_,0x10);
-            listNode_free_ownsString();
+            listNode_free_ownsString(&local_14c);
             operator_delete(local_14c);
           }
-          ppppuStack_2b4 = (undefined4 ****)local_4c;
-          pvStack_2b8 = (void *)0x0;
-          puStack_2bc = (undefined1 *)0x4e21ec;
-          iVar8 = u16string_compare();
-          if (iVar8 == 0) {
-            noop();
-            psVar7 = (short *)xml_document_firstElementNode();
-            map_string_operation();
-            sVar1 = *psVar7;
-            while (sVar1 != 0) {
-              sVar1 = *psVar7;
-              psVar7 = psVar7 + 1;
-            }
-            ppppuStack_2b4 = (undefined4 ****)0x4e2238;
-            u16string_assignPtrLen();
-          }
-          ppppuStack_2b4 = (undefined4 ****)local_4c;
-          pvStack_2b8 = (void *)0x0;
-          puStack_2bc = (undefined1 *)0x4e224c;
-          iVar8 = u16string_compare();
-          if (iVar8 == 0) {
-            ppppuStack_2b4 = (undefined4 ****)0x4e226b;
-            noop();
-            ppppuStack_2b4 = (undefined4 ****)0x4e2272;
-            xml_node_findAttributeByName();
-            psVar7 = (short *)xml_document_firstElementNode();
-            map_string_operation();
-            sVar1 = *psVar7;
-            while (sVar1 != 0) {
-              sVar1 = *psVar7;
-              psVar7 = psVar7 + 1;
-            }
-            ppppuStack_2b4 = (undefined4 ****)0x4e22b8;
-            u16string_assignPtrLen();
-            ppppuStack_2b4 = (undefined4 ****)0x4e22cf;
-            noop();
-            ppppuStack_2b4 = (undefined4 ****)0x4e22d6;
-            xml_node_findAttributeByName();
-            psVar7 = (short *)xml_document_firstElementNode();
-            map_string_operation();
-            sVar1 = *psVar7;
-            while (sVar1 != 0) {
-              sVar1 = *psVar7;
-              psVar7 = psVar7 + 1;
-            }
-            ppppuStack_2b4 = (undefined4 ****)0x4e2318;
-            u16string_assignPtrLen();
-            ppppuStack_2b4 = (undefined4 ****)0x4e232f;
-            noop();
-            ppppuStack_2b4 = (undefined4 ****)0x4e2336;
-            xml_node_findAttributeByName();
-            psVar7 = (short *)xml_document_firstElementNode();
-            map_string_operation();
-            sVar1 = *psVar7;
-            while (sVar1 != 0) {
-              sVar1 = *psVar7;
-              psVar7 = psVar7 + 1;
-            }
-            ppppuStack_2b4 = (undefined4 ****)0x4e2378;
-            u16string_assignPtrLen();
-            ppppuStack_2b4 = (undefined4 ****)0x4e238f;
-            noop();
-            ppppuStack_2b4 = (undefined4 ****)0x4e2396;
-            xml_node_findAttributeByName();
-            psVar7 = (short *)xml_document_firstElementNode();
-            map_string_operation();
-            sVar1 = *psVar7;
-            while (sVar1 != 0) {
-              sVar1 = *psVar7;
-              psVar7 = psVar7 + 1;
-            }
-            ppppuStack_2b4 = (undefined4 ****)0x4e23d8;
-            u16string_assignPtrLen();
-          }
-          ppppuStack_2b4 = (undefined4 ****)local_4c;
-          pvStack_2b8 = (void *)0x0;
-          puStack_2bc = (undefined1 *)0x4e23ec;
-          iVar8 = u16string_compare();
-          if (iVar8 == 0) {
-            pbVar10 = operator_new(8);
-            local_8._0_1_ = 0x1b;
-            local_158 = pbVar10;
-            if (pbVar10 == (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)0x0) {
-              pbVar10 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)0x0;
+          uVar19 = u16string_compare(local_5c,0,local_4c,(ushort *)L"sentence",8);
+          if ((int)uVar19 == 0) {
+            pvVar8 = (void *)noop();
+            ppuVar9 = xml_document_firstElementNode(pvVar8);
+            pvVar8 = (void *)map_string_operation(pbVar18,local_44);
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
             }
             else {
-              *(undefined4 *)pbVar10 = 0;
-              *(undefined4 *)(pbVar10 + 4) = 0;
-              uVar5 = node_alloc();
-              *(undefined4 *)pbVar10 = uVar5;
+              ppuVar15 = ppuVar9;
+              do {
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+              } while (sVar1 != 0);
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+            }
+            u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
+          }
+          uVar19 = u16string_compare(local_5c,0,local_4c,(ushort *)L"landscape",9);
+          if ((int)uVar19 == 0) {
+            pwVar21 = L"normal";
+            piVar5 = &local_1a4;
+            pvVar8 = (void *)noop();
+            xml_node_findAttributeByName(pvVar8,piVar5,(ushort *)pwVar21);
+            ppuVar9 = xml_document_firstElementNode(this_04);
+            pvVar8 = (void *)map_string_operation(local_198,local_44);
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
+            }
+            else {
+              ppuVar15 = ppuVar9;
+              do {
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+              } while (sVar1 != 0);
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+            }
+            u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
+            puVar20 = (ushort *)&DAT_00703bc4;
+            piVar5 = &local_1a8;
+            pvVar8 = (void *)noop();
+            xml_node_findAttributeByName(pvVar8,piVar5,puVar20);
+            ppuVar9 = xml_document_firstElementNode(this_05);
+            pvVar8 = (void *)map_string_operation(local_184,local_44);
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
+            }
+            else {
+              ppuVar15 = ppuVar9;
+              do {
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+              } while (sVar1 != 0);
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+            }
+            u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
+            puVar20 = (ushort *)&DAT_00703bcc;
+            piVar5 = &local_1a0;
+            pvVar8 = (void *)noop();
+            xml_node_findAttributeByName(pvVar8,piVar5,puVar20);
+            ppuVar9 = xml_document_firstElementNode(this_06);
+            pvVar8 = (void *)map_string_operation(local_18c,local_44);
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
+            }
+            else {
+              ppuVar15 = ppuVar9;
+              do {
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+              } while (sVar1 != 0);
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+            }
+            u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
+            puVar20 = (ushort *)&DAT_00703bd4;
+            piVar5 = &local_1c0;
+            pvVar8 = (void *)noop();
+            xml_node_findAttributeByName(pvVar8,piVar5,puVar20);
+            ppuVar9 = xml_document_firstElementNode(this_07);
+            pvVar8 = (void *)map_string_operation(local_188,local_44);
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
+            }
+            else {
+              ppuVar15 = ppuVar9;
+              do {
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+              } while (sVar1 != 0);
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+            }
+            u16string_assignPtrLen(pvVar8,ppuVar9,uVar7);
+          }
+          uVar19 = u16string_compare(local_5c,0,local_4c,(ushort *)L"quest",5);
+          if ((int)uVar19 == 0) {
+            pbVar12 = operator_new(8);
+            local_8._0_1_ = 0x1b;
+            local_158 = pbVar12;
+            if (pbVar12 == (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)0x0) {
+              pbVar12 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)0x0;
+            }
+            else {
+              *(undefined4 *)pbVar12 = 0;
+              *(undefined4 *)(pbVar12 + 4) = 0;
+              uVar4 = node_alloc();
+              *(undefined4 *)pbVar12 = uVar4;
             }
             local_8._0_1_ = 0x10;
-            puVar11 = (undefined4 *)std_map_getOrInsertByKey();
-            *puVar11 = pbVar10;
-            noop();
-            xml_node_firstChild();
-            noop();
-            xml_node_ctor_setParent();
-            cVar4 = xml_iterator_notEqual();
-            while (cVar4 != '\0') {
-              noop();
-              iVar8 = xml_document_root();
-              if (iVar8 != 0) {
-                noop();
-                iVar8 = xml_document_firstElementNode();
-                if (iVar8 != 0) {
-                  noop();
-                  psVar7 = (short *)xml_document_root();
+            puVar13 = (undefined4 *)std_map_getOrInsertByKey(local_134,(ushort *)local_44);
+            *puVar13 = pbVar12;
+            puVar13 = local_160;
+            pvVar8 = (void *)noop();
+            xml_node_firstChild(pvVar8,puVar13);
+            puVar13 = local_1d0;
+            pvVar8 = (void *)noop();
+            puVar6 = (uint *)xml_node_ctor_setParent(pvVar8,puVar13);
+            uVar7 = xml_iterator_notEqual(local_160,puVar6);
+            cVar3 = (char)uVar7;
+            while (cVar3 != '\0') {
+              pvVar8 = (void *)noop();
+              ppuVar9 = xml_document_root(pvVar8);
+              if (ppuVar9 != (undefined **)0x0) {
+                pvVar8 = (void *)noop();
+                ppuVar9 = xml_document_firstElementNode(pvVar8);
+                if (ppuVar9 != (undefined **)0x0) {
+                  pvVar8 = (void *)noop();
+                  ppuVar9 = xml_document_root(pvVar8);
                   local_18 = 7;
                   local_1c = 0;
                   local_2c[0] = (undefined4 ****)((uint)local_2c[0] & 0xffff0000);
-                  sVar1 = *psVar7;
-                  while (sVar1 != 0) {
-                    sVar1 = *psVar7;
-                    psVar7 = psVar7 + 1;
-                  }
-                  ppppuStack_2b4 = (undefined4 ****)0x4e2509;
-                  u16string_assignPtrLen();
-                  local_8._0_1_ = 0x1c;
-                  noop();
-                  psVar7 = (short *)xml_document_firstElementNode();
-                  local_158 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)&local_2c0;
-                  local_2c0 = local_2c0 & 0xffff0000;
-                  if (*psVar7 == 0) {
-                    iVar8 = 0;
+                  if (*(short *)ppuVar9 == 0) {
+                    uVar16 = 0;
                   }
                   else {
-                    psVar12 = psVar7;
+                    ppuVar15 = ppuVar9;
                     do {
-                      sVar1 = *psVar12;
-                      psVar12 = psVar12 + 1;
+                      sVar1 = *(short *)ppuVar15;
+                      ppuVar15 = (undefined **)((int)ppuVar15 + 2);
                     } while (sVar1 != 0);
-                    iVar8 = (int)psVar12 - (int)(psVar7 + 1) >> 1;
+                    uVar16 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
                   }
-                  u16string_assignPtrLen(psVar7,iVar8);
-                  local_8._0_1_ = 0x1d;
-                  cube::QuestText::ctor_0(local_2c);
+                  u16string_assignPtrLen(local_2c,ppuVar9,uVar16);
                   local_8._0_1_ = 0x1c;
-                  cube::QuestText::parseTemplate();
+                  pvVar8 = (void *)noop();
+                  ppuVar9 = xml_document_firstElementNode(pvVar8);
+                  local_158 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)&local_2c0;
+                  local_2c0 = local_2c0 & 0xffff0000;
+                  if (*(short *)ppuVar9 == 0) {
+                    uVar16 = 0;
+                  }
+                  else {
+                    ppuVar15 = ppuVar9;
+                    do {
+                      sVar1 = *(short *)ppuVar15;
+                      ppuVar15 = (undefined **)((int)ppuVar15 + 2);
+                    } while (sVar1 != 0);
+                    uVar16 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
+                  }
+                  u16string_assignPtrLen(&local_2c0,ppuVar9,uVar16);
+                  local_8._0_1_ = 0x1d;
+                  uVar4 = cube::QuestText::ctor_0((QuestText *)pbVar12,local_2c);
+                  local_8._0_1_ = 0x1c;
+                  cube::QuestText::parseTemplate(uVar4);
                   local_8._0_1_ = 0x10;
                   if (7 < local_18) {
                     operator_delete(local_2c[0]);
                   }
                 }
               }
-              ppppuStack_2b4 = (undefined4 ****)0x4e25ab;
-              xml_iterator_deref_advance();
-              noop();
-              xml_node_ctor_setParent();
-              cVar4 = xml_iterator_notEqual();
-              uVar13 = local_180;
+              xml_iterator_deref_advance(local_160);
+              puVar13 = local_1d0;
+              pvVar8 = (void *)noop();
+              puVar6 = (uint *)xml_node_ctor_setParent(pvVar8,puVar13);
+              uVar16 = xml_iterator_notEqual(local_160,puVar6);
+              cVar3 = (char)uVar16;
+              uVar16 = local_180;
             }
           }
-          ppppuStack_2b4 = (undefined4 ****)local_4c;
-          pvStack_2b8 = (void *)0x0;
-          puStack_2bc = (undefined1 *)0x4e25f2;
-          iVar8 = u16string_compare();
-          uVar3 = (undefined1)local_8;
-          if (iVar8 == 0) {
+          uVar19 = u16string_compare(local_5c,0,local_4c,(ushort *)L"speech",6);
+          pbVar17 = local_140;
+          pbVar18 = local_16c;
+          uVar2 = (undefined1)local_8;
+          if ((int)uVar19 == 0) {
             local_158 = operator_new(0x10);
             local_8._0_1_ = 0x1e;
-            if (local_158 == (void *)0x0) {
-              uVar5 = 0;
+            if (local_158 == (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)0x0) {
+              pQVar14 = (QuestText *)0x0;
             }
             else {
-              uVar5 = cube::QuestText::ctor_1();
+              pQVar14 = cube::QuestText::ctor_1((QuestText *)local_158);
             }
             local_8._0_1_ = 0x10;
-            puVar11 = (undefined4 *)std_map_getOrInsertByKey();
-            *puVar11 = uVar5;
-            noop();
-            psVar7 = (short *)xml_document_firstElementNode();
+            puVar13 = (undefined4 *)std_map_getOrInsertByKey(local_140 + 0x44,(ushort *)local_44);
+            *puVar13 = pQVar14;
+            pvVar8 = (void *)noop();
+            ppuVar9 = xml_document_firstElementNode(pvVar8);
             local_158 = (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)&local_2c0;
             local_2c0 = local_2c0 & 0xffff0000;
-            if (*psVar7 == 0) {
-              iVar8 = 0;
+            if (*(short *)ppuVar9 == 0) {
+              uVar7 = 0;
             }
             else {
-              psVar12 = psVar7;
+              ppuVar15 = ppuVar9;
               do {
-                sVar1 = *psVar12;
-                psVar12 = psVar12 + 1;
+                sVar1 = *(short *)ppuVar15;
+                ppuVar15 = (undefined **)((int)ppuVar15 + 2);
               } while (sVar1 != 0);
-              iVar8 = (int)psVar12 - (int)(psVar7 + 1) >> 1;
+              uVar7 = (int)ppuVar15 - ((int)ppuVar9 + 2) >> 1;
             }
-            u16string_assignPtrLen(psVar7,iVar8);
+            u16string_assignPtrLen(&local_2c0,ppuVar9,uVar7);
+            pbVar17 = local_140;
             local_8._0_1_ = 0x1f;
-            std_map_getOrInsertByKey(local_44);
+            puVar13 = (undefined4 *)std_map_getOrInsertByKey(local_140 + 0x44,(ushort *)local_44);
             local_8._0_1_ = 0x10;
-            cube::QuestText::parseTemplate();
-            uVar3 = (undefined1)local_8;
+            cube::QuestText::parseTemplate(*puVar13);
+            pbVar18 = local_16c;
+            uVar2 = (undefined1)local_8;
           }
         }
-        local_8._0_1_ = uVar3;
+        local_8._0_1_ = uVar2;
         if (7 < local_30) {
           operator_delete(local_44[0]);
         }
@@ -1205,72 +1272,60 @@ void cube::Speech::ctor_1(void)
         local_44[0] = (void *)((uint)local_44[0] & 0xffff0000);
         local_8 = CONCAT31(local_8._1_3_,0xd);
         if (7 < local_48) {
-          operator_delete(local_5c);
+          operator_delete(local_5c[0]);
         }
-        ppppuStack_2b4 = (undefined4 ****)0x4e270f;
-        xml_iterator_deref_advance();
-        xml_node_ctor_setParent();
-        cVar4 = xml_iterator_notEqual();
+        xml_iterator_deref_advance(local_13c);
+        puVar6 = (uint *)xml_node_ctor_setParent(&local_144,local_1bc);
+        uVar7 = xml_iterator_notEqual(local_13c,puVar6);
+        cVar3 = (char)uVar7;
       }
     }
   }
-  local_134 = (undefined4 *)0x1;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e275c;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x2;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e2783;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x3;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e27aa;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x4;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e27d1;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x5;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e27f8;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x6;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e281f;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x7;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e2846;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x8;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e286d;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0x9;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e2894;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0xa;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e28bb;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0xb;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e28e2;
-  u16string_assignPtrLen();
-  local_134 = (undefined4 *)0xc;
-  World_map_find_or_insert_int();
-  ppppuStack_2b4 = (undefined4 ****)0x4e2909;
-  u16string_assignPtrLen();
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x1;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_08,L"talk:test:1",0xb);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x2;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_09,L"talk:test:2",0xb);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x3;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_10,L"talk:test:3",0xb);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x4;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_11,L"talk:test:4",0xb);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x5;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_12,L"kill:test",9);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x6;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_13,L"creature:strong",0xf);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x7;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_14,L"creature:stupid",0xf);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x8;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_15,L"creature:clever",0xf);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0x9;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_16,L"takecare:1",10);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0xa;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_17,L"takecare:2",10);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0xb;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_18,L"takecare:3",10);
+  local_134 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)0xc;
+  World_map_find_or_insert_int(pbVar17 + 0x4c,(int *)&local_134);
+  u16string_assignPtrLen(this_19,L"takecare:4",10);
   local_8 = CONCAT31(local_8._1_3_,0xb);
   if (local_17c != (void *)0x0) {
     std::_Container_base0::_Orphan_all((_Container_base0 *)&local_17c);
     operator_delete(local_17c);
   }
   local_8._0_1_ = 10;
-  cube::Database::ctor_0();
+  cube::Database::ctor_0(local_194);
   local_8 = CONCAT31(local_8._1_3_,9);
-  thunk_FUN_004d77d0();
+  thunk_FUN_004d77d0(local_130);
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -1281,18 +1336,18 @@ void cube::Speech::ctor_1(void)
 
 /* cube::Speech::ctor_0 @ 004e2b10 */
 
-void cube::Speech::ctor_0(void)
+void __thiscall cube::Speech::ctor_0(Speech *this)
 
 {
   char isLeaf;
-  undefined4 *speechObj;
+  undefined4 *this_00;
+  Speech *pSVar2;
   int *parent;
   uint cookie;
-  undefined4 *self;
   int *cur;
   int *node;
-  undefined1 local_18 [4];
-  undefined4 *local_14;
+  undefined4 local_18;
+  Speech *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -1301,16 +1356,17 @@ void cube::Speech::ctor_0(void)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 9;
-  node = (int *)self[0xf];
+  node = *(int **)(this + 0x3c);
   cur = (int *)*node;
+  local_14 = this;
   if (cur != node) {
     do {
-      speechObj = (undefined4 *)cur[10];
-      if (speechObj != (undefined4 *)0x0) {
-        Speech_map_erase_range2(local_18,*(undefined4 *)*speechObj,(undefined4 *)*speechObj);
-        operator_delete((void *)*speechObj);
+      this_00 = (undefined4 *)cur[10];
+      if (this_00 != (undefined4 *)0x0) {
+        Speech_map_erase_range2(this_00,&local_18,*(int **)*this_00,(int *)*this_00);
+        operator_delete((void *)*this_00);
       }
       if (*(char *)((int)cur + 0xd) == '\0') {
         node = (int *)cur[2];
@@ -1335,11 +1391,10 @@ void cube::Speech::ctor_0(void)
           }
         }
       }
-    } while (cur != (int *)self[0xf]);
+    } while (cur != *(int **)(this + 0x3c));
   }
-  node = *(int **)self[0x11];
-  local_14 = self;
-  if (node != (int *)self[0x11]) {
+  node = (int *)**(int **)(this + 0x44);
+  if (node != *(int **)(this + 0x44)) {
     do {
       if ((undefined4 *)node[10] != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)node[10])(1,cookie);
@@ -1367,11 +1422,13 @@ void cube::Speech::ctor_0(void)
           }
         }
       }
-    } while (node != (int *)self[0x11]);
+    } while (node != *(int **)(this + 0x44));
   }
+  pSVar2 = local_14;
   local_8 = CONCAT31(local_8._1_3_,8);
-  Speech_map_erase_range(local_18,*(undefined4 *)local_14[0x13],(undefined4 *)local_14[0x13]);
-  operator_delete((void *)local_14[0x13]);
+  Speech_map_erase_range(local_14 + 0x4c,&local_18,(int *)**(int **)(local_14 + 0x4c),
+               *(int **)(local_14 + 0x4c));
+  operator_delete(*(void **)(pSVar2 + 0x4c));
 }
 
 
@@ -1383,14 +1440,14 @@ void cube::Speech::ctor_0(void)
  */
 /* Global::map_insert_string_key2 @ 004e3060 */
 
-void map_insert_string_key2(int key)
+void __thiscall map_insert_string_key2(void *this,undefined4 *param_1)
 
 {
   uint uVar1;
-  int existing;
-  int *keyPtr;
-  int cmp;
-  int *in_ECX;
+  ushort *puVar2;
+  ushort *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
   undefined4 keyCopy;
   undefined4 local_50;
   void *valueList;
@@ -1400,7 +1457,8 @@ void map_insert_string_key2(int key)
   undefined2 local_3c [8];
   undefined4 local_2c;
   undefined4 local_28;
-  undefined1 local_24 [16];
+  undefined1 local_24 [8];
+  undefined1 local_1c [8];
   uint local_14;
   void *local_10;
   undefined1 *puStack_c;
@@ -1412,14 +1470,14 @@ void map_insert_string_key2(int key)
   uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
   local_14 = uVar1;
-  existing = map_lower_bound_string(key);
-  if (existing != *in_ECX) {
-    keyPtr = (int *)(existing + 0x10);
-    if (7 < *(uint *)(existing + 0x24)) {
-      keyPtr = (int *)*keyPtr;
+  puVar2 = (ushort *)map_lower_bound_string(this,(ushort *)param_1);
+  if (puVar2 != *(ushort **)this) {
+    puVar3 = puVar2 + 8;
+    if (7 < *(uint *)(puVar2 + 0x12)) {
+      puVar3 = *(ushort **)puVar3;
     }
-    cmp = u16string_compare(0,*(undefined4 *)(key + 0x10),keyPtr,*(undefined4 *)(existing + 0x20));
-    if (-1 < cmp) {
+    uVar5 = u16string_compare(param_1,0,param_1[4],puVar3,*(uint *)(puVar2 + 0x10));
+    if (-1 < (int)uVar5) {
       ExceptionList = local_10;
       __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
       return;
@@ -1436,18 +1494,18 @@ void map_insert_string_key2(int key)
   local_28 = 7;
   local_2c = 0;
   local_3c[0] = 0;
-  u16string_replaceRange(key,0,0xffffffff);
+  u16string_replaceRange(local_3c,param_1,0,0xffffffff);
   local_40 = local_24;
   local_8._0_1_ = 2;
-  Container_ctor_default(&keyCopy,&local_41);
+  Container_ctor_default(local_24,&keyCopy,&local_41);
   local_8._0_1_ = 3;
-  std_list_copy_ctor(&valueList);
+  std_list_copy_ctor(local_1c,&valueList);
   local_8 = CONCAT31(local_8._1_3_,4);
-  cmp = rbtree_allocNode_strKey(local_3c);
-  rbtree_insertHint_str(&local_40,existing,cmp + 0x10,cmp);
-  unwind_delete_member();
+  puVar4 = rbtree_allocNode_strKey(this,(undefined4 *)local_3c);
+  rbtree_insertHint_str(this,&local_40,puVar2,(ushort *)(puVar4 + 4),puVar4);
+  unwind_delete_member(local_3c);
   local_8 = 0xffffffff;
-  listNode_free_ownsString();
+  listNode_free_ownsString(&valueList);
   operator_delete(valueList);
 }
 
@@ -1456,16 +1514,14 @@ void map_insert_string_key2(int key)
 
 /* cube::Speech::vfunc_0 @ 004e3450 */
 
-void cube::Speech::vfunc_0(byte param_1)
+Speech * __thiscall cube::Speech::vfunc_0(Speech *this,byte param_1)
 
 {
-  void *in_ECX;
-  
   ctor_0();
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -1507,25 +1563,25 @@ void node_alloc(void)
  */
 /* Global::Speech_map_erase_range @ 004e3840 */
 
-undefined4 * Speech_map_erase_range(undefined4 *param_1,int *first,int *last)
+undefined4 * __thiscall Speech_map_erase_range(void *this,undefined4 *param_1,int *first,int *last)
 
 {
   char isLeaf;
   int *next;
   int *cur;
   int *parent;
-  int *in_ECX;
-  undefined1 local_8 [4];
+  void *local_8;
   
-  next = (int *)*in_ECX;
+  next = *(int **)this;
+  local_8 = this;
   cur = first;
   if ((first == (int *)*next) && (last == next)) {
     rbtree_destroy_recursive(next[1]);
-    *(int *)(*in_ECX + 4) = *in_ECX;
-    *(int *)*in_ECX = *in_ECX;
-    *(int *)(*in_ECX + 8) = *in_ECX;
-    in_ECX[1] = 0;
-    *param_1 = *(undefined4 *)*in_ECX;
+    *(int *)(*(int *)this + 4) = *(int *)this;
+    *(undefined4 *)*(undefined4 *)this = *(undefined4 *)this;
+    *(int *)(*(int *)this + 8) = *(int *)this;
+    *(undefined4 *)((int)this + 4) = 0;
+    *param_1 = **(undefined4 **)this;
     return param_1;
   }
   while (cur != last) {
@@ -1552,7 +1608,7 @@ undefined4 * Speech_map_erase_range(undefined4 *param_1,int *first,int *last)
         }
       }
     }
-    Speech_map_erase_node(local_8,cur);
+    Speech_map_erase_node(this,&local_8,cur);
     cur = first;
   }
   *param_1 = cur;
@@ -1568,133 +1624,163 @@ undefined4 * Speech_map_erase_range(undefined4 *param_1,int *first,int *last)
  */
 /* Global::Speech_map_erase_node @ 004e3900 */
 
-
-void Speech_map_erase_node(undefined4 param_1,int *node)
+void __thiscall Speech_map_erase_node(void *this,undefined4 param_2,int *node)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  int *sibling;
-  undefined4 uVar4;
-  int *in_ECX;
-  int *parentNode;
-  int *fixupNode;
+  int *piVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  int *piVar7;
   
+  piVar3 = node;
   if (*(char *)((int)node + 0xd) != '\0') {
     std::_Xout_of_range("invalid map/set<T> iterator");
   }
-  rbtree_iterator_increment();
-  fixupNode = (int *)*node;
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    if (*(char *)(node[2] + 0xd) == '\0') {
-      fixupNode = (int *)node[2];
+  rbtree_iterator_increment(&node);
+  piVar6 = (int *)*piVar3;
+  if (*(char *)((int)piVar6 + 0xd) == '\0') {
+    piVar7 = piVar6;
+    if ((*(char *)(piVar3[2] + 0xd) == '\0') && (piVar7 = (int *)node[2], node != piVar3)) {
+      piVar6[1] = (int)node;
+      *node = *piVar3;
+      piVar6 = node;
+      if (node != (int *)piVar3[2]) {
+        piVar6 = (int *)node[1];
+        if (*(char *)((int)piVar7 + 0xd) == '\0') {
+          piVar7[1] = (int)piVar6;
+        }
+        *piVar6 = (int)piVar7;
+        node[2] = piVar3[2];
+        *(int **)(piVar3[2] + 4) = node;
+      }
+      if (*(int **)(*(int *)this + 4) == piVar3) {
+        *(int **)(*(int *)this + 4) = node;
+      }
+      else {
+        puVar1 = (undefined4 *)piVar3[1];
+        if ((int *)*puVar1 == piVar3) {
+          *puVar1 = node;
+        }
+        else {
+          puVar1[2] = node;
+        }
+      }
+      node[1] = piVar3[1];
+      iVar2 = node[3];
+      *(char *)(node + 3) = (char)piVar3[3];
+      *(char *)(piVar3 + 3) = (char)iVar2;
+      goto LAB_004e3a2c;
     }
   }
   else {
-    fixupNode = (int *)node[2];
+    piVar7 = (int *)piVar3[2];
   }
-  parentNode = (int *)node[1];
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    fixupNode[1] = (int)parentNode;
+  piVar6 = (int *)piVar3[1];
+  if (*(char *)((int)piVar7 + 0xd) == '\0') {
+    piVar7[1] = (int)piVar6;
   }
-  if (*(int **)(*in_ECX + 4) == node) {
-    *(int **)(*in_ECX + 4) = fixupNode;
+  if (*(int **)(*(int *)this + 4) == piVar3) {
+    *(int **)(*(int *)this + 4) = piVar7;
   }
-  else if ((int *)*parentNode == node) {
-    *parentNode = (int)fixupNode;
+  else if ((int *)*piVar6 == piVar3) {
+    *piVar6 = (int)piVar7;
   }
   else {
-    parentNode[2] = (int)fixupNode;
+    piVar6[2] = (int)piVar7;
   }
-  puVar1 = (undefined4 *)*in_ECX;
-  if ((int *)*puVar1 == node) {
-    sibling = parentNode;
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      sibling = (int *)rbtree_min_node(fixupNode);
+  puVar1 = *(undefined4 **)this;
+  if ((int *)*puVar1 == piVar3) {
+    piVar4 = piVar6;
+    if (*(char *)((int)piVar7 + 0xd) == '\0') {
+      piVar4 = (int *)rbtree_min_node(piVar7);
     }
-    *puVar1 = sibling;
+    *puVar1 = piVar4;
   }
-  iVar2 = *in_ECX;
-  if (*(int **)(iVar2 + 8) == node) {
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      uVar4 = RBTree_next(fixupNode);
-      *(undefined4 *)(iVar2 + 8) = uVar4;
+  iVar2 = *(int *)this;
+  if (*(int **)(iVar2 + 8) == piVar3) {
+    if (*(char *)((int)piVar7 + 0xd) == '\0') {
+      uVar5 = RBTree_next(piVar7);
+      *(undefined4 *)(iVar2 + 8) = uVar5;
     }
     else {
-      *(int **)(iVar2 + 8) = parentNode;
+      *(int **)(iVar2 + 8) = piVar6;
     }
   }
-  if ((char)node[3] == '\x01') {
-    if (fixupNode != *(int **)(*in_ECX + 4)) {
+LAB_004e3a2c:
+  if ((char)piVar3[3] == '\x01') {
+    if (piVar7 != *(int **)(*(int *)this + 4)) {
       do {
-        sibling = parentNode;
-        if ((char)fixupNode[3] != '\x01') break;
-        parentNode = (int *)*sibling;
-        if (fixupNode == parentNode) {
-          parentNode = (int *)sibling[2];
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate_left(sibling);
-            parentNode = (int *)sibling[2];
+        piVar4 = piVar6;
+        if ((char)piVar7[3] != '\x01') break;
+        piVar6 = (int *)*piVar4;
+        if (piVar7 == piVar6) {
+          piVar6 = (int *)piVar4[2];
+          if ((char)piVar6[3] == '\0') {
+            *(undefined1 *)(piVar6 + 3) = 1;
+            *(undefined1 *)(piVar4 + 3) = 0;
+            rbtree_rotate_left(this,(int)piVar4);
+            piVar6 = (int *)piVar4[2];
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(*parentNode + 0xc) != '\x01') || (*(char *)(parentNode[2] + 0xc) != '\x01')) {
-              if (*(char *)(parentNode[2] + 0xc) == '\x01') {
-                *(undefined1 *)(*parentNode + 0xc) = 1;
-                *(undefined1 *)(parentNode + 3) = 0;
-                rbtree_rotate(parentNode);
-                parentNode = (int *)sibling[2];
+          if (*(char *)((int)piVar6 + 0xd) == '\0') {
+            if ((*(char *)(*piVar6 + 0xc) != '\x01') || (*(char *)(piVar6[2] + 0xc) != '\x01')) {
+              if (*(char *)(piVar6[2] + 0xc) == '\x01') {
+                *(undefined1 *)(*piVar6 + 0xc) = 1;
+                *(undefined1 *)(piVar6 + 3) = 0;
+                rbtree_rotate(this,piVar6);
+                piVar6 = (int *)piVar4[2];
               }
-              *(char *)(parentNode + 3) = (char)sibling[3];
-              *(undefined1 *)(sibling + 3) = 1;
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              rbtree_rotate_left(sibling);
-              *(undefined1 *)(fixupNode + 3) = 1;
+              *(char *)(piVar6 + 3) = (char)piVar4[3];
+              *(undefined1 *)(piVar4 + 3) = 1;
+              *(undefined1 *)(piVar6[2] + 0xc) = 1;
+              rbtree_rotate_left(this,(int)piVar4);
+              *(undefined1 *)(piVar7 + 3) = 1;
               goto LAB_004e3b5e;
             }
 LAB_004e3b00:
-            *(undefined1 *)(parentNode + 3) = 0;
+            *(undefined1 *)(piVar6 + 3) = 0;
           }
         }
         else {
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate(sibling);
-            parentNode = (int *)*sibling;
+          if ((char)piVar6[3] == '\0') {
+            *(undefined1 *)(piVar6 + 3) = 1;
+            *(undefined1 *)(piVar4 + 3) = 0;
+            rbtree_rotate(this,piVar4);
+            piVar6 = (int *)*piVar4;
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(parentNode[2] + 0xc) == '\x01') && (*(char *)(*parentNode + 0xc) == '\x01'))
+          if (*(char *)((int)piVar6 + 0xd) == '\0') {
+            if ((*(char *)(piVar6[2] + 0xc) == '\x01') && (*(char *)(*piVar6 + 0xc) == '\x01'))
             goto LAB_004e3b00;
-            if (*(char *)(*parentNode + 0xc) == '\x01') {
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              *(undefined1 *)(parentNode + 3) = 0;
-              rbtree_rotate_left(parentNode);
-              parentNode = (int *)*sibling;
+            if (*(char *)(*piVar6 + 0xc) == '\x01') {
+              *(undefined1 *)(piVar6[2] + 0xc) = 1;
+              *(undefined1 *)(piVar6 + 3) = 0;
+              rbtree_rotate_left(this,(int)piVar6);
+              piVar6 = (int *)*piVar4;
             }
-            *(char *)(parentNode + 3) = (char)sibling[3];
-            *(undefined1 *)(sibling + 3) = 1;
-            *(undefined1 *)(*parentNode + 0xc) = 1;
-            rbtree_rotate(sibling);
-            *(undefined1 *)(fixupNode + 3) = 1;
+            *(char *)(piVar6 + 3) = (char)piVar4[3];
+            *(undefined1 *)(piVar4 + 3) = 1;
+            *(undefined1 *)(*piVar6 + 0xc) = 1;
+            rbtree_rotate(this,piVar4);
+            *(undefined1 *)(piVar7 + 3) = 1;
             goto LAB_004e3b5e;
           }
         }
-        parentNode = (int *)sibling[1];
-        fixupNode = sibling;
-      } while (sibling != *(int **)(*in_ECX + 4));
+        piVar6 = (int *)piVar4[1];
+        piVar7 = piVar4;
+      } while (piVar4 != *(int **)(*(int *)this + 4));
     }
-    *(undefined1 *)(fixupNode + 3) = 1;
+    *(undefined1 *)(piVar7 + 3) = 1;
   }
 LAB_004e3b5e:
-  if (7 < (uint)node[10]) {
-    operator_delete((void *)node[5]);
+  if ((uint)piVar3[10] < 8) {
+    piVar3[10] = 7;
+    piVar3[9] = 0;
+    *(undefined2 *)(piVar3 + 5) = 0;
+    operator_delete(piVar3);
   }
-  node[10] = 7;
-  node[9] = 0;
-  *(undefined2 *)(node + 5) = 0;
-  operator_delete(node);
+  operator_delete((void *)piVar3[5]);
 }
 
 
@@ -1702,29 +1788,29 @@ LAB_004e3b5e:
 
 /* [AUDIT] proposed: Speech::map_erase_range2  (confidence: med)
  * purpose: Erase range variant using Speech_map_erase_node_qt node-erase with QuestText dtor
- * vars: in_ECX=map; range node..param_3
+ * vars: in_ECX=map; range param_2..node
  */
 /* Global::Speech_map_erase_range2 @ 004e3f40 */
 
-undefined4 * Speech_map_erase_range2(undefined4 *param_1,int *first,int *last)
+undefined4 * __thiscall Speech_map_erase_range2(void *this,undefined4 *param_1,int *first,int *last)
 
 {
   char isLeaf;
   int *next;
   int *cur;
   int *parent;
-  int *in_ECX;
-  undefined1 local_8 [4];
+  void *local_8;
   
-  next = (int *)*in_ECX;
+  next = *(int **)this;
+  local_8 = this;
   cur = first;
   if ((first == (int *)*next) && (last == next)) {
     rbtree_destroy_recursive_qt(next[1]);
-    *(int *)(*in_ECX + 4) = *in_ECX;
-    *(int *)*in_ECX = *in_ECX;
-    *(int *)(*in_ECX + 8) = *in_ECX;
-    in_ECX[1] = 0;
-    *param_1 = *(undefined4 *)*in_ECX;
+    *(int *)(*(int *)this + 4) = *(int *)this;
+    *(undefined4 *)*(undefined4 *)this = *(undefined4 *)this;
+    *(int *)(*(int *)this + 8) = *(int *)this;
+    *(undefined4 *)((int)this + 4) = 0;
+    *param_1 = **(undefined4 **)this;
     return param_1;
   }
   while (cur != last) {
@@ -1751,7 +1837,7 @@ undefined4 * Speech_map_erase_range2(undefined4 *param_1,int *first,int *last)
         }
       }
     }
-    Speech_map_erase_node_qt(local_8,cur);
+    Speech_map_erase_node_qt(this,&local_8,cur);
     cur = first;
   }
   *param_1 = cur;
@@ -1767,138 +1853,171 @@ undefined4 * Speech_map_erase_range2(undefined4 *param_1,int *first,int *last)
  */
 /* Global::Speech_map_erase_node_qt @ 004e4000 */
 
-
-void Speech_map_erase_node_qt(undefined4 param_1,int *node)
+void __thiscall Speech_map_erase_node_qt(void *this,undefined4 param_2,int *node)
 
 {
-  int *sibling;
-  undefined4 *puVar2;
-  undefined4 uVar3;
-  int *in_ECX;
-  int *parentNode;
-  int *fixupNode;
+  int iVar1;
+  int *piVar2;
+  uint uVar3;
+  int *piVar4;
+  undefined4 *puVar5;
+  undefined4 uVar6;
+  int *piVar7;
+  int *piVar8;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
   
+  piVar2 = node;
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e9ab8;
   local_10 = ExceptionList;
+  uVar3 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
   if (*(char *)((int)node + 0xd) != '\0') {
     std::_Xout_of_range("invalid map/set<T> iterator");
   }
-  rbtree_iterator_increment(DAT_0076aa78 ^ (uint)&stack0xfffffffc);
-  fixupNode = (int *)*node;
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    if (*(char *)(node[2] + 0xd) == '\0') {
-      fixupNode = (int *)node[2];
+  rbtree_iterator_increment(&node);
+  piVar7 = (int *)*piVar2;
+  if (*(char *)((int)piVar7 + 0xd) == '\0') {
+    piVar8 = piVar7;
+    if ((*(char *)(piVar2[2] + 0xd) == '\0') && (piVar8 = (int *)node[2], node != piVar2)) {
+      piVar7[1] = (int)node;
+      *node = *piVar2;
+      piVar7 = node;
+      if (node != (int *)piVar2[2]) {
+        piVar7 = (int *)node[1];
+        if (*(char *)((int)piVar8 + 0xd) == '\0') {
+          piVar8[1] = (int)piVar7;
+        }
+        *piVar7 = (int)piVar8;
+        node[2] = piVar2[2];
+        *(int **)(piVar2[2] + 4) = node;
+      }
+      if (*(int **)(*(int *)this + 4) == piVar2) {
+        *(int **)(*(int *)this + 4) = node;
+      }
+      else {
+        puVar5 = (undefined4 *)piVar2[1];
+        if ((int *)*puVar5 == piVar2) {
+          *puVar5 = node;
+        }
+        else {
+          puVar5[2] = node;
+        }
+      }
+      node[1] = piVar2[1];
+      iVar1 = node[3];
+      *(char *)(node + 3) = (char)piVar2[3];
+      *(char *)(piVar2 + 3) = (char)iVar1;
+      goto LAB_004e413d;
     }
   }
   else {
-    fixupNode = (int *)node[2];
+    piVar8 = (int *)piVar2[2];
   }
-  parentNode = (int *)node[1];
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    fixupNode[1] = (int)parentNode;
+  piVar7 = (int *)piVar2[1];
+  if (*(char *)((int)piVar8 + 0xd) == '\0') {
+    piVar8[1] = (int)piVar7;
   }
-  if (*(int **)(*in_ECX + 4) == node) {
-    *(int **)(*in_ECX + 4) = fixupNode;
+  if (*(int **)(*(int *)this + 4) == piVar2) {
+    *(int **)(*(int *)this + 4) = piVar8;
   }
-  else if ((int *)*parentNode == node) {
-    *parentNode = (int)fixupNode;
+  else if ((int *)*piVar7 == piVar2) {
+    *piVar7 = (int)piVar8;
   }
   else {
-    parentNode[2] = (int)fixupNode;
+    piVar7[2] = (int)piVar8;
   }
-  puVar2 = (undefined4 *)*in_ECX;
-  if ((int *)*puVar2 == node) {
-    sibling = parentNode;
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      sibling = (int *)rbtree_min_node(fixupNode);
-      puVar2 = (undefined4 *)*in_ECX;
+  puVar5 = *(undefined4 **)this;
+  if ((int *)*puVar5 == piVar2) {
+    piVar4 = piVar7;
+    if (*(char *)((int)piVar8 + 0xd) == '\0') {
+      piVar4 = (int *)rbtree_min_node(piVar8,uVar3);
+      puVar5 = *(undefined4 **)this;
     }
-    *puVar2 = sibling;
+    *puVar5 = piVar4;
   }
-  if (*(int **)(*in_ECX + 8) == node) {
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      uVar3 = RBTree_next(fixupNode);
-      *(undefined4 *)(*in_ECX + 8) = uVar3;
+  if (*(int **)(*(int *)this + 8) == piVar2) {
+    if (*(char *)((int)piVar8 + 0xd) == '\0') {
+      uVar6 = RBTree_next(piVar8);
+      *(undefined4 *)(*(int *)this + 8) = uVar6;
     }
     else {
-      *(int **)(*in_ECX + 8) = parentNode;
+      *(int **)(*(int *)this + 8) = piVar7;
     }
   }
-  if ((char)node[3] == '\x01') {
-    if (fixupNode != *(int **)(*in_ECX + 4)) {
+LAB_004e413d:
+  if ((char)piVar2[3] == '\x01') {
+    if (piVar8 != *(int **)(*(int *)this + 4)) {
       do {
-        sibling = parentNode;
-        if ((char)fixupNode[3] != '\x01') break;
-        parentNode = (int *)*sibling;
-        if (fixupNode == parentNode) {
-          parentNode = (int *)sibling[2];
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate_left(sibling);
-            parentNode = (int *)sibling[2];
+        piVar4 = piVar7;
+        if ((char)piVar8[3] != '\x01') break;
+        piVar7 = (int *)*piVar4;
+        if (piVar8 == piVar7) {
+          piVar7 = (int *)piVar4[2];
+          if ((char)piVar7[3] == '\0') {
+            *(undefined1 *)(piVar7 + 3) = 1;
+            *(undefined1 *)(piVar4 + 3) = 0;
+            rbtree_rotate_left(this,(int)piVar4);
+            piVar7 = (int *)piVar4[2];
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(*parentNode + 0xc) != '\x01') || (*(char *)(parentNode[2] + 0xc) != '\x01')) {
-              if (*(char *)(parentNode[2] + 0xc) == '\x01') {
-                *(undefined1 *)(*parentNode + 0xc) = 1;
-                *(undefined1 *)(parentNode + 3) = 0;
-                rbtree_rotate(parentNode);
-                parentNode = (int *)sibling[2];
+          if (*(char *)((int)piVar7 + 0xd) == '\0') {
+            if ((*(char *)(*piVar7 + 0xc) != '\x01') || (*(char *)(piVar7[2] + 0xc) != '\x01')) {
+              if (*(char *)(piVar7[2] + 0xc) == '\x01') {
+                *(undefined1 *)(*piVar7 + 0xc) = 1;
+                *(undefined1 *)(piVar7 + 3) = 0;
+                rbtree_rotate(this,piVar7);
+                piVar7 = (int *)piVar4[2];
               }
-              *(char *)(parentNode + 3) = (char)sibling[3];
-              *(undefined1 *)(sibling + 3) = 1;
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              rbtree_rotate_left(sibling);
+              *(char *)(piVar7 + 3) = (char)piVar4[3];
+              *(undefined1 *)(piVar4 + 3) = 1;
+              *(undefined1 *)(piVar7[2] + 0xc) = 1;
+              rbtree_rotate_left(this,(int)piVar4);
               break;
             }
 LAB_004e4201:
-            *(undefined1 *)(parentNode + 3) = 0;
+            *(undefined1 *)(piVar7 + 3) = 0;
           }
         }
         else {
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate(sibling);
-            parentNode = (int *)*sibling;
+          if ((char)piVar7[3] == '\0') {
+            *(undefined1 *)(piVar7 + 3) = 1;
+            *(undefined1 *)(piVar4 + 3) = 0;
+            rbtree_rotate(this,piVar4);
+            piVar7 = (int *)*piVar4;
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(parentNode[2] + 0xc) == '\x01') && (*(char *)(*parentNode + 0xc) == '\x01'))
+          if (*(char *)((int)piVar7 + 0xd) == '\0') {
+            if ((*(char *)(piVar7[2] + 0xc) == '\x01') && (*(char *)(*piVar7 + 0xc) == '\x01'))
             goto LAB_004e4201;
-            if (*(char *)(*parentNode + 0xc) == '\x01') {
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              *(undefined1 *)(parentNode + 3) = 0;
-              rbtree_rotate_left(parentNode);
-              parentNode = (int *)*sibling;
+            if (*(char *)(*piVar7 + 0xc) == '\x01') {
+              *(undefined1 *)(piVar7[2] + 0xc) = 1;
+              *(undefined1 *)(piVar7 + 3) = 0;
+              rbtree_rotate_left(this,(int)piVar7);
+              piVar7 = (int *)*piVar4;
             }
-            *(char *)(parentNode + 3) = (char)sibling[3];
-            *(undefined1 *)(sibling + 3) = 1;
-            *(undefined1 *)(*parentNode + 0xc) = 1;
-            rbtree_rotate(sibling);
+            *(char *)(piVar7 + 3) = (char)piVar4[3];
+            *(undefined1 *)(piVar4 + 3) = 1;
+            *(undefined1 *)(*piVar7 + 0xc) = 1;
+            rbtree_rotate(this,piVar4);
             break;
           }
         }
-        parentNode = (int *)sibling[1];
-        fixupNode = sibling;
-      } while (sibling != *(int **)(*in_ECX + 4));
+        piVar7 = (int *)piVar4[1];
+        piVar8 = piVar4;
+      } while (piVar4 != *(int **)(*(int *)this + 4));
     }
-    *(undefined1 *)(fixupNode + 3) = 1;
+    *(undefined1 *)(piVar8 + 3) = 1;
   }
   local_8 = 0;
-  cube::QuestText::ctor_2();
-  if (7 < (uint)node[9]) {
-    operator_delete((void *)node[4]);
+  cube::QuestText::ctor_2((QuestText *)(piVar2 + 10));
+  if ((uint)piVar2[9] < 8) {
+    piVar2[9] = 7;
+    piVar2[8] = 0;
+    *(undefined2 *)(piVar2 + 4) = 0;
+    operator_delete(piVar2);
   }
-  node[9] = 7;
-  node[8] = 0;
-  *(undefined2 *)(node + 4) = 0;
-  operator_delete(node);
+  operator_delete((void *)piVar2[4]);
 }
 
 

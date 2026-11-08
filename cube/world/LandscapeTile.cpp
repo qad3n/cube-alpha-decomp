@@ -3,19 +3,17 @@
 
 /* cube::LandscapeTile::vfunc_0 @ 005fbaa0 */
 
-void cube::LandscapeTile::vfunc_0(byte flags)
+LandscapeTile * __thiscall cube::LandscapeTile::vfunc_0(LandscapeTile *this,byte flags)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  if ((undefined4 *)self[0xb] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[0xb])(1);
+  *(undefined ***)this = vftable;
+  if (*(undefined4 **)(this + 0x2c) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x2c))(1);
   }
   if ((flags & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

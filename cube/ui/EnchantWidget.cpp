@@ -3,17 +3,18 @@
 
 /* cube::EnchantWidget::ctor_0 @ 0044e910 */
 
-void cube::EnchantWidget::ctor_0
-               (undefined4 parent,undefined4 name,undefined4 slot,int itemPtr)
+EnchantWidget * __thiscall
+cube::EnchantWidget::ctor_0
+          (EnchantWidget *this,undefined4 parent,uint param_2,undefined4 slot,int itemPtr)
 
 {
-  uint cookie;
+  uint uVar1;
   int item;
-  undefined4 cb;
-  undefined4 *self;
+  void *pvVar3;
   void *nameBuf [4];
   undefined4 local_1c;
   uint nameCap;
+  EnchantWidget *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -21,38 +22,39 @@ void cube::EnchantWidget::ctor_0
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e2f00;
   local_10 = ExceptionList;
-  cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
   nameCap = 7;
   local_1c = 0;
   nameBuf[0] = (void *)((uint)nameBuf[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  local_14 = this;
+  u16string_assignPtrLen(nameBuf,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(parent,name,nameBuf);
+  plasma::NamedObject::ctor_4((NamedObject *)this,parent,param_2,nameBuf);
   local_8 = CONCAT31(local_8._1_3_,2);
   if (7 < nameCap) {
     operator_delete(nameBuf[0]);
   }
   nameBuf[0] = (void *)((uint)nameBuf[0] & 0xffff0000);
-  *self = vftable;
-  self[9] = vftable;
-  self[0x58] = 0xffffffff;
-  self[0x59] = 0xffffffff;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0xffffffff;
+  *(undefined4 *)(this + 0x164) = 0xffffffff;
   nameCap = 7;
   local_1c = 0;
-  self[0x5a] = 1;
-  self[0x5b] = slot;
-  self[0x5c] = itemPtr;
+  *(undefined4 *)(this + 0x168) = 1;
+  *(undefined4 *)(this + 0x16c) = slot;
+  *(int *)(this + 0x170) = itemPtr;
   if (itemPtr != 0) {
-    item = Node_clone_subtree_v2(name);
-    self[0x5c] = item;
-    cb = (**(code **)(**(int **)(item + 0x38) + 8))(cookie);
-    Node_set_style_slot(cb);
-    cb = (**(code **)(**(int **)(self[0x5c] + 0x3c) + 8))();
-    Node_set_font_slot(cb);
+    item = Node_clone_subtree_v2((void *)itemPtr,param_2);
+    *(int *)(this + 0x170) = item;
+    pvVar3 = (void *)(**(code **)(**(int **)(item + 0x38) + 8))(uVar1);
+    Node_set_style_slot(*(void **)(this + 0x170),pvVar3);
+    pvVar3 = (void *)(**(code **)(**(int **)(*(int *)(this + 0x170) + 0x3c) + 8))();
+    Node_set_font_slot(*(void **)(this + 0x170),pvVar3);
   }
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -60,21 +62,23 @@ void cube::EnchantWidget::ctor_0
 
 /* cube::EnchantWidget::vfunc_10 @ 00450b90 */
 
-void cube::EnchantWidget::vfunc_10(void)
+void __thiscall cube::EnchantWidget::vfunc_10(int edxArg,EnchantWidget *this)
 
 {
-  int self;
-  float full;
-  float used;
-  undefined4 uVar3;
-  undefined4 uVar4;
+  void *this_00;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float *__return_storage_ptr__;
+  undefined4 uVar1;
   
-  if (*(int *)(self + 0x170) != 0) {
-    uVar4 = 1;
-    uVar3 = 0x42480000;
-    full = (float)security_cookie_guard_b(0x42480000,1);
-    used = (float)Widget_measureGuarded();
-    Widget_setScroll(((float)full - (float)used) * 0.5f,uVar3,uVar4);
+  if (*(int *)(this + 0x170) != 0) {
+    this_00 = *(void **)(*(int *)(this + 0x170) + 0x40);
+    uVar1 = 1;
+    __return_storage_ptr__ = (float *)0x42480000;
+    lib_fn_627d50((float *)this,edxArg,0x42480000);
+    Widget_measureGuarded(this_00,__return_storage_ptr__);
+    Widget_setScroll(this_00,((float)extraout_ST0 - (float)extraout_ST0_00) * 0.5f,__return_storage_ptr__
+                 ,uVar1);
   }
   return;
 }

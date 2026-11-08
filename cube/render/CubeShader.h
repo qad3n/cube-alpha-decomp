@@ -3,8 +3,8 @@
 #define CUBE_RENDER_CUBESHADER_H
 #include "../include/cube_types.h"
 
-void cube::CubeShader::ctor_1(undefined4 param_1);
-void cube::CubeShader::ctor_0(void);
-void cube::CubeShader::vfunc_0(byte param_1);
+CubeShader * __thiscall cube::CubeShader::ctor_1(CubeShader *this,undefined4 param_1);
+void __thiscall cube::CubeShader::ctor_0(CubeShader *this);
+CubeShader * __thiscall cube::CubeShader::vfunc_0(CubeShader *this,byte param_1);
 
 #endif

@@ -3,15 +3,15 @@
 #define CUBE_UI_INTERFACE_H
 #include "../include/cube_types.h"
 
-void std_wstring_Tidy(char param_1,int param_2);
-void cube::Interface::drawCharacterCreation(void);
-void cube::Interface::drawCharacterStatsPanel(void);
-float stat_calcArmor(void);
-float Creature_compute_scale_factor(void);
-float stat_calcManaRegen(void);
-float Equipment_sum_slot_values(void);
-float stat_calcSpirit(void);
-void cube::Interface::drawMerchantDialog(void);
-void cube::Interface::drawOptionsMenu(void);
+void __thiscall std_wstring_Tidy(void *this,char param_1,int param_2);
+void __thiscall cube::Interface::drawCharacterCreation (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this);
+undefined8 __thiscall cube::Interface::drawCharacterStatsPanel (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this);
+float __thiscall stat_calcArmor(void *this);
+float __thiscall Creature_compute_scale_factor(void *this);
+float __thiscall stat_calcManaRegen(void *this);
+float __thiscall Equipment_sum_slot_values(void *this);
+float __thiscall stat_calcSpirit(void *this);
+void __thiscall cube::Interface::drawMerchantDialog (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this);
+undefined8 __thiscall cube::Interface::drawOptionsMenu (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this);
 
 #endif

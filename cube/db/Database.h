@@ -3,8 +3,8 @@
 #define CUBE_DB_DATABASE_H
 #include "../include/cube_types.h"
 
-void cube::Database::ctor_1(void);
-void cube::Database::ctor_0(void);
-void cube::Database::vfunc_0(byte param_1);
+Database * __thiscall cube::Database::ctor_1(Database *this);
+void __thiscall cube::Database::ctor_0(Database *this);
+Database * __thiscall cube::Database::vfunc_0(Database *this,byte param_1);
 
 #endif

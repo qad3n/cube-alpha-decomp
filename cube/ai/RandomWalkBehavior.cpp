@@ -3,14 +3,12 @@
 
 /* cube::RandomWalkBehavior::ctor_0 @ 004dbf10 */
 
-void cube::RandomWalkBehavior::ctor_0(void)
+RandomWalkBehavior * __thiscall cube::RandomWalkBehavior::ctor_0(RandomWalkBehavior *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  in_ECX[1] = 0;
-  return;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  return this;
 }
 
 
@@ -18,13 +16,14 @@ void cube::RandomWalkBehavior::ctor_0(void)
 
 /* cube::RandomWalkBehavior::vfunc_0 @ 004dbf20 */
 
-void cube::RandomWalkBehavior::vfunc_0(int self,undefined4 param_2,int dt)
+undefined8 __thiscall
+cube::RandomWalkBehavior::vfunc_0
+          (RandomWalkBehavior *this,int self,undefined4 param_3,int dt)
 
 {
-  int *piVar1;
+  RandomWalkBehavior *pRVar1;
   uint uVar2;
   int timer;
-  int in_ECX;
   int iVar4;
   int iVar5;
   int iVar6;
@@ -36,7 +35,7 @@ void cube::RandomWalkBehavior::vfunc_0(int self,undefined4 param_2,int dt)
   int local_58;
   uint local_54;
   uint x;
-  int local_4c;
+  RandomWalkBehavior *local_4c;
   uint local_48;
   int yHi;
   int local_40;
@@ -53,14 +52,15 @@ void cube::RandomWalkBehavior::vfunc_0(int self,undefined4 param_2,int dt)
   
   local_c = DAT_0076aa78 ^ (uint)&z;
   *(ushort *)(self + 0x124) = *(ushort *)(self + 0x124) & 0xffbf;
-  piVar1 = (int *)(in_ECX + 4);
-  *piVar1 = *piVar1 - dt;
-  timer = *(int *)(in_ECX + 4);
-  if (*piVar1 < 0) {
+  pRVar1 = this + 4;
+  *(int *)pRVar1 = *(int *)pRVar1 - dt;
+  timer = *(int *)(this + 4);
+  if (*(int *)pRVar1 < 0) {
     timer = 0;
   }
   local_58 = self;
-  *(int *)(in_ECX + 4) = timer;
+  *(int *)(this + 4) = timer;
+  local_4c = this;
   if (timer == 0) {
     x = *(uint *)(self + 0x10);
     yHi = *(int *)(self + 0x14);
@@ -72,7 +72,6 @@ void cube::RandomWalkBehavior::vfunc_0(int self,undefined4 param_2,int dt)
     timer = local_54 - *(uint *)(self + 0x1c8);
     iVar7 = ((int)z - *(int *)(self + 0x1cc)) -
             (uint)(local_54 < *(uint *)(self + 0x1c8));
-    local_4c = in_ECX;
     local_20 = timer;
     local_1c = iVar7;
     uVar10 = __allmul(dxTargetX,local_24,dxTargetX,local_24);
@@ -124,8 +123,8 @@ void cube::RandomWalkBehavior::vfunc_0(int self,undefined4 param_2,int dt)
     *(int *)(local_4c + 4) = timer % 5000 + 3000;
     *(undefined1 *)(iVar7 + 0x68) = 0;
   }
-  __security_check_cookie(local_c ^ (uint)&z);
-  return;
+  uVar10 = __security_check_cookie(local_c ^ (uint)&z);
+  return uVar10;
 }
 
 

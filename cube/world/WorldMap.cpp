@@ -3,34 +3,36 @@
 
 /* cube::WorldMap::ctor_1 @ 005fae40 */
 
-void cube::WorldMap::ctor_1(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void __thiscall
+cube::WorldMap::ctor_1(WorldMap *this,undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   undefined4 *puVar2;
   undefined4 *puVar3;
-  uint *puVar4;
+  undefined4 *puVar4;
+  WorldMap *this_00;
   undefined2 uVar5;
-  undefined4 uVar6;
-  undefined4 *puVar7;
+  uint uVar6;
+  void *this_01;
+  WorldMap *pWVar7;
   undefined4 uVar8;
-  undefined4 *self;
+  undefined4 uVar9;
   int col;
-  uint uVar10;
+  uint uVar11;
   int row;
-  uint uVar12;
-  void *pvVar13;
+  Sprite *pSVar13;
   undefined2 *puVar14;
   undefined4 local_58;
   undefined4 local_54;
   undefined4 local_50;
   undefined2 local_4c;
-  void *local_48;
-  undefined4 *local_44;
+  Sprite *local_48;
+  WorldMap *local_44;
   undefined4 local_40;
   undefined4 local_3c [2];
   undefined1 local_31;
-  uint *local_30;
+  WorldMap *local_30;
   void *local_2c [4];
   undefined4 local_1c;
   uint local_18;
@@ -42,49 +44,50 @@ void cube::WorldMap::ctor_1(undefined4 param_1,undefined4 param_2,undefined4 par
   local_8 = 0xffffffff;
   puStack_c = &LAB_006f4999;
   local_10 = ExceptionList;
-  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar6 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  self[0x24] = 0xffffffff;
-  self[0x25] = 0xffffffff;
-  self[0x26] = 0xffffffff;
-  self[0x27] = 0xffffffff;
-  self[0x2a] = param_3;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x90) = 0xffffffff;
+  *(undefined4 *)(this + 0x94) = 0xffffffff;
+  *(undefined4 *)(this + 0x98) = 0xffffffff;
+  *(undefined4 *)(this + 0x9c) = 0xffffffff;
+  *(undefined4 *)(this + 0xa8) = param_3;
   local_3c[1] = param_1;
-  *(undefined1 *)(self + 0x28) = 0;
-  self[0x29] = param_1;
-  self[0x2b] = param_2;
-  self[0x20002e] = 0;
-  self[0x20002f] = 0;
-  local_44 = self;
-  Database::ctor_1(local_14);
-  self[0x20003e] = 1;
-  local_30 = self + 0x20003f;
-  *local_30 = 0;
-  self[0x200040] = 0;
-  self[0x200041] = 0;
+  this[0xa0] = (WorldMap)0x0;
+  *(undefined4 *)(this + 0xa4) = param_1;
+  *(undefined4 *)(this + 0xac) = param_2;
+  *(undefined4 *)(this + 0x8000b8) = 0;
+  *(undefined4 *)(this + 0x8000bc) = 0;
+  local_44 = this;
+  local_14 = uVar6;
+  Database::ctor_1((Database *)(this + 0x8000f0));
+  *(undefined4 *)(this + 0x8000f8) = 1;
+  local_30 = this + 0x8000fc;
+  *(uint *)local_30 = 0;
+  *(undefined4 *)(this + 0x800100) = 0;
+  *(undefined4 *)(this + 0x800104) = 0;
   local_8._0_1_ = 1;
   local_8._1_3_ = 0;
   local_48 = operator_new(0x60);
   local_8._0_1_ = 2;
-  if (local_48 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_48 == (Sprite *)0x0) {
+    this_01 = (void *)0x0;
   }
   else {
-    uVar6 = Sprite::ctor_0(param_1,0);
+    this_01 = (void *)Sprite::ctor_0(local_48,param_1,0);
   }
-  puVar7 = local_44;
+  pWVar7 = local_44;
   local_8._0_1_ = 1;
-  local_44[0x20002c] = uVar6;
-  VoxelModel_allocate(4,4,4);
+  *(void **)(local_44 + 0x8000b0) = this_01;
+  VoxelModel_allocate(this_01,4,4,4);
   row = 0;
   do {
     col = 0;
     do {
       if ((((row < 1) || (col < 1)) || (2 < row)) || (2 < col)) {
-        iVar1 = puVar7[0x20002c];
-        local_48 = (void *)CONCAT22(local_48._2_2_,0xa0a);
-        pvVar13 = local_48;
+        iVar1 = *(int *)(pWVar7 + 0x8000b0);
+        local_48 = (Sprite *)CONCAT22(local_48._2_2_,0xa0a);
+        pSVar13 = local_48;
         local_31 = 10;
         if (((row < 0) || (col < 0)) ||
            ((*(int *)(iVar1 + 0x44) <= row ||
@@ -97,10 +100,10 @@ void cube::WorldMap::ctor_1(undefined4 param_1,undefined4 param_2,undefined4 par
         }
         local_48._0_2_ = 0xa0a;
         uVar5 = local_48._0_2_;
-        local_48 = pvVar13;
+        local_48 = pSVar13;
       }
       else {
-        iVar1 = puVar7[0x20002c];
+        iVar1 = *(int *)(pWVar7 + 0x8000b0);
         local_4c = 0xffff;
         local_31 = 0xff;
         if ((((row < 0) || (col < 0)) || (*(int *)(iVar1 + 0x44) <= row)) ||
@@ -120,408 +123,414 @@ void cube::WorldMap::ctor_1(undefined4 param_1,undefined4 param_2,undefined4 par
     } while (col < 4);
     row = row + 1;
   } while (row < 4);
-  VoxelModel_build_mesh();
-  puVar4 = local_30;
-  puVar7 = puVar7 + 0x10002c;
+  VoxelModel_build_mesh(*(undefined4 *)(pWVar7 + 0x8000b0),uVar6);
+  this_00 = local_30;
+  pWVar7 = pWVar7 + 0x4000b0;
   row = 0x400;
   do {
     col = 0x400;
     do {
-      puVar7[-0x100000] = 0;
-      *puVar7 = 0;
-      puVar7 = puVar7 + 1;
+      *(undefined4 *)(pWVar7 + -0x400000) = 0;
+      *(undefined4 *)pWVar7 = 0;
+      pWVar7 = pWVar7 + 4;
       col = col + -1;
     } while (col != 0);
     row = row + -1;
   } while (row != 0);
   local_30 = operator_new(0x60);
-  uVar6 = local_3c[1];
+  uVar9 = local_3c[1];
   local_8._0_1_ = 3;
-  if (local_30 == (void *)0x0) {
+  if (local_30 == (WorldMap *)0x0) {
     uVar8 = 0;
   }
   else {
-    uVar8 = Sprite::ctor_0(local_3c[1],0);
+    uVar8 = Sprite::ctor_0((Sprite *)local_30,local_3c[1],0);
   }
+  pWVar7 = local_44;
   local_8._0_1_ = 1;
-  local_44[0x20002d] = uVar8;
+  *(undefined4 *)(local_44 + 0x8000b4) = uVar8;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("skull.cub",9);
+  string_assignPtrLen(local_2c,"skull.cub",9);
   local_8._0_1_ = 4;
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer(*(void **)(pWVar7 + 0x8000b4),(int)local_2c,(void *)0x0,1);
   local_8._0_1_ = 1;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
   local_30 = operator_new(0x60);
   local_8._0_1_ = 5;
-  if (local_30 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_30 == (WorldMap *)0x0) {
+    uVar9 = 0;
   }
   else {
-    uVar6 = Sprite::ctor_0(uVar6,0);
+    uVar9 = Sprite::ctor_0((Sprite *)local_30,uVar9,0);
   }
-  puVar7 = (undefined4 *)puVar4[1];
+  puVar2 = *(undefined4 **)(this_00 + 4);
   local_8 = CONCAT31(local_8._1_3_,1);
-  local_54 = uVar6;
-  if (&local_54 < puVar7) {
-    puVar2 = (undefined4 *)*puVar4;
-    if (&local_54 < puVar2) goto LAB_005fb18a;
-    puVar3 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar3) && ((int)puVar3 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+  local_54 = uVar9;
+  if (&local_54 < puVar2) {
+    puVar3 = *(undefined4 **)this_00;
+    if (&local_54 < puVar3) goto LAB_005fb18a;
+    puVar4 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar4) && ((int)puVar4 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar3 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar4 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = *(undefined4 *)(*puVar4 + ((int)&local_54 - (int)puVar2 >> 2) * 4);
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) =
+           *(undefined4 *)(*(uint *)this_00 + ((int)&local_54 - (int)puVar3 >> 2) * 4);
     }
   }
   else {
 LAB_005fb18a:
-    puVar2 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar2) && ((int)puVar2 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+    puVar3 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar3) && ((int)puVar3 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar2 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar3 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = uVar6;
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) = uVar9;
     }
   }
-  puVar4[1] = puVar4[1] + 4;
+  *(uint *)(this_00 + 4) = *(uint *)(this_00 + 4) + 4;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("map-tile-plains.cub",0x13);
+  string_assignPtrLen(local_2c,"map-tile-plains.cub",0x13);
   local_8._0_1_ = 6;
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer((void *)**(undefined4 **)this_00,(int)local_2c,(void *)0x0,1);
   local_8._0_1_ = 1;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
   local_30 = operator_new(0x60);
   local_8._0_1_ = 7;
-  if (local_30 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_30 == (WorldMap *)0x0) {
+    uVar9 = 0;
   }
   else {
-    uVar6 = Sprite::ctor_0(local_3c[1],0);
+    uVar9 = Sprite::ctor_0((Sprite *)local_30,local_3c[1],0);
   }
-  puVar7 = (undefined4 *)puVar4[1];
+  puVar2 = *(undefined4 **)(this_00 + 4);
   local_8 = CONCAT31(local_8._1_3_,1);
-  local_50 = uVar6;
-  if (&local_50 < puVar7) {
-    puVar2 = (undefined4 *)*puVar4;
-    if (&local_50 < puVar2) goto LAB_005fb2eb;
-    puVar3 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar3) && ((int)puVar3 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+  local_50 = uVar9;
+  if (&local_50 < puVar2) {
+    puVar3 = *(undefined4 **)this_00;
+    if (&local_50 < puVar3) goto LAB_005fb2eb;
+    puVar4 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar4) && ((int)puVar4 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar3 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar4 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = *(undefined4 *)(*puVar4 + ((int)&local_50 - (int)puVar2 >> 2) * 4);
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) =
+           *(undefined4 *)(*(uint *)this_00 + ((int)&local_50 - (int)puVar3 >> 2) * 4);
     }
   }
   else {
 LAB_005fb2eb:
-    puVar2 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar2) && ((int)puVar2 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+    puVar3 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar3) && ((int)puVar3 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar2 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar3 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = uVar6;
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) = uVar9;
     }
   }
-  puVar4[1] = puVar4[1] + 4;
+  *(uint *)(this_00 + 4) = *(uint *)(this_00 + 4) + 4;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("map-tile-village.cub",0x14);
+  string_assignPtrLen(local_2c,"map-tile-village.cub",0x14);
   local_8._0_1_ = 8;
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer(*(void **)(*(uint *)this_00 + 4),(int)local_2c,(void *)0x0,1);
   local_8._0_1_ = 1;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
   local_30 = operator_new(0x60);
   local_8._0_1_ = 9;
-  if (local_30 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_30 == (WorldMap *)0x0) {
+    uVar9 = 0;
   }
   else {
-    uVar6 = Sprite::ctor_0(local_3c[1],0);
+    uVar9 = Sprite::ctor_0((Sprite *)local_30,local_3c[1],0);
   }
-  puVar7 = (undefined4 *)puVar4[1];
+  puVar2 = *(undefined4 **)(this_00 + 4);
   local_8 = CONCAT31(local_8._1_3_,1);
-  local_3c[0] = uVar6;
-  if (local_3c < puVar7) {
-    puVar2 = (undefined4 *)*puVar4;
-    if (local_3c < puVar2) goto LAB_005fb448;
-    puVar3 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar3) && ((int)puVar3 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+  local_3c[0] = uVar9;
+  if (local_3c < puVar2) {
+    puVar3 = *(undefined4 **)this_00;
+    if (local_3c < puVar3) goto LAB_005fb448;
+    puVar4 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar4) && ((int)puVar4 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar3 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar4 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = *(undefined4 *)(*puVar4 + ((int)local_3c - (int)puVar2 >> 2) * 4);
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) =
+           *(undefined4 *)(*(uint *)this_00 + ((int)local_3c - (int)puVar3 >> 2) * 4);
     }
   }
   else {
 LAB_005fb448:
-    puVar2 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar2) && ((int)puVar2 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+    puVar3 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar3) && ((int)puVar3 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar2 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar3 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = uVar6;
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) = uVar9;
     }
   }
-  puVar4[1] = puVar4[1] + 4;
+  *(uint *)(this_00 + 4) = *(uint *)(this_00 + 4) + 4;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("map-tile-forest.cub",0x13);
+  string_assignPtrLen(local_2c,"map-tile-forest.cub",0x13);
   local_8._0_1_ = 10;
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer(*(void **)(*(uint *)this_00 + 8),(int)local_2c,(void *)0x0,1);
   local_8._0_1_ = 1;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
   local_30 = operator_new(0x60);
   local_8._0_1_ = 0xb;
-  if (local_30 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_30 == (WorldMap *)0x0) {
+    uVar9 = 0;
   }
   else {
-    uVar6 = Sprite::ctor_0(local_3c[1],0);
+    uVar9 = Sprite::ctor_0((Sprite *)local_30,local_3c[1],0);
   }
-  puVar7 = (undefined4 *)puVar4[1];
+  puVar2 = *(undefined4 **)(this_00 + 4);
   local_8 = CONCAT31(local_8._1_3_,1);
-  local_58 = uVar6;
-  if (&local_58 < puVar7) {
-    puVar2 = (undefined4 *)*puVar4;
-    if (&local_58 < puVar2) goto LAB_005fb5a5;
-    puVar3 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar3) && ((int)puVar3 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+  local_58 = uVar9;
+  if (&local_58 < puVar2) {
+    puVar3 = *(undefined4 **)this_00;
+    if (&local_58 < puVar3) goto LAB_005fb5a5;
+    puVar4 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar4) && ((int)puVar4 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar3 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar4 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = *(undefined4 *)(*puVar4 + ((int)&local_58 - (int)puVar2 >> 2) * 4);
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) =
+           *(undefined4 *)(*(uint *)this_00 + ((int)&local_58 - (int)puVar3 >> 2) * 4);
     }
   }
   else {
 LAB_005fb5a5:
-    puVar2 = (undefined4 *)puVar4[2];
-    if ((puVar7 == puVar2) && ((int)puVar2 - (int)puVar7 >> 2 == 0)) {
-      row = (int)((int)puVar7 - *puVar4) >> 2;
+    puVar3 = *(undefined4 **)(this_00 + 8);
+    if ((puVar2 == puVar3) && ((int)puVar3 - (int)puVar2 >> 2 == 0)) {
+      row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
       if (row == 0x3fffffff) {
         std::_Xlength_error("vector<T> too long");
       }
-      local_30 = (uint *)(row + 1);
-      uVar12 = (int)((int)puVar2 - *puVar4) >> 2;
-      if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-        pvVar13 = (void *)0x0;
+      local_30 = (WorldMap *)(row + 1);
+      uVar6 = (int)((int)puVar3 - *(uint *)this_00) >> 2;
+      if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+        pSVar13 = (Sprite *)0x0;
       }
       else {
-        pvVar13 = (void *)(uVar12 + (uVar12 >> 1));
+        pSVar13 = (Sprite *)(uVar6 + (uVar6 >> 1));
       }
-      if (pvVar13 < local_30) {
-        pvVar13 = local_30;
+      if (pSVar13 < local_30) {
+        pSVar13 = (Sprite *)local_30;
       }
-      std_vector_grow_realloc_stride4(pvVar13);
+      std_vector_grow_realloc_stride4(this_00,(uint)pSVar13);
     }
-    if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-      *(undefined4 *)puVar4[1] = uVar6;
+    if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+      **(undefined4 **)(this_00 + 4) = uVar9;
     }
   }
-  puVar4[1] = puVar4[1] + 4;
+  *(uint *)(this_00 + 4) = *(uint *)(this_00 + 4) + 4;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("map-tile-mountains.cub",0x16);
+  string_assignPtrLen(local_2c,"map-tile-mountains.cub",0x16);
   local_8._0_1_ = 0xc;
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer(*(void **)(*(uint *)this_00 + 0xc),(int)local_2c,(void *)0x0,1);
   local_8._0_1_ = 1;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
   local_30 = operator_new(0x60);
   local_8._0_1_ = 0xd;
-  if (local_30 == (void *)0x0) {
-    uVar6 = 0;
+  if (local_30 == (WorldMap *)0x0) {
+    uVar9 = 0;
   }
   else {
-    uVar6 = Sprite::ctor_0(local_3c[1],0);
+    uVar9 = Sprite::ctor_0((Sprite *)local_30,local_3c[1],0);
   }
-  puVar7 = (undefined4 *)puVar4[1];
+  puVar2 = *(undefined4 **)(this_00 + 4);
   local_8 = CONCAT31(local_8._1_3_,1);
-  local_40 = uVar6;
-  if (&local_40 < puVar7) {
-    puVar2 = (undefined4 *)*puVar4;
-    if (puVar2 <= &local_40) {
-      puVar3 = (undefined4 *)puVar4[2];
-      if ((puVar7 == puVar3) && ((int)puVar3 - (int)puVar7 >> 2 == 0)) {
-        row = (int)((int)puVar7 - *puVar4) >> 2;
+  local_40 = uVar9;
+  if (&local_40 < puVar2) {
+    puVar3 = *(undefined4 **)this_00;
+    if (puVar3 <= &local_40) {
+      puVar4 = *(undefined4 **)(this_00 + 8);
+      if ((puVar2 == puVar4) && ((int)puVar4 - (int)puVar2 >> 2 == 0)) {
+        row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
         if (row == 0x3fffffff) {
           std::_Xlength_error("vector<T> too long");
         }
-        uVar10 = row + 1;
-        uVar12 = (int)((int)puVar3 - *puVar4) >> 2;
-        if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-          uVar12 = 0;
+        uVar11 = row + 1;
+        uVar6 = (int)((int)puVar4 - *(uint *)this_00) >> 2;
+        if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+          uVar6 = 0;
         }
         else {
-          uVar12 = uVar12 + (uVar12 >> 1);
+          uVar6 = uVar6 + (uVar6 >> 1);
         }
-        if (uVar12 < uVar10) {
-          uVar12 = uVar10;
+        if (uVar6 < uVar11) {
+          uVar6 = uVar11;
         }
-        std_vector_grow_realloc_stride4(uVar12);
+        std_vector_grow_realloc_stride4(this_00,uVar6);
       }
-      if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-        *(undefined4 *)puVar4[1] =
-             *(undefined4 *)(*puVar4 + ((int)&local_40 - (int)puVar2 >> 2) * 4);
+      if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+        **(undefined4 **)(this_00 + 4) =
+             *(undefined4 *)(*(uint *)this_00 + ((int)&local_40 - (int)puVar3 >> 2) * 4);
       }
       goto LAB_005fb753;
     }
   }
-  puVar2 = (undefined4 *)puVar4[2];
-  if ((puVar7 == puVar2) && ((int)puVar2 - (int)puVar7 >> 2 == 0)) {
-    row = (int)((int)puVar7 - *puVar4) >> 2;
+  puVar3 = *(undefined4 **)(this_00 + 8);
+  if ((puVar2 == puVar3) && ((int)puVar3 - (int)puVar2 >> 2 == 0)) {
+    row = (int)((int)puVar2 - *(uint *)this_00) >> 2;
     if (row == 0x3fffffff) {
       std::_Xlength_error("vector<T> too long");
     }
-    uVar10 = row + 1;
-    uVar12 = (int)((int)puVar2 - *puVar4) >> 2;
-    if (0x3fffffff - (uVar12 >> 1) < uVar12) {
-      uVar12 = 0;
+    uVar11 = row + 1;
+    uVar6 = (int)((int)puVar3 - *(uint *)this_00) >> 2;
+    if (0x3fffffff - (uVar6 >> 1) < uVar6) {
+      uVar6 = 0;
     }
     else {
-      uVar12 = uVar12 + (uVar12 >> 1);
+      uVar6 = uVar6 + (uVar6 >> 1);
     }
-    if (uVar12 < uVar10) {
-      uVar12 = uVar10;
+    if (uVar6 < uVar11) {
+      uVar6 = uVar11;
     }
-    std_vector_grow_realloc_stride4(uVar12);
+    std_vector_grow_realloc_stride4(this_00,uVar6);
   }
-  if ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
-    *(undefined4 *)puVar4[1] = uVar6;
+  if (*(undefined4 **)(this_00 + 4) != (undefined4 *)0x0) {
+    **(undefined4 **)(this_00 + 4) = uVar9;
   }
 LAB_005fb753:
-  puVar4[1] = puVar4[1] + 4;
+  *(uint *)(this_00 + 4) = *(uint *)(this_00 + 4) + 4;
   local_18 = 0xf;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-  string_assignPtrLen("map-tile-hills.cub",0x12);
+  string_assignPtrLen(local_2c,"map-tile-hills.cub",0x12);
   local_8 = CONCAT31(local_8._1_3_,0xe);
-  VoxelModel_load_from_file_or_buffer(local_2c,0,1);
+  VoxelModel_load_from_file_or_buffer(*(void **)(*(uint *)this_00 + 0x10),(int)local_2c,(void *)0x0,1);
+  pWVar7 = local_44;
   if (0xf < local_18) {
     operator_delete(local_2c[0]);
   }
-  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(local_44 + 0x200036),0x80000400);
-  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(local_44 + 0x200030),0x80000400);
+  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(local_44 + 0x8000d8),0x80000400);
+  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(pWVar7 + 0x8000c0),0x80000400);
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -532,11 +541,10 @@ LAB_005fb753:
 
 /* cube::WorldMap::ctor_0 @ 005fb890 */
 
-void cube::WorldMap::ctor_0(void)
+void __thiscall cube::WorldMap::ctor_0(WorldMap *this)
 
 {
   uint uVar1;
-  undefined4 *self;
   int *node;
   void *local_10;
   undefined1 *puStack_c;
@@ -546,25 +554,25 @@ void cube::WorldMap::ctor_0(void)
   local_10 = ExceptionList;
   uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  node = (int *)self[0x20003f];
+  *(undefined ***)this = vftable;
+  node = *(int **)(this + 0x8000fc);
   local_8 = 1;
-  if (node != (int *)self[0x200040]) {
+  if (node != *(int **)(this + 0x800100)) {
     do {
       if ((undefined4 *)*node != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)*node)(1,uVar1);
       }
       node = node + 1;
-    } while (node != (int *)self[0x200040]);
+    } while (node != *(int **)(this + 0x800100));
   }
-  WorldMap_ctor();
-  DeleteCriticalSection((LPCRITICAL_SECTION)(self + 0x200036));
-  DeleteCriticalSection((LPCRITICAL_SECTION)(self + 0x200030));
-  if ((void *)self[0x20003f] != (void *)0x0) {
-    operator_delete((void *)self[0x20003f]);
+  WorldMap_ctor(this);
+  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x8000d8));
+  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x8000c0));
+  if (*(void **)(this + 0x8000fc) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x8000fc));
   }
   local_8 = 0xffffffff;
-  Database::ctor_0();
+  Database::ctor_0((Database *)(this + 0x8000f0));
   ExceptionList = local_10;
   return;
 }
@@ -574,16 +582,14 @@ void cube::WorldMap::ctor_0(void)
 
 /* cube::WorldMap::vfunc_0 @ 005fbad0 */
 
-void cube::WorldMap::vfunc_0(byte flags)
+WorldMap * __thiscall cube::WorldMap::vfunc_0(WorldMap *this,byte flags)
 
 {
-  void *self;
-  
-  ctor_0();
+  ctor_0(this);
   if ((flags & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -595,21 +601,22 @@ void cube::WorldMap::vfunc_0(byte flags)
  */
 /* Global::WorldMap_ctor @ 00601f80 */
 
-void WorldMap_ctor(void)
+void __thiscall WorldMap_ctor(void *this)
 
 {
+  void *this_00;
   void *pvVar1;
-  char cVar2;
-  int self;
-  undefined4 *puVar3;
-  int *piVar4;
-  int col;
-  int iVar6;
+  undefined4 *puVar2;
+  bool bVar3;
+  basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_> *this_01;
+  basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_> *pbVar4;
+  int iVar5;
+  size_t sVar6;
   void *local_44;
   undefined4 local_40;
   undefined4 local_3c;
   int local_38;
-  int local_34;
+  basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_> *local_34;
   int row;
   void *local_2c [4];
   undefined4 local_1c;
@@ -624,23 +631,24 @@ void WorldMap_ctor(void)
   local_10 = ExceptionList;
   local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  local_34 = self;
-  cVar2 = handle_isOpen(local_14);
-  if (cVar2 != '\0') {
+  this_00 = (void *)((int)this + 0x8000f0);
+  local_34 = this;
+  bVar3 = handle_isOpen(this_00);
+  if (bVar3) {
     local_44 = (void *)0x0;
     local_40 = 0;
     local_3c = 0;
     local_38 = 0;
     local_8 = 0;
-    Vector_Resize(4);
-    *(undefined4 *)(local_38 + (int)local_44) = *(undefined4 *)(self + 0x8000bc);
+    Vector_Resize(&local_44,4);
+    *(undefined4 *)(local_38 + (int)local_44) = *(undefined4 *)((int)this + 0x8000bc);
     local_38 = local_38 + 4;
     local_18 = 0xf;
     local_1c = 0;
     local_2c[0] = (void *)((uint)local_2c[0] & 0xffffff00);
-    string_assignPtrLen("discovered",10);
+    string_assignPtrLen(local_2c,"discovered",10);
     local_8 = CONCAT31(local_8._1_3_,1);
-    db_storeBlobVec(local_2c,&local_44);
+    db_storeBlobVec(this_00,local_2c,(int *)&local_44);
     if (0xf < local_18) {
       operator_delete(local_2c[0]);
     }
@@ -651,44 +659,46 @@ void WorldMap_ctor(void)
   }
   *(undefined4 *)(local_34 + 0x8000bc) = 0;
   row = 0;
-  puVar3 = (undefined4 *)(local_34 + 0xb0);
+  pbVar4 = local_34 + 0xb0;
   do {
-    col = 0;
+    iVar5 = 0;
     do {
-      pvVar1 = (void *)*puVar3;
+      pvVar1 = *(void **)pbVar4;
       if (pvVar1 != (void *)0x0) {
         std::basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_>::ctor_16
-                  (row,col);
+                  (local_34,row,iVar5);
         _eh_vector_destructor_iterator_(pvVar1,0x34,0x1000,cube::ZoneTile::ctor_0);
         operator_delete(pvVar1);
       }
-      col = col + 1;
-      puVar3 = puVar3 + 1;
-    } while (col < 0x400);
+      iVar5 = iVar5 + 1;
+      pbVar4 = pbVar4 + 4;
+    } while (iVar5 < 0x400);
     row = row + 1;
   } while (row < 0x400);
   row = 0;
-  piVar4 = (int *)(&UNK_00400080.field_0x30 + local_34);
+  pbVar4 = local_34 + 0x4000b0;
+  this_01 = local_34;
   do {
-    iVar6 = 0;
-    col = row;
+    sVar6 = 0;
+    iVar5 = row;
     do {
-      puVar3 = (undefined4 *)*piVar4;
-      if (puVar3 != (undefined4 *)0x0) {
+      puVar2 = *(undefined4 **)pbVar4;
+      if (puVar2 != (undefined4 *)0x0) {
         std::basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_>::ctor_14
-                  (col,iVar6);
-        (**(code **)*puVar3)(1);
-        *piVar4 = 0;
-        col = row;
+                  (this_01,iVar5,sVar6);
+        (**(code **)*puVar2)(1);
+        *(int *)pbVar4 = 0;
+        iVar5 = row;
+        this_01 = local_34;
       }
-      iVar6 = iVar6 + 1;
-      piVar4 = piVar4 + 1;
-    } while (iVar6 < 0x400);
-    row = col + 1;
+      sVar6 = sVar6 + 1;
+      pbVar4 = pbVar4 + 4;
+    } while ((int)sVar6 < 0x400);
+    row = iVar5 + 1;
   } while (row < 0x400);
-  cVar2 = handle_isOpen();
-  if (cVar2 != '\0') {
-    handle_freeMember4();
+  bVar3 = handle_isOpen(this_00);
+  if (bVar3) {
+    handle_freeMember4(this_00);
   }
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

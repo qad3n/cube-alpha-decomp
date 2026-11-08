@@ -4,9 +4,9 @@ Best-effort analysis of functions automation could not name (still `FUN_`), from
 sub-agent audit: proposed name, purpose, confidence, key variables. Inline `[AUDIT]`
 comments with the same content are also written above each function in the .cpp files.
 
-**3429 functions analyzed** — confidence: high=1578, med=1172, low=679.
+**3427 functions analyzed** — confidence: high=1576, med=1172, low=679.
 
-## audit (1121)
+## audit (1119)
 
 | addr | proposed name | conf | purpose |
 |---|---|---|---|
@@ -554,8 +554,6 @@ comments with the same content are also written above each function in the .cpp 
 | 5fb860 | `unwind_free_object` | high | SEH cleanup funclet: frees an object (operator_delete); referenced by many Catch_All handlers |
 | 5fbb30 | `vector_reallocate` | high | Reallocates vector storage (operator_new + FUN_00456f70 move + operator_delete) |
 | 5fbc10 | `vector_reserveGrow` | high | Vector capacity growth guard; throws length_error ('vector<T> too long') on overflow |
-| 627ce0 | `security_cookie_guard_a` | high | Stack cookie check stub (validates __security_check_cookie); trivial |
-| 627d50 | `security_cookie_guard_b` | high | Stack cookie check stub; trivial shared guard |
 | 62f9b0 | `map_insertRebalance` | high | std::map/_Tree insert with rebalance; throws length_error ('map/set<T> too long') |
 | 62fbc0 | `map_insertUnique` | high | std::map insert-unique (FUN_004c9580 compare); throws 'map/set<T> too long' on overflow |
 | 632640 | `std::list<Node*>::_clear_nodes` | high | MSVC std::list: unlinks all nodes and frees the sentinel/head node via operator_delete |

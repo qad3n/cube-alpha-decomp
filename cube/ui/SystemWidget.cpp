@@ -3,10 +3,10 @@
 
 /* cube::SystemWidget::ctor_0 @ 00587660 */
 
-void cube::SystemWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+SystemWidget * __thiscall
+cube::SystemWidget::ctor_0(SystemWidget *this,undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  undefined4 *in_ECX;
   void *local_28 [4];
   undefined4 local_18;
   uint local_14;
@@ -21,18 +21,18 @@ void cube::SystemWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4
   local_14 = 7;
   local_18 = 0;
   local_28[0] = (void *)((uint)local_28[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_28,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,local_28);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,local_28);
   if (7 < local_14) {
     operator_delete(local_28[0]);
   }
-  in_ECX[0x59] = param_3;
-  *in_ECX = vftable;
-  in_ECX[9] = vftable;
-  in_ECX[0x58] = 0xffffffff;
+  *(undefined4 *)(this + 0x164) = param_3;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0xffffffff;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -40,24 +40,32 @@ void cube::SystemWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4
 
 /* cube::SystemWidget::vfunc_1 @ 00587710 */
 
-void cube::SystemWidget::vfunc_1(void)
+void __thiscall cube::SystemWidget::vfunc_1(SystemWidget *this)
 
 {
   uint uVar1;
-  int fontLoaded;
-  int self;
-  float fVar3;
+  void *this_00;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float extraout_ST0_03;
+  float extraout_ST0_04;
+  float extraout_ST0_05;
+  float extraout_ST0_06;
+  float extraout_ST0_07;
+  undefined8 uVar2;
+  undefined4 uVar3;
   undefined4 uVar4;
-  undefined4 uVar5;
+  float fVar5;
   undefined4 uVar6;
   undefined4 uVar7;
   undefined4 uVar8;
-  undefined4 uVar9;
+  float fVar9;
   undefined4 *puVar10;
   undefined4 *puVar11;
   undefined4 *puVar12;
   undefined4 uVar13;
-  undefined4 uVar14;
   void *local_c4 [4];
   undefined4 local_b4;
   uint local_b0;
@@ -106,9 +114,9 @@ void cube::SystemWidget::vfunc_1(void)
   local_7c = 0;
   local_8c[0] = (void *)((uint)local_8c[0] & 0xffff0000);
   local_14 = uVar1;
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(local_8c,L"resource1.dat",0xd);
   local_8 = 0;
-  fontLoaded = FontCache_find_or_create_scalable(local_8c);
+  this_00 = (void *)FontCache_find_or_create_scalable(*(void **)(*(int *)(this + 4) + 0x34),local_8c);
   local_8 = 0xffffffff;
   if (7 < local_78) {
     operator_delete(local_8c[0]);
@@ -116,35 +124,36 @@ void cube::SystemWidget::vfunc_1(void)
   local_78 = 7;
   local_7c = 0;
   local_8c[0] = (void *)((uint)local_8c[0] & 0xffff0000);
-  if (fontLoaded != 0) {
-    (**(code **)(**(int **)(self + 4) + 0x40))(*(undefined4 *)(self + 0x148),uVar1);
-    Widget_computeBoundsFloat(&mouseY);
-    *(undefined4 *)(self + 0x160) = 0xffffffff;
+  if (this_00 != (void *)0x0) {
+    uVar4 = *(undefined4 *)(this + 0x148);
+    (**(code **)(**(int **)(this + 4) + 0x40))(uVar4,uVar1);
+    uVar2 = Widget_computeBoundsFloat(this,&mouseY);
+    *(undefined4 *)(this + 0x160) = 0xffffffff;
     local_24 = 0x3f800000;
     local_20 = 0x3f800000;
     local_1c = 0x3f800000;
     local_18 = 0x3f800000;
     if (0.0f <= mouseY) {
-      fVar3 = (float)security_cookie_guard_b();
-      if (((mouseY < (float)fVar3) && (10.0f <= mouseX)) && (mouseX < 40.0f)) {
-        *(undefined4 *)(self + 0x160) = 0;
+      lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),uVar4);
+      if (((mouseY < (float)extraout_ST0) && (10.0f <= mouseX)) && (mouseX < 40.0f)) {
+        *(undefined4 *)(this + 0x160) = 0;
         local_24 = 0x3e4ccccd;
         local_20 = 0x3f800000;
         local_1c = 0x3f800000;
         local_18 = 0x3f800000;
       }
     }
-    u16string_assignCStr(L"Options");
-    uVar14 = 1;
+    uVar2 = u16string_assignCStr(local_74,L"Options");
     uVar13 = 1;
+    uVar1 = 1;
     puVar11 = &local_5c;
     puVar12 = &local_44;
     puVar10 = &local_34;
-    uVar9 = 0;
+    fVar9 = 0.0f;
     uVar8 = 0;
     uVar7 = 0;
     uVar6 = 0x40400000;
-    uVar5 = 0x41600000;
+    fVar5 = 14.0f;
     local_8 = 1;
     local_5c = 0;
     local_58 = 0;
@@ -158,26 +167,25 @@ void cube::SystemWidget::vfunc_1(void)
     local_30 = 0x3f800000;
     local_2c = 0x3f800000;
     local_28 = 0x3f800000;
-    uVar4 = 0x41f00000;
-    fVar3 = (float)security_cookie_guard_b(0x41f00000,0x41600000,0x40400000,0,0,0,puVar10,puVar12,puVar11,1,1
-                                 );
-    Font_drawTextTransformed(local_74,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar10,puVar12,
-                 puVar11,uVar13,uVar14);
+    uVar3 = 0x41f00000;
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x41f00000);
+    Font_drawTextTransformed(this_00,local_74,(float)extraout_ST0_00 * 0.5f,uVar3,fVar5,uVar6,uVar7,uVar8,fVar9,
+                 puVar10,puVar12,puVar11,uVar1,uVar13);
     local_8 = 0xffffffff;
     if (7 < local_60) {
       operator_delete(local_74[0]);
     }
-    u16string_assignCStr(L"Options");
-    uVar14 = 1;
+    uVar2 = u16string_assignCStr(local_74,L"Options");
     uVar13 = 1;
+    uVar1 = 1;
     puVar11 = &local_34;
     puVar12 = &local_44;
     puVar10 = &local_24;
-    uVar9 = 0;
+    fVar9 = 0.0f;
     uVar8 = 0;
     uVar7 = 0;
     uVar6 = 0;
-    uVar5 = 0x41600000;
+    fVar5 = 14.0f;
     local_8 = 2;
     local_34 = 0;
     local_30 = 0;
@@ -187,10 +195,10 @@ void cube::SystemWidget::vfunc_1(void)
     local_40 = 0;
     local_3c = 0;
     local_38 = 0;
-    uVar4 = 0x41f00000;
-    fVar3 = (float)security_cookie_guard_b(0x41f00000,0x41600000,0,0,0,0,puVar10,puVar12,puVar11,1,1);
-    Font_drawTextTransformed(local_74,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar10,puVar12,
-                 puVar11,uVar13,uVar14);
+    uVar3 = 0x41f00000;
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x41f00000);
+    uVar2 = Font_drawTextTransformed(this_00,local_74,(float)extraout_ST0_01 * 0.5f,uVar3,fVar5,uVar6,uVar7,uVar8
+                         ,fVar9,puVar10,puVar12,puVar11,uVar1,uVar13);
     local_8 = 0xffffffff;
     if (7 < local_60) {
       operator_delete(local_74[0]);
@@ -200,26 +208,26 @@ void cube::SystemWidget::vfunc_1(void)
     local_1c = 0x3f800000;
     local_18 = 0x3f800000;
     if (0.0f <= mouseY) {
-      fVar3 = (float)security_cookie_guard_b();
-      if (((mouseY < (float)fVar3) && (40.0f <= mouseX)) && (mouseX < 70.0f)) {
-        *(undefined4 *)(self + 0x160) = 1;
+      lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),uVar4);
+      if (((mouseY < (float)extraout_ST0_02) && (40.0f <= mouseX)) && (mouseX < 70.0f)) {
+        *(undefined4 *)(this + 0x160) = 1;
         local_24 = 0x3e4ccccd;
         local_20 = 0x3f800000;
         local_1c = 0x3f800000;
         local_18 = 0x3f800000;
       }
     }
-    u16string_assignCStr(L"Start Menu");
-    uVar14 = 1;
+    uVar2 = u16string_assignCStr(local_74,L"Start Menu");
     uVar13 = 1;
+    uVar1 = 1;
     puVar11 = &local_34;
     puVar12 = &local_44;
     puVar10 = &local_5c;
-    uVar9 = 0;
+    fVar9 = 0.0f;
     uVar8 = 0;
     uVar7 = 0;
     uVar6 = 0x40400000;
-    uVar5 = 0x41600000;
+    fVar5 = 14.0f;
     local_8 = 3;
     local_34 = 0;
     local_30 = 0;
@@ -233,26 +241,25 @@ void cube::SystemWidget::vfunc_1(void)
     local_58 = 0x3f800000;
     local_54 = 0x3f800000;
     local_50 = 0x3f800000;
-    uVar4 = 0x42700000;
-    fVar3 = (float)security_cookie_guard_b(0x42700000,0x41600000,0x40400000,0,0,0,puVar10,puVar12,puVar11,1,1
-                                 );
-    Font_drawTextTransformed(local_74,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar10,puVar12,
-                 puVar11,uVar13,uVar14);
+    uVar3 = 0x42700000;
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x42700000);
+    Font_drawTextTransformed(this_00,local_74,(float)extraout_ST0_03 * 0.5f,uVar3,fVar5,uVar6,uVar7,uVar8,fVar9,
+                 puVar10,puVar12,puVar11,uVar1,uVar13);
     local_8 = 0xffffffff;
     if (7 < local_60) {
       operator_delete(local_74[0]);
     }
-    u16string_assignCStr(L"Start Menu");
-    uVar14 = 1;
+    uVar2 = u16string_assignCStr(local_74,L"Start Menu");
     uVar13 = 1;
+    uVar1 = 1;
     puVar11 = &local_34;
     puVar12 = &local_44;
     puVar10 = &local_24;
-    uVar9 = 0;
+    fVar9 = 0.0f;
     uVar8 = 0;
     uVar7 = 0;
     uVar6 = 0;
-    uVar5 = 0x41600000;
+    fVar5 = 14.0f;
     local_8 = 4;
     local_34 = 0;
     local_30 = 0;
@@ -262,10 +269,10 @@ void cube::SystemWidget::vfunc_1(void)
     local_40 = 0;
     local_3c = 0;
     local_38 = 0;
-    uVar4 = 0x42700000;
-    fVar3 = (float)security_cookie_guard_b(0x42700000,0x41600000,0,0,0,0,puVar10,puVar12,puVar11,1,1);
-    Font_drawTextTransformed(local_74,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar10,puVar12,
-                 puVar11,uVar13,uVar14);
+    uVar3 = 0x42700000;
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x42700000);
+    uVar2 = Font_drawTextTransformed(this_00,local_74,(float)extraout_ST0_04 * 0.5f,uVar3,fVar5,uVar6,uVar7,uVar8
+                         ,fVar9,puVar10,puVar12,puVar11,uVar1,uVar13);
     local_8 = 0xffffffff;
     if (7 < local_60) {
       operator_delete(local_74[0]);
@@ -275,26 +282,26 @@ void cube::SystemWidget::vfunc_1(void)
     local_1c = 0x3f800000;
     local_18 = 0x3f800000;
     if (0.0f <= mouseY) {
-      fVar3 = (float)security_cookie_guard_b();
-      if (((mouseY < (float)fVar3) && (70.0f <= mouseX)) && (mouseX < 100.0f)) {
-        *(undefined4 *)(self + 0x160) = 2;
+      lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),uVar4);
+      if (((mouseY < (float)extraout_ST0_05) && (70.0f <= mouseX)) && (mouseX < 100.0f)) {
+        *(undefined4 *)(this + 0x160) = 2;
         local_24 = 0x3e4ccccd;
         local_20 = 0x3f800000;
         local_1c = 0x3f800000;
         local_18 = 0x3f800000;
       }
     }
-    u16string_assignCStr(L"Exit Game");
-    uVar14 = 1;
-    uVar13 = 1;
+    uVar2 = u16string_assignCStr(local_74,L"Exit Game");
+    uVar8 = 1;
+    uVar1 = 1;
     puVar11 = &local_34;
     puVar12 = &local_44;
     puVar10 = &local_5c;
-    uVar9 = 0;
-    uVar8 = 0;
+    fVar9 = 0.0f;
     uVar7 = 0;
-    uVar6 = 0x40400000;
-    uVar5 = 0x41600000;
+    uVar6 = 0;
+    uVar3 = 0x40400000;
+    fVar5 = 14.0f;
     local_8 = 5;
     local_34 = 0;
     local_30 = 0;
@@ -309,25 +316,24 @@ void cube::SystemWidget::vfunc_1(void)
     local_54 = 0x3f800000;
     local_50 = 0x3f800000;
     uVar4 = 0x42b40000;
-    fVar3 = (float)security_cookie_guard_b(0x42b40000,0x41600000,0x40400000,0,0,0,puVar10,puVar12,puVar11,1,1
-                                 );
-    Font_drawTextTransformed(local_74,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar10,puVar12,
-                 puVar11,uVar13,uVar14);
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x42b40000);
+    Font_drawTextTransformed(this_00,local_74,(float)extraout_ST0_06 * 0.5f,uVar4,fVar5,uVar3,uVar6,uVar7,fVar9,
+                 puVar10,puVar12,puVar11,uVar1,uVar8);
     local_8 = 0xffffffff;
     if (7 < local_60) {
       operator_delete(local_74[0]);
     }
-    u16string_assignCStr(L"Exit Game");
-    uVar14 = 1;
-    uVar13 = 1;
+    uVar2 = u16string_assignCStr(local_c4,L"Exit Game");
+    uVar8 = 1;
+    uVar1 = 1;
     puVar12 = &local_9c;
     puVar10 = &local_ac;
     puVar11 = &local_24;
-    uVar9 = 0;
-    uVar8 = 0;
+    fVar9 = 0.0f;
     uVar7 = 0;
     uVar6 = 0;
-    uVar5 = 0x41600000;
+    uVar3 = 0;
+    fVar5 = 14.0f;
     local_8 = 6;
     local_9c = 0;
     local_98 = 0;
@@ -338,9 +344,9 @@ void cube::SystemWidget::vfunc_1(void)
     local_a4 = 0;
     local_a0 = 0;
     uVar4 = 0x42b40000;
-    fVar3 = (float)security_cookie_guard_b(0x42b40000,0x41600000,0,0,0,0,puVar11,puVar10,puVar12,1,1);
-    Font_drawTextTransformed(local_c4,(float)fVar3 * 0.5f,uVar4,uVar5,uVar6,uVar7,uVar8,uVar9,puVar11,puVar10,
-                 puVar12,uVar13,uVar14);
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar2 >> 0x20),0x42b40000);
+    Font_drawTextTransformed(this_00,local_c4,(float)extraout_ST0_07 * 0.5f,uVar4,fVar5,uVar3,uVar6,uVar7,fVar9,
+                 puVar11,puVar10,puVar12,uVar1,uVar8);
     local_8 = 0xffffffff;
     if (7 < local_b0) {
       operator_delete(local_c4[0]);
@@ -348,7 +354,7 @@ void cube::SystemWidget::vfunc_1(void)
     local_c4[0] = (void *)((uint)local_c4[0] & 0xffff0000);
     local_b0 = 7;
     local_b4 = 0;
-    (**(code **)(**(int **)(self + 4) + 0x44))(*(undefined4 *)(self + 0x148));
+    (**(code **)(**(int **)(this + 4) + 0x44))(*(undefined4 *)(this + 0x148));
   }
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);

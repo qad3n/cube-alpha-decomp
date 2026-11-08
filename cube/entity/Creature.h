@@ -3,15 +3,15 @@
 #define CUBE_ENTITY_CREATURE_H
 #include "../include/cube_types.h"
 
-void Creature_init(undefined4 param_1);
-void cube::Creature::ctor_0(undefined4 *param_1);
-void cube::Creature::ctor_1(void);
-void Creature_partialDtor(void);
-void cube::Creature::vfunc_0(byte param_1);
+void * __thiscall Creature_init(void *this,undefined4 param_1);
+Creature * __thiscall cube::Creature::ctor_0(Creature *this,undefined4 *param_1);
+void __thiscall cube::Creature::ctor_1(Creature *this);
+void __thiscall Creature_partialDtor(void *this);
+Creature * __thiscall cube::Creature::vfunc_0(Creature *this,byte param_1);
 void list_allocNode0x134(undefined4 *param_1,undefined4 *param_2);
-void Player_resetFull(void);
-void Player_resetState(void);
-int list_makeNodeWrapper(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void cube::Creature::deserializeState(int param_1);
+void __thiscall Player_resetFull(void *this);
+void __thiscall Player_resetState(void *this);
+int list_makeNodeWrapper(undefined4 param_1,undefined4 param_2,undefined1 *param_3);
+void __thiscall cube::Creature::deserializeState(void *this,void *param_1);
 
 #endif

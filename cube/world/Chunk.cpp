@@ -3,11 +3,10 @@
 
 /* cube::Chunk::ctor_0 @ 004596e0 */
 
-void cube::Chunk::ctor_0(void)
+Chunk * __thiscall cube::Chunk::ctor_0(Chunk *this)
 
 {
   undefined4 allocated;
-  undefined4 *pThis;
   void *savedExcList;
   undefined1 *ehHandler;
   undefined4 ehState;
@@ -16,34 +15,34 @@ void cube::Chunk::ctor_0(void)
   ehHandler = &LAB_006e3b14;
   savedExcList = ExceptionList;
   ExceptionList = &savedExcList;
-  *pThis = vftable;
-  pThis[2] = 0;
-  pThis[3] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
   allocated = list_buyNode_0c(0,0);
-  pThis[2] = allocated;
+  *(undefined4 *)(this + 8) = allocated;
   ehState = 0;
-  pThis[4] = 0;
-  pThis[5] = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
   allocated = list_buyNode_0c(0,0);
-  pThis[4] = allocated;
-  pThis[6] = 0xffffffff;
-  pThis[7] = 0xffffffff;
-  pThis[0x1c] = 0;
-  *(undefined1 *)(pThis + 0x1d) = 0;
-  pThis[0x8f] = 0;
+  *(undefined4 *)(this + 0x10) = allocated;
+  *(undefined4 *)(this + 0x18) = 0xffffffff;
+  *(undefined4 *)(this + 0x1c) = 0xffffffff;
+  *(undefined4 *)(this + 0x70) = 0;
+  this[0x74] = (Chunk)0x0;
+  *(undefined4 *)(this + 0x23c) = 0;
   ehState._0_1_ = 1;
-  pThis[0x90] = 0;
-  pThis[0x91] = 0;
+  *(undefined4 *)(this + 0x240) = 0;
+  *(undefined4 *)(this + 0x244) = 0;
   allocated = list_allocNode(0,0);
-  pThis[0x90] = allocated;
+  *(undefined4 *)(this + 0x240) = allocated;
   ehState = CONCAT31(ehState._1_3_,2);
-  pThis[0x92] = 0;
-  pThis[0x93] = 0;
+  *(undefined4 *)(this + 0x248) = 0;
+  *(undefined4 *)(this + 0x24c) = 0;
   allocated = list_allocNode(0,0);
-  pThis[0x92] = allocated;
-  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(pThis + 0x94),0x80000400);
+  *(undefined4 *)(this + 0x248) = allocated;
+  InitializeCriticalSectionAndSpinCount((LPCRITICAL_SECTION)(this + 0x250),0x80000400);
   ExceptionList = savedExcList;
-  return;
+  return this;
 }
 
 
@@ -51,13 +50,12 @@ void cube::Chunk::ctor_0(void)
 
 /* cube::Chunk::ctor_1 @ 00466bf0 */
 
-void cube::Chunk::ctor_1(void)
+void __thiscall cube::Chunk::ctor_1(Chunk *this)
 
 {
   undefined4 *pList;
   void *pFirst;
   uint stackCookie;
-  undefined4 *pThis;
   int *pNode;
   void *savedExcList;
   undefined1 *ehHandler;
@@ -67,34 +65,34 @@ void cube::Chunk::ctor_1(void)
   savedExcList = ExceptionList;
   stackCookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &savedExcList;
-  *pThis = vftable;
+  *(undefined ***)this = vftable;
   ehState = 3;
-  pNode = *(int **)pThis[2];
-  if (pNode != (int *)pThis[2]) {
+  pNode = (int *)**(int **)(this + 8);
+  if (pNode != *(int **)(this + 8)) {
     do {
       if ((undefined4 *)pNode[2] != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)pNode[2])(1,stackCookie);
       }
       pNode = (int *)*pNode;
-    } while (pNode != (int *)pThis[2]);
+    } while (pNode != (int *)*(int *)(this + 8));
   }
-  pNode = *(int **)pThis[4];
-  if (pNode != (int *)pThis[4]) {
+  pNode = (int *)**(int **)(this + 0x10);
+  if (pNode != *(int **)(this + 0x10)) {
     do {
       if ((undefined4 *)pNode[2] != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)pNode[2])(1);
       }
       pNode = (int *)*pNode;
-    } while (pNode != (int *)pThis[4]);
+    } while (pNode != (int *)*(int *)(this + 0x10));
   }
-  DeleteCriticalSection((LPCRITICAL_SECTION)(pThis + 0x94));
-  pList = (undefined4 *)pThis[0x92];
+  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x250));
+  pList = *(undefined4 **)(this + 0x248);
   pFirst = (void *)*pList;
   *pList = pList;
-  *(undefined4 *)(pThis[0x92] + 4) = pThis[0x92];
-  pThis[0x93] = 0;
-  if (pFirst == (void *)pThis[0x92]) {
-    operator_delete((void *)pThis[0x92]);
+  *(int *)(*(int *)(this + 0x248) + 4) = *(int *)(this + 0x248);
+  *(undefined4 *)(this + 0x24c) = 0;
+  if (pFirst == *(void **)(this + 0x248)) {
+    operator_delete(*(void **)(this + 0x248));
   }
   operator_delete(pFirst);
 }
@@ -104,23 +102,21 @@ void cube::Chunk::ctor_1(void)
 
 /* cube::Chunk::vfunc_0 @ 0046d260 */
 
-void * cube::Chunk::vfunc_0(uint flags)
+Chunk * __thiscall cube::Chunk::vfunc_0(Chunk *this,uint flags)
 
 {
-  void *pThis;
-  
   if ((flags & 2) != 0) {
-    _eh_vector_destructor_iterator_(pThis,0x268,*(int *)((int)pThis + -4),ctor_1);
+    _eh_vector_destructor_iterator_(this,0x268,*(int *)(this + -4),ctor_1);
     if ((flags & 1) != 0) {
-      operator_delete__((void *)((int)pThis + -4));
+      operator_delete__(this + -4);
     }
-    return (void *)((int)pThis + -4);
+    return this + -4;
   }
   ctor_1();
   if ((flags & 1) != 0) {
-    operator_delete(pThis);
+    operator_delete(this);
   }
-  return pThis;
+  return this;
 }
 
 

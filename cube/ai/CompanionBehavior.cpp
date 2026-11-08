@@ -3,15 +3,13 @@
 
 /* cube::CompanionBehavior::ctor_0 @ 0043ab80 */
 
-void cube::CompanionBehavior::ctor_0(void)
+CompanionBehavior * __thiscall cube::CompanionBehavior::ctor_0(CompanionBehavior *this)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  self[2] = 0;
-  self[3] = 0;
-  return;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  return this;
 }
 
 
@@ -19,15 +17,14 @@ void cube::CompanionBehavior::ctor_0(void)
 
 /* cube::CompanionBehavior::ctor_1 @ 0043aba0 */
 
-void cube::CompanionBehavior::ctor_1(undefined4 targetLo,undefined4 targetHi)
+CompanionBehavior * __thiscall
+cube::CompanionBehavior::ctor_1(CompanionBehavior *this,undefined4 targetLo,undefined4 targetHi)
 
 {
-  undefined4 *self;
-  
-  self[2] = targetLo;
-  self[3] = targetHi;
-  *self = vftable;
-  return;
+  *(undefined4 *)(this + 8) = targetLo;
+  *(undefined4 *)(this + 0xc) = targetHi;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
@@ -35,36 +32,37 @@ void cube::CompanionBehavior::ctor_1(undefined4 targetLo,undefined4 targetHi)
 
 /* cube::CompanionBehavior::vfunc_0 @ 0043ace0 */
 
-void cube::CompanionBehavior::vfunc_0(int creature,int target,int deltaMs)
+undefined8 __thiscall
+cube::CompanionBehavior::vfunc_0(CompanionBehavior *this,void *param_2,void *param_3,int deltaMs)
 
 {
-  undefined8 uVar1;
-  int iVar2;
-  char cVar3;
-  int iVar4;
-  undefined4 uVar5;
-  float *pfVar6;
-  int *piVar7;
-  int self;
-  int iVar8;
-  uint uVar9;
-  int iVar10;
+  void *pvVar1;
+  void *this_00;
+  char cVar2;
+  int iVar3;
+  uint *this_01;
+  uint *puVar4;
+  float *pfVar5;
+  int *piVar6;
+  int iVar7;
+  uint uVar8;
+  int iVar9;
   bool inRange;
-  float fVar12;
+  float fVar11;
   double dist2;
   float invLen;
   float velY;
   float velX;
   float velZ;
-  undefined1 *puVar18;
+  undefined8 uVar17;
   undefined1 auStack_14c [4];
   uint *targetPos;
   float local_144;
   float dist;
-  int local_13c;
+  void *local_13c;
   int targetEnt;
   uint *selfPos;
-  int local_130;
+  void *local_130;
   float local_12c;
   uint distLo;
   int distHi;
@@ -72,7 +70,7 @@ void cube::CompanionBehavior::vfunc_0(int creature,int target,int deltaMs)
   float dirZ;
   float local_110;
   float local_10c;
-  int local_108;
+  void *local_108;
   uint *local_104;
   uint local_100;
   int local_fc;
@@ -95,34 +93,35 @@ void cube::CompanionBehavior::vfunc_0(int creature,int target,int deltaMs)
   undefined4 local_b4;
   float local_b0;
   undefined8 uStack_ac;
-  undefined1 local_a0 [24];
-  undefined1 auStack_88 [24];
-  undefined1 auStack_70 [24];
-  undefined1 local_58 [24];
-  undefined1 local_40 [24];
-  undefined1 auStack_28 [28];
+  uint local_a0 [6];
+  uint auStack_88 [6];
+  undefined1 auStack_70 [12];
+  undefined1 local_64 [12];
+  uint local_58 [6];
+  uint local_40 [6];
+  uint auStack_28 [7];
   uint cookie;
   
   cookie = DAT_0076aa78 ^ (uint)auStack_14c;
-  local_13c = creature;
-  local_130 = target;
-  rbtree_lowerBound_pairKey(&local_144,self + 8);
-  iVar2 = local_13c;
-  if ((local_144 != *(float *)(target + 4)) &&
+  local_13c = param_2;
+  local_130 = param_3;
+  rbtree_lowerBound_pairKey((float *)((int)param_3 + 4),(int *)&local_144,(uint *)(this + 8));
+  pvVar1 = local_13c;
+  if ((local_144 != *(float *)((int)param_3 + 4)) &&
      (targetEnt = *(int *)((int)local_144 + 0x18), targetEnt != 0)) {
     targetPos = (uint *)(targetEnt + 0x10);
     dist = *(float *)(targetEnt + 0x24);
-    selfPos = (uint *)(local_13c + 0x10);
+    selfPos = (uint *)((int)local_13c + 0x10);
     local_d0 = *(uint *)(targetEnt + 0x10) - *selfPos;
-    local_cc = (*(int *)(targetEnt + 0x14) - *(int *)(local_13c + 0x14)) -
+    local_cc = (*(int *)(targetEnt + 0x14) - *(int *)((int)local_13c + 0x14)) -
                (uint)(*(uint *)(targetEnt + 0x10) < *selfPos);
-    local_c8 = *(uint *)(targetEnt + 0x18) - *(uint *)(local_13c + 0x18);
-    local_c4 = (*(int *)(targetEnt + 0x1c) - *(int *)(local_13c + 0x1c)) -
-               (uint)(*(uint *)(targetEnt + 0x18) < *(uint *)(local_13c + 0x18));
-    local_c0 = *(uint *)(targetEnt + 0x20) - *(uint *)(local_13c + 0x20);
-    local_bc = ((int)dist - *(int *)(local_13c + 0x24)) -
-               (uint)(*(uint *)(targetEnt + 0x20) < *(uint *)(local_13c + 0x20));
-    vec3i64_dotFixed(&distLo,&local_d0);
+    local_c8 = *(uint *)(targetEnt + 0x18) - *(uint *)((int)local_13c + 0x18);
+    local_c4 = (*(int *)(targetEnt + 0x1c) - *(int *)((int)local_13c + 0x1c)) -
+               (uint)(*(uint *)(targetEnt + 0x18) < *(uint *)((int)local_13c + 0x18));
+    local_c0 = *(uint *)(targetEnt + 0x20) - *(uint *)((int)local_13c + 0x20);
+    local_bc = ((int)dist - *(int *)((int)local_13c + 0x24)) -
+               (uint)(*(uint *)(targetEnt + 0x20) < *(uint *)((int)local_13c + 0x20));
+    vec3i64_dotFixed(&local_d0,&distLo,&local_d0);
     if ((distHi < 0) || ((distHi < 1 && (distLo < 0x400001)))) {
       inRange = false;
     }
@@ -130,45 +129,45 @@ void cube::CompanionBehavior::vfunc_0(int creature,int target,int deltaMs)
       inRange = true;
     }
     if (inRange) {
-      *(ushort *)(iVar2 + 0x124) = *(ushort *)(iVar2 + 0x124) | 0x40;
+      *(ushort *)((int)pvVar1 + 0x124) = *(ushort *)((int)pvVar1 + 0x124) | 0x40;
     }
     else {
-      *(ushort *)(iVar2 + 0x124) = *(ushort *)(iVar2 + 0x124) & 0xffbf;
+      *(ushort *)((int)pvVar1 + 0x124) = *(ushort *)((int)pvVar1 + 0x124) & 0xffbf;
     }
-    if (*(char *)(iVar2 + 0x60) == '\x05') {
-      fVar12 = (float)stat_calcAttackDamage();
-      dist = (float)fVar12 * (float)deltaMs * 0.001 * 0.1 + *(float *)(iVar2 + 0x16c);
-      *(float *)(iVar2 + 0x16c) = dist;
-      fVar12 = (float)stat_calcAttackDamage();
-      local_12c = (float)fVar12;
+    if (*(char *)((int)pvVar1 + 0x60) == '\x05') {
+      fVar11 = stat_calcAttackDamage(pvVar1);
+      dist = (float)fVar11 * (float)deltaMs * 0.001 * 0.1 + *(float *)((int)pvVar1 + 0x16c);
+      *(float *)((int)pvVar1 + 0x16c) = dist;
+      fVar11 = stat_calcAttackDamage(pvVar1);
+      local_12c = (float)fVar11;
       if (local_12c < dist) {
-        fVar12 = (float)stat_calcAttackDamage();
-        *(float *)(iVar2 + 0x16c) = (float)fVar12;
+        fVar11 = stat_calcAttackDamage(pvVar1);
+        *(float *)((int)pvVar1 + 0x16c) = (float)fVar11;
       }
     }
-    iVar8 = targetEnt;
-    iVar2 = local_13c;
+    iVar7 = targetEnt;
+    pvVar1 = local_13c;
     local_f8 = *targetPos - *selfPos;
     iStack_f4 = (targetPos[1] - selfPos[1]) - (uint)(*targetPos < *selfPos);
-    local_f0 = *(uint *)(targetEnt + 0x18) - *(uint *)(local_13c + 0x18);
-    iStack_ec = (*(int *)(targetEnt + 0x1c) - *(int *)(local_13c + 0x1c)) -
-                (uint)(*(uint *)(targetEnt + 0x18) < *(uint *)(local_13c + 0x18));
-    local_e8 = *(uint *)(targetEnt + 0x20) - *(uint *)(local_13c + 0x20);
-    iStack_e4 = (*(int *)(targetEnt + 0x24) - *(int *)(local_13c + 0x24)) -
-                (uint)(*(uint *)(targetEnt + 0x20) < *(uint *)(local_13c + 0x20));
+    local_f0 = *(uint *)(targetEnt + 0x18) - *(uint *)((int)local_13c + 0x18);
+    iStack_ec = (*(int *)(targetEnt + 0x1c) - *(int *)((int)local_13c + 0x1c)) -
+                (uint)(*(uint *)(targetEnt + 0x18) < *(uint *)((int)local_13c + 0x18));
+    local_e8 = *(uint *)(targetEnt + 0x20) - *(uint *)((int)local_13c + 0x20);
+    iStack_e4 = (*(int *)(targetEnt + 0x24) - *(int *)((int)local_13c + 0x24)) -
+                (uint)(*(uint *)(targetEnt + 0x20) < *(uint *)((int)local_13c + 0x20));
     dirX = (float)CONCAT44(iStack_f4,local_f8) * 1.5258789e-05;
     targetPos = (uint *)(float)CONCAT44(iStack_e4,local_e8);
     dirZ = (float)CONCAT44(iStack_ec,local_f0) * 1.5258789e-05;
-    *(undefined4 *)(local_13c + 0x40) = 0;
-    *(undefined4 *)(local_13c + 0x44) = 0;
-    *(undefined4 *)(local_13c + 0x48) = 0;
+    *(undefined4 *)((int)local_13c + 0x40) = 0;
+    *(undefined4 *)((int)local_13c + 0x44) = 0;
+    *(undefined4 *)((int)local_13c + 0x48) = 0;
     if (16.0 <= dirZ * dirZ + dirX * dirX +
                 (float)targetPos * 1.5258789e-05 * (float)targetPos * 1.5258789e-05) {
-      pfVar6 = (float *)(targetEnt + 0x10);
-      cVar3 = vec_normalize_or_distance(local_13c,local_13c + 0x10,pfVar6,
-                           *(float *)(local_13c + 0x80) + *(float *)(targetEnt + 0x80));
-      if (cVar3 != '\0') {
-        GameController_clearContainers();
+      pfVar5 = (float *)(targetEnt + 0x10);
+      cVar2 = vec_normalize_or_distance(local_13c,(int)local_13c + 0x10,pfVar5,
+                           *(float *)((int)local_13c + 0x80) + *(float *)(targetEnt + 0x80));
+      if (cVar2 != '\0') {
+        GameController_clearContainers(pvVar1);
         velX = dirX * 5.0;
         velZ = dirZ * 5.0;
         velY = 0.0;
@@ -183,122 +182,125 @@ void cube::CompanionBehavior::vfunc_0(int creature,int target,int deltaMs)
           velZ = local_12c * invLen * 30.0;
           velY = local_144 * invLen * 30.0;
         }
-        *(float *)(iVar2 + 0x40) = velX;
-        *(float *)(iVar2 + 0x44) = velZ;
-        *(float *)(iVar2 + 0x48) = velY;
-        __security_check_cookie(cookie ^ (uint)auStack_14c);
-        return;
+        *(float *)((int)pvVar1 + 0x40) = velX;
+        *(float *)((int)pvVar1 + 0x44) = velZ;
+        *(float *)((int)pvVar1 + 0x48) = velY;
+        uVar17 = __security_check_cookie(cookie ^ (uint)auStack_14c);
+        return uVar17;
       }
-      local_144 = *pfVar6;
-      dist = *(float *)(iVar8 + 0x14);
-      selfPos = *(uint **)(iVar8 + 0x1c);
-      local_13c = *(int *)(iVar8 + 0x18);
-      uVar9 = *(uint *)(iVar8 + 0x20);
-      iVar8 = *(int *)(iVar8 + 0x24);
+      local_144 = *pfVar5;
+      dist = *(float *)(iVar7 + 0x14);
+      selfPos = *(uint **)(iVar7 + 0x1c);
+      local_13c = *(void **)(iVar7 + 0x18);
+      uVar8 = *(uint *)(iVar7 + 0x20);
+      iVar7 = *(int *)(iVar7 + 0x24);
       targetEnt = 0;
       local_110 = local_144;
       local_10c = dist;
       local_108 = local_13c;
       local_104 = selfPos;
       do {
-        local_100 = uVar9;
-        local_fc = iVar8;
-        iVar4 = world_getColumnAtFixedPos(local_144,dist,local_13c,selfPos,uVar9,iVar8,0);
-        if (((*(byte *)(iVar4 + 3) & 0x1f) != 0) && ((*(byte *)(iVar4 + 3) & 0x1f) != 2)) {
+        local_100 = uVar8;
+        local_fc = iVar7;
+        iVar3 = world_getColumnAtFixedPos(local_144,dist,local_13c,selfPos,uVar8,iVar7,0);
+        if (((*(byte *)(iVar3 + 3) & 0x1f) != 0) && ((*(byte *)(iVar3 + 3) & 0x1f) != 2)) {
           targetEnt = 0;
           goto LAB_0043b110;
         }
-        inRange = 0xffff < uVar9;
-        uVar9 = uVar9 - 0x10000;
-        iVar8 = iVar8 + -1 + (uint)inRange;
+        inRange = 0xffff < uVar8;
+        uVar8 = uVar8 - 0x10000;
+        iVar7 = iVar7 + -1 + (uint)inRange;
         targetEnt = targetEnt + 1;
-        local_100 = uVar9;
-        local_fc = iVar8;
+        local_100 = uVar8;
+        local_fc = iVar7;
       } while (targetEnt < 0x15);
     }
   }
   goto LAB_0043b15c;
   while( true ) {
-    if (*(int *)(iVar2 + 0x1464) != 0) {
-      iVar8 = *(int *)(*(int *)(iVar2 + 0x1460) + 4);
-      piVar7 = (int *)vec3i64_toIntFloor(auStack_70,iVar2 + 0x1440);
-      uVar1 = *(undefined8 *)(iVar8 + 8);
-      iVar10 = *(int *)(iVar8 + 0x10) - piVar7[2];
-      uStack_ac._4_4_ = (int)((ulonglong)uVar1 >> 0x20);
-      iVar8 = uStack_ac._4_4_ - piVar7[1];
-      uStack_ac._0_4_ = (int)uVar1;
-      iVar4 = (int)uStack_ac - *piVar7;
-      uStack_ac = uVar1;
-      if ((float)(iVar10 * iVar10 + iVar8 * iVar8 + iVar4 * iVar4) <
-          *(float *)(iVar2 + 0x1458) * *(float *)(iVar2 + 0x1458)) break;
+    if (*(int *)((int)pvVar1 + 0x1464) != 0) {
+      iVar7 = *(int *)(*(int *)((int)pvVar1 + 0x1460) + 4);
+      piVar6 = (int *)vec3i64_toIntFloor(auStack_70,(int)pvVar1 + 0x1440);
+      uVar17 = *(undefined8 *)(iVar7 + 8);
+      iVar9 = *(int *)(iVar7 + 0x10) - piVar6[2];
+      uStack_ac._4_4_ = (int)((ulonglong)uVar17 >> 0x20);
+      iVar7 = uStack_ac._4_4_ - piVar6[1];
+      uStack_ac._0_4_ = (int)uVar17;
+      iVar3 = (int)uStack_ac - *piVar6;
+      uStack_ac = uVar17;
+      if ((float)(iVar9 * iVar9 + iVar7 * iVar7 + iVar3 * iVar3) <
+          *(float *)((int)pvVar1 + 0x1458) * *(float *)((int)pvVar1 + 0x1458)) break;
     }
-    Creature_runPathfindingLoop(iVar2);
-    Pathfinding_reconstructPath(iVar2);
+    Creature_runPathfindingLoop(pvVar1);
+    Pathfinding_reconstructPath(pvVar1);
     local_144 = (float)((int)local_144 + 1);
     if (9 < (int)local_144) break;
 LAB_0043b390:
-    if (0x32 < *(int *)(iVar2 + 0x1464)) break;
+    if (0x32 < *(int *)((int)pvVar1 + 0x1464)) break;
   }
 LAB_0043b431:
-  __security_check_cookie(cookie ^ (uint)auStack_14c);
-  return;
+  uVar17 = __security_check_cookie(cookie ^ (uint)auStack_14c);
+  return uVar17;
   while( true ) {
-    inRange = 0xfffeffff < uVar9;
-    uVar9 = uVar9 + 0x10000;
-    iVar8 = iVar8 + (uint)inRange;
+    inRange = 0xfffeffff < uVar8;
+    uVar8 = uVar8 + 0x10000;
+    iVar7 = iVar7 + (uint)inRange;
     targetEnt = targetEnt + 1;
-    local_100 = uVar9;
-    local_fc = iVar8;
+    local_100 = uVar8;
+    local_fc = iVar7;
     if (0x14 < targetEnt) break;
 LAB_0043b110:
-    iVar4 = world_getColumnAtFixedPos(local_144,dist,local_13c,selfPos,uVar9,iVar8,0);
-    if (((*(byte *)(iVar4 + 3) & 0x1f) == 0) || ((*(byte *)(iVar4 + 3) & 0x1f) == 2)) {
-      local_b0 = *(float *)(iVar2 + 0x88) * 0.5;
+    iVar3 = world_getColumnAtFixedPos(local_144,dist,local_13c,selfPos,uVar8,iVar7,0);
+    if (((*(byte *)(iVar3 + 3) & 0x1f) == 0) || ((*(byte *)(iVar3 + 3) & 0x1f) == 2)) {
+      local_b0 = *(float *)((int)pvVar1 + 0x88) * 0.5;
       local_b8 = 0;
       local_b4 = 0;
-      vec3i64_setFromGen(&local_b8);
-      pfVar6 = &local_110;
-      puVar18 = local_58;
-      vec3i64_copySub(local_40,local_a0);
-      uVar5 = vec3i64_copySub(puVar18,pfVar6);
-      pfVar6 = (float *)vec3i64_toFloat(uVar5);
-      if (*pfVar6 * *pfVar6 + pfVar6[1] * pfVar6[1] + pfVar6[2] * pfVar6[2] < 16.0) {
-        GameController_clearContainers();
-        *(undefined4 *)(iVar2 + 0x40) = 0;
-        *(undefined4 *)(iVar2 + 0x44) = 0;
-        *(undefined4 *)(iVar2 + 0x48) = 0;
+      vec3i64_setFromGen(local_a0,&local_b8);
+      pfVar5 = &local_110;
+      puVar4 = local_58;
+      this_01 = vec3i64_copySub((void *)((int)pvVar1 + 0x10),local_40,local_a0);
+      puVar4 = vec3i64_copySub(this_01,puVar4,(uint *)pfVar5);
+      pfVar5 = vec3i64_toFloat(local_64,(longlong *)puVar4);
+      if (*pfVar5 * *pfVar5 + pfVar5[1] * pfVar5[1] + pfVar5[2] * pfVar5[2] < 16.0) {
+        GameController_clearContainers(pvVar1);
+        *(undefined4 *)((int)pvVar1 + 0x40) = 0;
+        *(undefined4 *)((int)pvVar1 + 0x44) = 0;
+        *(undefined4 *)((int)pvVar1 + 0x48) = 0;
         break;
       }
-      if (*(int *)(iVar2 + 0x1464) == 0) {
-        GameController_clearContainers();
-        fStack_d4 = 0.1 - *(float *)(iVar2 + 0x88) * 0.5;
+      if (*(int *)((int)pvVar1 + 0x1464) == 0) {
+        GameController_clearContainers(pvVar1);
+        fStack_d4 = 0.1 - *(float *)((int)pvVar1 + 0x88) * 0.5;
         uStack_dc = 0;
         uStack_d8 = 0;
-        vec3i64_setFromGen(&uStack_dc);
-        uVar5 = vec3i64_copyAdd(auStack_28,auStack_88);
-        vec6_copy(uVar5);
-        vec6_copy(&local_110);
-        iVar8 = __alldiv(*(undefined4 *)(iVar2 + 0x1448),*(undefined4 *)(iVar2 + 0x144c),0x10000,0);
-        iVar8 = (int)(iVar8 + (iVar8 >> 0x1f & 0xffU)) >> 8;
-        iVar4 = __alldiv(*(undefined4 *)(iVar2 + 0x1440),*(undefined4 *)(iVar2 + 0x1444),0x10000,0);
-        iVar8 = world_getRegionCell64((int)(iVar4 + (iVar4 >> 0x1f & 0xffU)) >> 8,iVar8);
-        if (iVar8 == 0) break;
-        Creature_expandNeighbors(iVar2);
-        *(undefined4 *)(iVar2 + 0x1458) = 0x40000000;
-        Creature_runPathfindingLoop(iVar2);
-        Pathfinding_reconstructPath(iVar2);
-        *(undefined4 *)(iVar2 + 0x40) = 0;
-        *(undefined4 *)(iVar2 + 0x44) = 0;
-        *(undefined4 *)(iVar2 + 0x48) = 0;
+        vec3i64_setFromGen(auStack_88,&uStack_dc);
+        puVar4 = vec3i64_copyAdd((void *)((int)pvVar1 + 0x10),auStack_28,auStack_88);
+        vec6_copy((void *)((int)pvVar1 + 0x1428),puVar4);
+        vec6_copy((void *)((int)pvVar1 + 0x1440),&local_110);
+        iVar7 = __alldiv(*(undefined4 *)((int)pvVar1 + 0x1448),*(undefined4 *)((int)pvVar1 + 0x144c)
+                         ,0x10000,0);
+        uVar8 = (int)(iVar7 + (iVar7 >> 0x1f & 0xffU)) >> 8;
+        iVar7 = __alldiv(*(undefined4 *)((int)pvVar1 + 0x1440),*(undefined4 *)((int)pvVar1 + 0x1444)
+                         ,0x10000,0);
+        this_00 = local_130;
+        iVar7 = world_getRegionCell64(local_130,(int)(iVar7 + (iVar7 >> 0x1f & 0xffU)) >> 8,uVar8);
+        if (iVar7 == 0) break;
+        Creature_expandNeighbors(this_00,(int)pvVar1);
+        *(undefined4 *)((int)pvVar1 + 0x1458) = 0x40000000;
+        Creature_runPathfindingLoop(pvVar1);
+        Pathfinding_reconstructPath(pvVar1);
+        *(undefined4 *)((int)pvVar1 + 0x40) = 0;
+        *(undefined4 *)((int)pvVar1 + 0x44) = 0;
+        *(undefined4 *)((int)pvVar1 + 0x48) = 0;
       }
-      if (*(int *)(iVar2 + 0x1410) == 0) goto LAB_0043b431;
+      if (*(int *)((int)pvVar1 + 0x1410) == 0) goto LAB_0043b431;
       local_144 = 0.0;
       goto LAB_0043b390;
     }
   }
 LAB_0043b15c:
-  __security_check_cookie(cookie ^ (uint)auStack_14c);
-  return;
+  uVar17 = __security_check_cookie(cookie ^ (uint)auStack_14c);
+  return uVar17;
 }
 
 
@@ -306,17 +308,16 @@ LAB_0043b15c:
 
 /* cube::CompanionBehavior::vfunc_1 @ 0043b450 */
 
-undefined4 * cube::CompanionBehavior::vfunc_1(void)
+undefined4 * __thiscall cube::CompanionBehavior::vfunc_1(CompanionBehavior *this)
 
 {
   undefined4 *clone;
-  int self;
   
   clone = operator_new(0x10);
   if (clone != (undefined4 *)0x0) {
     *clone = vftable;
-    clone[2] = *(undefined4 *)(self + 8);
-    clone[3] = *(undefined4 *)(self + 0xc);
+    clone[2] = *(undefined4 *)(this + 8);
+    clone[3] = *(undefined4 *)(this + 0xc);
     return clone;
   }
   return (undefined4 *)0x0;

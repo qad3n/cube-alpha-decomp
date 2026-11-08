@@ -3,13 +3,12 @@
 
 /* cube::XAudio2Engine::ctor_0 @ 00622da0 */
 
-void cube::XAudio2Engine::ctor_0(void)
+void __thiscall cube::XAudio2Engine::ctor_0(XAudio2Engine *this)
 
 {
   uint security_cookie;
   undefined4 uVar2;
-  void *db_obj;
-  undefined4 *self;
+  Database *pDVar3;
   void *dbname_buf [4];
   undefined4 local_1c;
   uint dbname_cap;
@@ -23,45 +22,45 @@ void cube::XAudio2Engine::ctor_0(void)
   local_10 = ExceptionList;
   security_cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  self[1] = 0;
-  self[2] = 0;
-  self[3] = 0;
-  self[4] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
   local_14 = security_cookie;
   uVar2 = list_buyNode_0c(0,0);
-  self[3] = uVar2;
+  *(undefined4 *)(this + 0xc) = uVar2;
   local_8 = 0;
-  self[5] = 0;
-  self[6] = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
   uVar2 = rbtree_allocHead24(security_cookie);
-  self[5] = uVar2;
+  *(undefined4 *)(this + 0x14) = uVar2;
   local_8._0_1_ = 1;
-  self[7] = 0;
-  self[8] = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
   uVar2 = std_list_alloc_sentinel_0x2c();
-  self[7] = uVar2;
+  *(undefined4 *)(this + 0x1c) = uVar2;
   local_8._0_1_ = 2;
-  self[9] = 0;
-  self[10] = 0;
-  self[0xb] = 0;
-  self[0xc] = 0;
-  db_obj = operator_new(8);
+  *(undefined4 *)(this + 0x24) = 0;
+  *(undefined4 *)(this + 0x28) = 0;
+  *(undefined4 *)(this + 0x2c) = 0;
+  *(undefined4 *)(this + 0x30) = 0;
+  pDVar3 = operator_new(8);
   local_8._0_1_ = 3;
-  if (db_obj == (void *)0x0) {
-    uVar2 = 0;
+  if (pDVar3 == (Database *)0x0) {
+    pDVar3 = (Database *)0x0;
   }
   else {
-    uVar2 = Database::ctor_1();
+    pDVar3 = Database::ctor_1(pDVar3);
   }
   local_8._0_1_ = 2;
-  self[0xb] = uVar2;
+  *(Database **)(this + 0x2c) = pDVar3;
   dbname_cap = 0xf;
   local_1c = 0;
   dbname_buf[0] = (void *)((uint)dbname_buf[0] & 0xffffff00);
-  string_assignPtrLen("data2.db",8);
+  string_assignPtrLen(dbname_buf,"data2.db",8);
   local_8 = CONCAT31(local_8._1_3_,4);
-  db_openBlobStore(dbname_buf);
+  db_openBlobStore(*(void **)(this + 0x2c),dbname_buf);
   if (0xf < dbname_cap) {
     operator_delete(dbname_buf[0]);
   }
@@ -75,16 +74,16 @@ void cube::XAudio2Engine::ctor_0(void)
 
 /* cube::XAudio2Engine::ctor_1 @ 00622ef0 */
 
-void cube::XAudio2Engine::ctor_1(void)
+void __thiscall cube::XAudio2Engine::ctor_1(XAudio2Engine *this)
 
 {
   char is_nil;
   int *node2;
   int *node3;
   uint security_cookie;
-  undefined4 *self;
   int *node;
-  undefined1 local_18 [8];
+  undefined4 local_18;
+  XAudio2Engine *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -93,11 +92,12 @@ void cube::XAudio2Engine::ctor_1(void)
   local_10 = ExceptionList;
   security_cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 2;
-  vfunc_0(security_cookie);
-  node = *(int **)self[5];
-  if (node != (int *)self[5]) {
+  local_14 = this;
+  vfunc_0(this,security_cookie);
+  node = (int *)**(int **)(this + 0x14);
+  if (node != *(int **)(this + 0x14)) {
     do {
       if ((undefined4 *)node[5] != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)node[5])(1);
@@ -125,28 +125,28 @@ void cube::XAudio2Engine::ctor_1(void)
           }
         }
       }
-    } while (node != (int *)self[5]);
+    } while (node != *(int **)(this + 0x14));
   }
-  if ((undefined4 *)self[9] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[9])(1);
+  if (*(undefined4 **)(this + 0x24) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x24))(1);
   }
-  if ((undefined4 *)self[10] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[10])(1);
+  if (*(undefined4 **)(this + 0x28) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x28))(1);
   }
-  node = (int *)self[2];
+  node = *(int **)(this + 8);
   if (node != (int *)0x0) {
     (**(code **)(*node + 0x48))(node);
   }
-  node = (int *)self[1];
+  node = *(int **)(this + 4);
   if (node != (int *)0x0) {
     (**(code **)(*node + 8))(node);
   }
-  if ((undefined4 *)self[0xb] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[0xb])(1);
+  if (*(undefined4 **)(this + 0x2c) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x2c))(1);
   }
   local_8 = CONCAT31(local_8._1_3_,1);
-  map_eraseRange(local_18,*(undefined4 *)self[7],(undefined4 *)self[7]);
-  operator_delete((void *)self[7]);
+  map_eraseRange(this + 0x1c,&local_18,(int *)**(int **)(this + 0x1c),*(int **)(this + 0x1c));
+  operator_delete(*(void **)(this + 0x1c));
 }
 
 
@@ -154,16 +154,14 @@ void cube::XAudio2Engine::ctor_1(void)
 
 /* cube::XAudio2Engine::Sound::vfunc_0 @ 006230a0 */
 
-void cube::XAudio2Engine::Sound::vfunc_0(byte delete_flag)
+Sound * __thiscall cube::XAudio2Engine::Sound::vfunc_0(Sound *this,byte delete_flag)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
+  *(undefined ***)this = vftable;
   if ((delete_flag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -171,16 +169,14 @@ void cube::XAudio2Engine::Sound::vfunc_0(byte delete_flag)
 
 /* cube::XAudio2Engine::vfunc_8 @ 006230d0 */
 
-void cube::XAudio2Engine::vfunc_8(byte delete_flag)
+XAudio2Engine * __thiscall cube::XAudio2Engine::vfunc_8(XAudio2Engine *this,byte delete_flag)
 
 {
-  void *self;
-  
   ctor_1();
   if ((delete_flag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -397,14 +393,13 @@ uint riff_readFromFile(HANDLE param_1,LPVOID buf,DWORD size,LONG offset)
 
 /* cube::XAudio2Engine::vfunc_0 @ 00623410 */
 
-void cube::XAudio2Engine::vfunc_0(void)
+void __thiscall cube::XAudio2Engine::vfunc_0(XAudio2Engine *this)
 
 {
   undefined4 *puVar1;
   uint security_cookie;
   undefined4 *voice_list;
   int inserted;
-  int in_ECX;
   int *node;
   undefined1 local_2c [4];
   int local_28;
@@ -423,10 +418,10 @@ void cube::XAudio2Engine::vfunc_0(void)
   count = 0;
   voice_list = (undefined4 *)list_buyNode_0c(0,0);
   local_8 = 0;
-  node = (int *)**(int **)(in_ECX + 0xc);
+  node = (int *)**(int **)(this + 0xc);
   local_1c = voice_list;
   local_14 = node;
-  if (node != *(int **)(in_ECX + 0xc)) {
+  if (node != *(int **)(this + 0xc)) {
     do {
       local_14 = node;
       (**(code **)(*(int *)node[2] + 100))((int *)node[2],local_2c,security_cookie);
@@ -442,11 +437,11 @@ void cube::XAudio2Engine::vfunc_0(void)
       }
       node = (int *)*node;
       local_14 = node;
-    } while (node != (int *)*(int *)(in_ECX + 0xc));
+    } while (node != (int *)*(int *)(this + 0xc));
   }
   for (puVar1 = (undefined4 *)*voice_list; puVar1 != voice_list; puVar1 = (undefined4 *)*puVar1) {
     node = (int *)puVar1[2];
-    if (node != *(int **)(in_ECX + 0xc)) {
+    if (node != *(int **)(this + 0xc)) {
       *(int *)node[1] = *node;
       *(int *)(*node + 4) = node[1];
       operator_delete(node);
@@ -469,47 +464,47 @@ void cube::XAudio2Engine::vfunc_0(void)
  * CoCreateInstance(CLSID_XAudio2); IXAudio2::Initialize at vtbl+0x14 (arg XAUDIO2_DEFAULT_PROCESSOR), CreateMasteringVoice vtbl+0x28; builds 2 cube::Music::ctor_0 streams (0x1e02f0). In XAudio2Engine block; caller=WinMain 4c8ae0.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-undefined4 cube::XAudio2Engine::initialize(void)
+undefined4 __thiscall cube::XAudio2Engine::initialize(void *this)
 
 {
-  HRESULT HVar1;
+  uint uVar1;
   int iVar2;
-  void *pvVar3;
-  int *in_ECX;
+  Music *pMVar3;
   int *local_8;
   
-  local_8 = in_ECX;
+  local_8 = this;
   CoInitializeEx((LPVOID)0x0,0);
-  HVar1 = CoCreateInstance((IID *)&DAT_00702d68,(LPUNKNOWN)0x0,1,(IID *)&DAT_00702d78,&local_8);
-  if (-1 < HVar1) {
+  uVar1 = CoCreateInstance((IID *)&DAT_00702d68,(LPUNKNOWN)0x0,1,(IID *)&DAT_00702d78,&local_8);
+  if (-1 < (int)uVar1) {
     iVar2 = (**(code **)(*local_8 + 0x14))(local_8,0,0xffffffff);
     if (iVar2 < 0) {
-      (**(code **)(*local_8 + 8))(local_8);
+      uVar1 = (**(code **)(*local_8 + 8))(local_8);
     }
     else {
-      in_ECX[1] = (int)local_8;
-      iVar2 = (**(code **)(*(int *)in_ECX[1] + 0x28))((int *)in_ECX[1],in_ECX + 2,0,0,0,0,0);
-      if (-1 < iVar2) {
-        pvVar3 = operator_new(0x1e02f0);
-        if (pvVar3 == (void *)0x0) {
-          iVar2 = 0;
+      *(int **)((int)this + 4) = local_8;
+      uVar1 = (**(code **)(**(int **)((int)this + 4) + 0x28))
+                        (*(int **)((int)this + 4),(int)this + 8,0,0,0,0,0);
+      if (-1 < (int)uVar1) {
+        pMVar3 = operator_new(0x1e02f0);
+        if (pMVar3 == (Music *)0x0) {
+          pMVar3 = (Music *)0x0;
         }
         else {
-          iVar2 = cube::Music::ctor_0(in_ECX[1]);
+          pMVar3 = cube::Music::ctor_0(pMVar3,*(undefined4 *)((int)this + 4));
         }
-        in_ECX[9] = iVar2;
-        pvVar3 = operator_new(0x1e02f0);
-        if (pvVar3 == (void *)0x0) {
-          in_ECX[10] = 0;
+        *(Music **)((int)this + 0x24) = pMVar3;
+        pMVar3 = operator_new(0x1e02f0);
+        if (pMVar3 == (Music *)0x0) {
+          *(undefined4 *)((int)this + 0x28) = 0;
           return 1;
         }
-        iVar2 = cube::Music::ctor_0(in_ECX[1]);
-        in_ECX[10] = iVar2;
-        return 1;
+        pMVar3 = cube::Music::ctor_0(pMVar3,*(undefined4 *)((int)this + 4));
+        *(Music **)((int)this + 0x28) = pMVar3;
+        return CONCAT31((int3)((uint)pMVar3 >> 8),1);
       }
     }
   }
-  return 0;
+  return uVar1 & 0xffffff00;
 }
 
 
@@ -517,13 +512,11 @@ undefined4 cube::XAudio2Engine::initialize(void)
 
 /* cube::XAudio2Engine::vfunc_4 @ 00623600 */
 
-undefined4 cube::XAudio2Engine::vfunc_4(void)
+undefined4 __thiscall cube::XAudio2Engine::vfunc_4(XAudio2Engine *this)
 
 {
-  int in_ECX;
-  
-  return CONCAT31((int3)((uint)*(int *)(in_ECX + 0x24) >> 8),
-                  *(undefined1 *)(*(int *)(in_ECX + 0x24) + 0x1e0010));
+  return CONCAT31((int3)((uint)*(int *)(this + 0x24) >> 8),
+                  *(undefined1 *)(*(int *)(this + 0x24) + 0x1e0010));
 }
 
 
@@ -531,32 +524,33 @@ undefined4 cube::XAudio2Engine::vfunc_4(void)
 
 /* cube::XAudio2Engine::vfunc_6 @ 00623610 */
 
-void cube::XAudio2Engine::vfunc_6(int *param_1,float volume,undefined4 param_3,undefined4 param_4)
+void __thiscall
+cube::XAudio2Engine::vfunc_6
+          (XAudio2Engine *this,int *param_2,float volume,undefined4 param_4,undefined4 param_5)
 
 {
   int sound_data;
   int *sound;
   int inserted;
-  int in_ECX;
   
   if (0.0f < volume) {
-    sound = (int *)rbtree_findOrInsert_intKey(&param_1);
+    sound = rbtree_findOrInsert_intKey(this + 0x14,(int *)&param_2);
     sound_data = *sound;
     if (sound_data != 0) {
-      param_1 = (int *)0x0;
-      (**(code **)(**(int **)(in_ECX + 4) + 0x20))
-                (*(int **)(in_ECX + 4),&param_1,sound_data + 4,0,0x40000000,0,0,0);
-      (**(code **)(*param_1 + 0x30))(param_1,volume,0);
-      (**(code **)(*param_1 + 0x54))(param_1,sound_data + 0x2c,0);
-      (**(code **)(*param_1 + 0x4c))(param_1,0,0);
-      (**(code **)(*param_1 + 0x30))(param_1,volume,0);
-      (**(code **)(*param_1 + 0x68))(param_1,param_4,0);
-      sound_data = *(int *)(in_ECX + 0xc);
-      inserted = IntMap_SetScalar(sound_data,*(undefined4 *)(sound_data + 4),&param_1);
-      if (*(int *)(in_ECX + 0x10) == 0x15555554) {
+      param_2 = (int *)0x0;
+      (**(code **)(**(int **)(this + 4) + 0x20))
+                (*(int **)(this + 4),&param_2,sound_data + 4,0,0x40000000,0,0,0);
+      (**(code **)(*param_2 + 0x30))(param_2,volume,0);
+      (**(code **)(*param_2 + 0x54))(param_2,sound_data + 0x2c,0);
+      (**(code **)(*param_2 + 0x4c))(param_2,0,0);
+      (**(code **)(*param_2 + 0x30))(param_2,volume,0);
+      (**(code **)(*param_2 + 0x68))(param_2,param_5,0);
+      sound_data = *(int *)(this + 0xc);
+      inserted = IntMap_SetScalar(sound_data,*(undefined4 *)(sound_data + 4),&param_2);
+      if (*(int *)(this + 0x10) == 0x15555554) {
         std::_Xlength_error("list<T> too long");
       }
-      *(int *)(in_ECX + 0x10) = *(int *)(in_ECX + 0x10) + 1;
+      *(int *)(this + 0x10) = *(int *)(this + 0x10) + 1;
       *(int *)(sound_data + 4) = inserted;
       **(int **)(inserted + 4) = inserted;
     }
@@ -573,16 +567,15 @@ void cube::XAudio2Engine::vfunc_6(int *param_1,float volume,undefined4 param_3,u
  */
 /* Global::XAudio2_loadSound @ 00623710 */
 
-void XAudio2_loadSound(char *path,undefined1 loop_flag)
+void __thiscall XAudio2_loadSound(void *this,char *path,undefined1 loop_flag)
 
 {
   undefined4 *puVar1;
   ushort uVar2;
   int *voice;
-  FILE *fp;
+  FILE *pFVar4;
   int ret;
   int decoder_ctx;
-  int in_ECX;
   uint uVar7;
   undefined1 local_54 [4];
   int local_50;
@@ -601,24 +594,24 @@ void XAudio2_loadSound(char *path,undefined1 loop_flag)
   uint security_cookie;
   
   security_cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
-  voice = *(int **)(in_ECX + 0x1e000c);
+  voice = *(int **)((int)this + 0x1e000c);
   if (voice != (int *)0x0) {
     (**(code **)(*voice + 0x50))(voice,0,0);
-    XAudio2_resetDecoder(in_ECX + 0x1e0020);
-    *(undefined1 *)(in_ECX + 0x1e0010) = 0;
-    *(undefined2 *)(in_ECX + 0x1e0012) = 0;
-    (**(code **)(**(int **)(in_ECX + 0x1e000c) + 0x48))(*(int **)(in_ECX + 0x1e000c));
+    XAudio2_resetDecoder((int)this + 0x1e0020);
+    *(undefined1 *)((int)this + 0x1e0010) = 0;
+    *(undefined2 *)((int)this + 0x1e0012) = 0;
+    (**(code **)(**(int **)((int)this + 0x1e000c) + 0x48))(*(int **)((int)this + 0x1e000c));
   }
   if (0xf < *(uint *)(path + 0x14)) {
     path = *(char **)path;
   }
-  fp = fopen(path,"rb");
-  if (fp == (FILE *)0x0) {
+  pFVar4 = fopen(path,"rb");
+  if (pFVar4 == (FILE *)0x0) {
     __security_check_cookie(security_cookie ^ (uint)&stack0xfffffffc);
     return;
   }
-  decoder_ctx = in_ECX + 0x1e0020;
-  ret = XAudio2_setupDecoder(fp,decoder_ctx,0,0);
+  decoder_ctx = (int)this + 0x1e0020;
+  ret = XAudio2_setupDecoder(pFVar4,decoder_ctx,0,0);
   if (-1 < ret) {
     ret = codec_readHeaderFields(decoder_ctx,0xffffffff);
     local_c = 0x12;
@@ -627,31 +620,32 @@ void XAudio2_loadSound(char *path,undefined1 loop_flag)
     uVar7 = 0;
     _local_14 = CONCAT44(CONCAT22(0x10,uVar2 * 2),(uint)uVar2 * *(int *)(ret + 8) * 2);
     local_20 = 0;
-    memset((void *)(*(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + in_ECX),0,0xa0000);
+    memset((void *)(*(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + (int)this),0,0xa0000);
     do {
       if (0x9ffff < uVar7) break;
-      ret = XAudio2_initDecodeState(decoder_ctx,*(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + in_ECX + uVar7,
+      ret = XAudio2_initDecodeState(decoder_ctx,(int)this + uVar7 + *(int *)((int)this + 0x1e0014) * 0xa0000 + 8,
                            0xa0000 - uVar7,0,2,1,&local_20);
       uVar7 = uVar7 + ret;
     } while (ret != 0);
-    puVar1 = (undefined4 *)(in_ECX + 0x1e000c);
-    decoder_ctx = (**(code **)(**(int **)(in_ECX + 0x1e0008) + 0x20))
-                      (*(int **)(in_ECX + 0x1e0008),puVar1,&local_1c,0,0x40000000,0,0,0);
+    puVar1 = (undefined4 *)((int)this + 0x1e000c);
+    decoder_ctx = (**(code **)(**(int **)((int)this + 0x1e0008) + 0x20))
+                      (*(int **)((int)this + 0x1e0008),puVar1,&local_1c,0,0x40000000,0,0,0);
     if (-1 < decoder_ctx) {
       local_44 = 0;
       local_38 = 0;
       local_30 = 0;
       local_28 = 0;
-      _local_40 = CONCAT44(*(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + in_ECX,0xa0000);
+      _local_40 = CONCAT44(*(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + (int)this,0xa0000);
       decoder_ctx = (**(code **)(*(int *)*puVar1 + 0x54))((int *)*puVar1,&local_44,0);
       if (-1 < decoder_ctx) {
-        *(uint *)(in_ECX + 0x1e0014) = (*(int *)(in_ECX + 0x1e0014) + 1U) % 3;
+        *(uint *)((int)this + 0x1e0014) = (*(int *)((int)this + 0x1e0014) + 1U) % 3;
         (**(code **)(*(int *)*puVar1 + 0x4c))((int *)*puVar1,0,0);
-        (**(code **)(*(int *)*puVar1 + 0x30))((int *)*puVar1,*(undefined4 *)(in_ECX + 0x1e0018),0);
+        (**(code **)(*(int *)*puVar1 + 0x30))
+                  ((int *)*puVar1,*(undefined4 *)((int)this + 0x1e0018),0);
         (**(code **)(*(int *)*puVar1 + 100))((int *)*puVar1,local_54);
-        *(bool *)(in_ECX + 0x1e0010) = local_50 != 0;
-        *(undefined1 *)(in_ECX + 0x1e0011) = loop_flag;
-        *(undefined2 *)(in_ECX + 0x1e0012) = 0;
+        *(bool *)((int)this + 0x1e0010) = local_50 != 0;
+        *(undefined1 *)((int)this + 0x1e0011) = loop_flag;
+        *(undefined2 *)((int)this + 0x1e0012) = 0;
         __security_check_cookie(security_cookie ^ (uint)&stack0xfffffffc);
         return;
       }
@@ -666,29 +660,29 @@ void XAudio2_loadSound(char *path,undefined1 loop_flag)
 
 /* cube::XAudio2Engine::vfunc_1 @ 00623980 */
 
-void cube::XAudio2Engine::vfunc_1(undefined4 param_1,int param_2,undefined4 loop_flag)
+void __thiscall
+cube::XAudio2Engine::vfunc_1(XAudio2Engine *this,char *param_1,int param_2,undefined4 loop_flag)
 
 {
   int engine;
   int *voice;
-  int self;
   
   if (*(int *)(param_2 + 0x10) == 0) {
-    engine = *(int *)(self + 0x28);
+    engine = *(int *)(this + 0x28);
     voice = *(int **)(engine + 0x1e000c);
     if (voice != (int *)0x0) {
       (**(code **)(*voice + 0x50))(voice,0,0);
       XAudio2_resetDecoder(engine + 0x1e0020);
       *(undefined1 *)(engine + 0x1e0010) = 0;
       *(undefined2 *)(engine + 0x1e0012) = 0;
-      XAudio2_loadSound(param_1,loop_flag);
+      XAudio2_loadSound(*(void **)(this + 0x24),param_1,(undefined1)loop_flag);
       return;
     }
   }
   else {
-    XAudio2_loadSound(param_2,loop_flag);
+    XAudio2_loadSound(*(void **)(this + 0x28),(char *)param_2,(undefined1)loop_flag);
   }
-  XAudio2_loadSound(param_1,loop_flag);
+  XAudio2_loadSound(*(void **)(this + 0x24),param_1,(undefined1)loop_flag);
   return;
 }
 
@@ -697,19 +691,19 @@ void cube::XAudio2Engine::vfunc_1(undefined4 param_1,int param_2,undefined4 loop
 
 /* cube::XAudio2Engine::vfunc_5 @ 00623a00 */
 
-void cube::XAudio2Engine::vfunc_5(undefined4 left_volume,undefined4 right_volume)
+void __thiscall
+cube::XAudio2Engine::vfunc_5(XAudio2Engine *this,undefined4 left_volume,undefined4 right_volume)
 
 {
   int *voice;
-  int self;
   
-  voice = *(int **)(*(int *)(self + 0x24) + 0x1e000c);
-  *(undefined4 *)(*(int *)(self + 0x24) + 0x1e0018) = left_volume;
+  voice = *(int **)(*(int *)(this + 0x24) + 0x1e000c);
+  *(undefined4 *)(*(int *)(this + 0x24) + 0x1e0018) = left_volume;
   if (voice != (int *)0x0) {
     (**(code **)(*voice + 0x30))(voice,left_volume,0);
   }
-  voice = *(int **)(*(int *)(self + 0x28) + 0x1e000c);
-  *(undefined4 *)(*(int *)(self + 0x28) + 0x1e0018) = right_volume;
+  voice = *(int **)(*(int *)(this + 0x28) + 0x1e000c);
+  *(undefined4 *)(*(int *)(this + 0x28) + 0x1e0018) = right_volume;
   if (voice != (int *)0x0) {
     (**(code **)(*voice + 0x30))(voice,right_volume,0);
   }
@@ -721,24 +715,24 @@ void cube::XAudio2Engine::vfunc_5(undefined4 left_volume,undefined4 right_volume
 
 /* cube::XAudio2Engine::Sound::ctor_0 @ 00623a60 */
 
-void cube::XAudio2Engine::Sound::ctor_0(undefined4 *param_1)
+void __thiscall cube::XAudio2Engine::Sound::ctor_0(Sound *this,byte *param_1)
 
 {
-  int *piVar1;
-  char cVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  undefined4 *puVar7;
+  Sound *pSVar1;
+  Sound *pSVar2;
+  undefined4 *puVar3;
+  char cVar4;
+  uint uVar5;
+  undefined4 uVar6;
+  int *piVar7;
   LPCWSTR ***ppppWVar8;
-  HANDLE hFile;
-  DWORD DVar9;
-  int self;
-  undefined4 *puVar10;
+  undefined4 *puVar9;
+  DWORD DVar10;
+  byte *pbVar11;
+  byte *pbVar12;
   int fourcc;
-  int local_40;
-  HANDLE file_handle;
+  Sound *local_40;
+  undefined4 *local_3c;
   undefined4 chunk_size;
   undefined4 *sound;
   undefined4 chunk_offset;
@@ -755,50 +749,49 @@ void cube::XAudio2Engine::Sound::ctor_0(undefined4 *param_1)
   local_8 = 0xffffffff;
   puStack_c = &LAB_006f53e0;
   local_10 = ExceptionList;
-  uVar3 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  piVar1 = (int *)(self + 0x1c);
-  local_40 = self;
-  local_14 = uVar3;
-  file_handle = (HANDLE)map_lowerBound(param_1);
-  if (file_handle == (HANDLE)*piVar1) {
+  pSVar1 = this + 0x1c;
+  local_40 = this;
+  local_3c = map_lowerBound(pSVar1,param_1);
+  if (local_3c == *(undefined4 **)pSVar1) {
 LAB_00623ac9:
-    file_handle = (HANDLE)*piVar1;
+    local_3c = *(undefined4 **)pSVar1;
   }
   else {
-    piVar6 = (int *)((int)file_handle + 0x10);
-    if (0xf < *(uint *)((int)file_handle + 0x24)) {
-      piVar6 = (int *)*piVar6;
+    piVar7 = local_3c + 4;
+    if (0xf < (uint)local_3c[9]) {
+      piVar7 = (int *)*piVar7;
     }
-    iVar4 = string_compare(0,param_1[4],piVar6,*(undefined4 *)((int)file_handle + 0x20));
-    if (iVar4 < 0) goto LAB_00623ac9;
+    uVar5 = string_compare(param_1,0,*(uint *)(param_1 + 0x10),piVar7,local_3c[8]);
+    if ((int)uVar5 < 0) goto LAB_00623ac9;
   }
-  if ((file_handle == (HANDLE)*piVar1) || (*(int *)((int)file_handle + 0x28) == 0)) {
-    if (*(int *)(local_40 + 0x2c) == 0) {
-      puVar7 = param_1;
-      if (0xf < (uint)param_1[5]) {
-        puVar7 = (undefined4 *)*param_1;
+  if ((local_3c == *(undefined4 **)pSVar1) || (local_3c[10] == 0)) {
+    if (*(void **)(local_40 + 0x2c) == (void *)0x0) {
+      pbVar12 = param_1;
+      if (0xf < *(uint *)(param_1 + 0x14)) {
+        pbVar12 = *(byte **)param_1;
       }
-      puVar10 = param_1;
-      if (0xf < (uint)param_1[5]) {
-        puVar10 = (undefined4 *)*param_1;
+      pbVar11 = param_1;
+      if (0xf < *(uint *)(param_1 + 0x14)) {
+        pbVar11 = *(byte **)param_1;
       }
       local_18 = 7;
       local_1c = 0;
       local_2c[0] = (LPCWSTR **)((uint)local_2c[0] & 0xffff0000);
-      u16string_assignCharRange(puVar10,param_1[4] + (int)puVar7,fourcc);
+      u16string_assignCharRange(local_2c,pbVar11,pbVar12 + *(int *)(param_1 + 0x10),fourcc);
       ppppWVar8 = local_2c;
       if (7 < local_18) {
         ppppWVar8 = (LPCWSTR ***)local_2c[0];
       }
       local_8 = 1;
-      hFile = CreateFileW((LPCWSTR)ppppWVar8,0x80000000,1,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0
-                         );
-      file_handle = hFile;
-      if ((hFile != (HANDLE)0xffffffff) &&
-         (DVar9 = SetFilePointer(hFile,0,(PLONG)0x0,0), DVar9 != 0xffffffff)) {
-        riff_findChunkInFile(hFile,0x46464952,&chunk_size,&chunk_offset);
-        riff_readFromFile(hFile,&fourcc,4,chunk_offset);
+      puVar9 = CreateFileW((LPCWSTR)ppppWVar8,0x80000000,1,(LPSECURITY_ATTRIBUTES)0x0,3,0,
+                           (HANDLE)0x0);
+      local_3c = puVar9;
+      if ((puVar9 != (undefined4 *)0xffffffff) &&
+         (DVar10 = SetFilePointer(puVar9,0,(PLONG)0x0,0), DVar10 != 0xffffffff)) {
+        riff_findChunkInFile(puVar9,0x46464952,&chunk_size,&chunk_offset);
+        riff_readFromFile(puVar9,&fourcc,4,chunk_offset);
         if (fourcc == 0x45564157) {
           sound = operator_new(0x50);
           if (sound == (undefined4 *)0x0) {
@@ -807,31 +800,33 @@ LAB_00623ac9:
           else {
             *sound = vftable;
           }
-          puVar7 = sound;
-          riff_findChunkInFile(hFile,0x20746d66,&chunk_size,&chunk_offset);
-          *(undefined8 *)(puVar7 + 1) = 0;
-          *(undefined8 *)(puVar7 + 3) = 0;
-          *(undefined8 *)(puVar7 + 5) = 0;
-          *(undefined8 *)(puVar7 + 7) = 0;
-          *(undefined8 *)(puVar7 + 9) = 0;
-          riff_readFromFile(hFile,puVar7 + 1,chunk_size,chunk_offset);
-          riff_findChunkInFile(hFile,0x61746164,&chunk_size,&chunk_offset);
-          uVar5 = operator_new_wrapper(chunk_size);
-          riff_readFromFile(file_handle,uVar5,chunk_size,chunk_offset);
+          puVar3 = sound;
+          riff_findChunkInFile(puVar9,0x20746d66,&chunk_size,&chunk_offset);
+          *(undefined8 *)(puVar3 + 1) = 0;
+          *(undefined8 *)(puVar3 + 3) = 0;
+          *(undefined8 *)(puVar3 + 5) = 0;
+          *(undefined8 *)(puVar3 + 7) = 0;
+          *(undefined8 *)(puVar3 + 9) = 0;
+          riff_readFromFile(puVar9,puVar3 + 1,chunk_size,chunk_offset);
+          riff_findChunkInFile(puVar9,0x61746164,&chunk_size,&chunk_offset);
+          uVar6 = operator_new_wrapper(chunk_size);
+          riff_readFromFile(local_3c,uVar6,chunk_size,chunk_offset);
           *(undefined8 *)(sound + 0xb) = 0;
           *(undefined8 *)(sound + 0xd) = 0;
           *(undefined8 *)(sound + 0xf) = 0;
           *(undefined8 *)(sound + 0x11) = 0;
           sound[0x13] = 0;
           sound[0xc] = chunk_size;
-          sound[0xd] = uVar5;
+          sound[0xd] = uVar6;
           sound[0xb] = 0x40;
-          CloseHandle(file_handle);
+          CloseHandle(local_3c);
+          pSVar2 = local_40;
           *(int *)(local_40 + 0x30) = *(int *)(local_40 + 0x30) + 1;
-          puVar7 = (undefined4 *)map_findOrInsertEmpty(param_1);
-          *puVar7 = *(undefined4 *)(local_40 + 0x30);
-          puVar7 = (undefined4 *)rbtree_findOrInsert_intKey((undefined4 *)(local_40 + 0x30));
-          *puVar7 = sound;
+          pSVar1 = local_40 + 0x30;
+          piVar7 = (int *)map_findOrInsertEmpty(local_40 + 0x1c,(int)param_1);
+          *piVar7 = *(int *)pSVar1;
+          piVar7 = rbtree_findOrInsert_intKey(pSVar2 + 0x14,(int *)pSVar1);
+          *piVar7 = (int)sound;
         }
       }
       ppppWVar8 = (LPCWSTR ***)local_2c[0];
@@ -843,9 +838,9 @@ LAB_00623ac9:
       local_1c = 0;
       local_18 = 0;
       local_8 = 0;
-      cVar2 = db_getBlobInto(param_1,&local_24);
-      if ((cVar2 != '\0') && (local_20 != local_24)) {
-        blob_deobfuscate(uVar3);
+      cVar4 = db_getBlobInto(*(void **)(local_40 + 0x2c),param_1,&local_24);
+      if ((cVar4 != '\0') && (local_20 != local_24)) {
+        blob_deobfuscate(&local_24);
         riff_findChunkInMemory(&local_24,0x46464952,&chunk_size,&chunk_offset);
         sound = (undefined4 *)0x0;
         riff_readFromMemory(&local_24,&sound,4,chunk_offset);
@@ -857,31 +852,32 @@ LAB_00623ac9:
           else {
             *sound = vftable;
           }
-          puVar7 = sound;
+          puVar9 = sound;
           riff_findChunkInMemory(&local_24,0x20746d66,&chunk_size,&chunk_offset);
-          *(undefined8 *)(puVar7 + 1) = 0;
-          *(undefined8 *)(puVar7 + 3) = 0;
-          *(undefined8 *)(puVar7 + 5) = 0;
-          *(undefined8 *)(puVar7 + 7) = 0;
-          *(undefined8 *)(puVar7 + 9) = 0;
-          riff_readFromMemory(&local_24,puVar7 + 1,chunk_size,chunk_offset);
+          *(undefined8 *)(puVar9 + 1) = 0;
+          *(undefined8 *)(puVar9 + 3) = 0;
+          *(undefined8 *)(puVar9 + 5) = 0;
+          *(undefined8 *)(puVar9 + 7) = 0;
+          *(undefined8 *)(puVar9 + 9) = 0;
+          riff_readFromMemory(&local_24,puVar9 + 1,chunk_size,chunk_offset);
           riff_findChunkInMemory(&local_24,0x61746164,&chunk_size,&chunk_offset);
-          uVar5 = operator_new_wrapper(chunk_size);
-          riff_readFromMemory(&local_24,uVar5,chunk_size,chunk_offset);
+          uVar6 = operator_new_wrapper(chunk_size);
+          riff_readFromMemory(&local_24,uVar6,chunk_size,chunk_offset);
+          pSVar2 = local_40;
           *(undefined8 *)(sound + 0xb) = 0;
           *(undefined8 *)(sound + 0xd) = 0;
           *(undefined8 *)(sound + 0xf) = 0;
           *(undefined8 *)(sound + 0x11) = 0;
           sound[0x13] = 0;
           sound[0xc] = chunk_size;
-          sound[0xd] = uVar5;
-          piVar1 = (int *)(local_40 + 0x30);
+          sound[0xd] = uVar6;
+          pSVar1 = local_40 + 0x30;
           sound[0xb] = 0x40;
-          *piVar1 = *piVar1 + 1;
-          piVar6 = (int *)map_findOrInsertEmpty(param_1);
-          *piVar6 = *piVar1;
-          puVar7 = (undefined4 *)rbtree_findOrInsert_intKey(piVar1);
-          *puVar7 = sound;
+          *(int *)pSVar1 = *(int *)pSVar1 + 1;
+          piVar7 = (int *)map_findOrInsertEmpty(local_40 + 0x1c,(int)param_1);
+          *piVar7 = *(int *)pSVar1;
+          piVar7 = rbtree_findOrInsert_intKey(pSVar2 + 0x14,(int *)pSVar1);
+          *piVar7 = (int)sound;
         }
       }
       ppppWVar8 = (LPCWSTR ***)local_24;
@@ -901,14 +897,13 @@ LAB_00623e29:
 
 /* cube::XAudio2Engine::vfunc_3 @ 00623e60 */
 
-void cube::XAudio2Engine::vfunc_3(void)
+void __thiscall cube::XAudio2Engine::vfunc_3(XAudio2Engine *this)
 
 {
   int engine;
   int *voice;
-  int self;
   
-  engine = *(int *)(self + 0x24);
+  engine = *(int *)(this + 0x24);
   voice = *(int **)(engine + 0x1e000c);
   if (voice != (int *)0x0) {
     (**(code **)(*voice + 0x50))(voice,0,0);
@@ -916,7 +911,7 @@ void cube::XAudio2Engine::vfunc_3(void)
     *(undefined1 *)(engine + 0x1e0010) = 0;
     *(undefined2 *)(engine + 0x1e0012) = 0;
   }
-  engine = *(int *)(self + 0x28);
+  engine = *(int *)(this + 0x28);
   voice = *(int **)(engine + 0x1e000c);
   if (voice != (int *)0x0) {
     (**(code **)(*voice + 0x50))(voice,0,0);
@@ -936,12 +931,11 @@ void cube::XAudio2Engine::vfunc_3(void)
  */
 /* Global::XAudio2_decodeStream @ 00623ee0 */
 
-void XAudio2_decodeStream(void)
+void __thiscall XAudio2_decodeStream(void *this)
 
 {
   int *source_voice;
   int bytes_read;
-  int in_ECX;
   uint offset;
   undefined4 local_3c;
   undefined4 local_38;
@@ -953,16 +947,16 @@ void XAudio2_decodeStream(void)
   uint local_14;
   undefined4 local_8;
   
-  source_voice = *(int **)(in_ECX + 0x1e000c);
-  if (((source_voice != (int *)0x0) && (*(char *)(in_ECX + 0x1e0010) != '\0')) &&
+  source_voice = *(int **)((int)this + 0x1e000c);
+  if (((source_voice != (int *)0x0) && (*(char *)((int)this + 0x1e0010) != '\0')) &&
      ((**(code **)(*source_voice + 100))(source_voice,local_18), local_14 < 2)) {
-    if ((*(char *)(in_ECX + 0x1e0013) != '\0') && (*(char *)(in_ECX + 0x1e0011) == '\0')) {
-      (**(code **)(**(int **)(in_ECX + 0x1e000c) + 0x50))(*(int **)(in_ECX + 0x1e000c),0,0);
+    if ((*(char *)((int)this + 0x1e0013) != '\0') && (*(char *)((int)this + 0x1e0011) == '\0')) {
+      (**(code **)(**(int **)((int)this + 0x1e000c) + 0x50))(*(int **)((int)this + 0x1e000c),0,0);
     }
-    if ((*(char *)(in_ECX + 0x1e0012) != '\0') && (*(char *)(in_ECX + 0x1e0011) == '\0')) {
-      *(undefined1 *)(in_ECX + 0x1e0013) = 1;
+    if ((*(char *)((int)this + 0x1e0012) != '\0') && (*(char *)((int)this + 0x1e0011) == '\0')) {
+      *(undefined1 *)((int)this + 0x1e0013) = 1;
     }
-    memset((void *)(*(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + in_ECX),0,0xa0000);
+    memset((void *)(*(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + (int)this),0,0xa0000);
     local_8 = 0;
     bytes_read = 1;
     offset = 0;
@@ -971,37 +965,37 @@ void XAudio2_decodeStream(void)
         if (bytes_read != 0) goto LAB_0062402f;
         break;
       }
-      bytes_read = XAudio2_initDecodeState(in_ECX + 0x1e0020,
-                           *(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + offset + in_ECX,
+      bytes_read = XAudio2_initDecodeState((int)this + 0x1e0020,
+                           *(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + offset + (int)this,
                            0xa0000 - offset,0,2,1,&local_8);
       offset = offset + bytes_read;
     } while (bytes_read != 0);
-    if (*(char *)(in_ECX + 0x1e0011) == '\0') {
-      *(undefined1 *)(in_ECX + 0x1e0012) = 1;
+    if (*(char *)((int)this + 0x1e0011) == '\0') {
+      *(undefined1 *)((int)this + 0x1e0012) = 1;
     }
     else {
-      XAudio2_decodeFrame(in_ECX + 0x1e0020,0,0);
+      XAudio2_decodeFrame((int)this + 0x1e0020,0,0);
       do {
         if (0x9ffff < offset) break;
-        bytes_read = XAudio2_initDecodeState(in_ECX + 0x1e0020,
-                             *(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + offset + in_ECX,
+        bytes_read = XAudio2_initDecodeState((int)this + 0x1e0020,
+                             *(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + offset + (int)this,
                              0xa0000 - offset,0,2,1,&local_8);
         offset = offset + bytes_read;
       } while (bytes_read != 0);
     }
 LAB_0062402f:
     local_3c = 0;
-    if (*(char *)(in_ECX + 0x1e0012) != '\0') {
+    if (*(char *)((int)this + 0x1e0012) != '\0') {
       local_3c = 0x40;
     }
     local_30 = 0;
     local_28 = 0;
     local_20 = 0;
-    _local_38 = CONCAT44(*(int *)(in_ECX + 0x1e0014) * 0xa0000 + 8 + in_ECX,0xa0000);
-    bytes_read = (**(code **)(**(int **)(in_ECX + 0x1e000c) + 0x54))
-                      (*(int **)(in_ECX + 0x1e000c),&local_3c,0);
+    _local_38 = CONCAT44(*(int *)((int)this + 0x1e0014) * 0xa0000 + 8 + (int)this,0xa0000);
+    bytes_read = (**(code **)(**(int **)((int)this + 0x1e000c) + 0x54))
+                      (*(int **)((int)this + 0x1e000c),&local_3c,0);
     if (bytes_read == 0) {
-      *(uint *)(in_ECX + 0x1e0014) = (*(int *)(in_ECX + 0x1e0014) + 1U) % 3;
+      *(uint *)((int)this + 0x1e0014) = (*(int *)((int)this + 0x1e0014) + 1U) % 3;
     }
   }
   return;
@@ -1012,11 +1006,11 @@ LAB_0062402f:
 
 /* cube::XAudio2Engine::vfunc_2 @ 006240b0 */
 
-void cube::XAudio2Engine::vfunc_2(void)
+void __thiscall cube::XAudio2Engine::vfunc_2(XAudio2Engine *this)
 
 {
-  XAudio2_decodeStream();
-  XAudio2_decodeStream();
+  XAudio2_decodeStream(*(void **)(this + 0x24));
+  XAudio2_decodeStream(*(void **)(this + 0x28));
   return;
 }
 
@@ -1104,8 +1098,8 @@ int XAudio2_decodeFrame(int vf,uint target_lo,int target_hi)
   undefined4 uVar8;
   uint uVar9;
   int *piVar10;
-  int extraout_EDX;
-  undefined8 uVar11;
+  longlong lVar11;
+  undefined8 uVar12;
   undefined1 local_40 [16];
   uint local_30;
   uint local_2c;
@@ -1180,7 +1174,7 @@ LAB_00626780:
       }
     }
     if (((-1 < iVar3) || (iVar3 == -3)) &&
-       (codec_readBits(local_20,0xffffffff,0xffffffff), -1 < extraout_EDX)) {
+       (lVar11 = codec_readBits(local_20,0xffffffff,-1), -1 < lVar11)) {
       iVar2 = OggPage_bos(local_20);
       if (iVar2 != 0) {
         vorbis_free_channel_state(vf + 0x1e0);
@@ -1195,15 +1189,15 @@ LAB_00626969:
     *(undefined8 *)(vf + 0x70) = 0;
     local_10 = vorbis_get_codebook_dim_log(*(undefined4 *)(vf + 0x48));
     __allshr();
-    uVar11 = __allshl();
-    iVar2 = (int)((ulonglong)uVar11 >> 0x20);
+    uVar12 = __allshl();
+    iVar2 = (int)((ulonglong)uVar12 >> 0x20);
     if ((*(int *)(vf + 0x54) <= iVar2) &&
-       ((*(int *)(vf + 0x54) < iVar2 || (*(uint *)(vf + 0x50) < (uint)uVar11)))) {
+       ((*(int *)(vf + 0x54) < iVar2 || (*(uint *)(vf + 0x50) < (uint)uVar12)))) {
       do {
-        local_18 = uVar11;
-        uVar11 = __allshr();
-        iVar2 = (int)((ulonglong)uVar11 >> 0x20);
-        local_c = (uint)uVar11;
+        local_18 = uVar12;
+        uVar12 = __allshr();
+        iVar2 = (int)((ulonglong)uVar12 >> 0x20);
+        local_c = (uint)uVar12;
         uVar6 = vorbis_get_channel_ptrs(vf + 0x1e0,0);
         if ((iVar2 <= (int)uVar6 >> 0x1f) && ((iVar2 < (int)uVar6 >> 0x1f || (local_c < uVar6)))) {
           uVar6 = local_c;
@@ -1215,18 +1209,18 @@ LAB_00626969:
         *puVar7 = *puVar7 + uVar9;
         *(int *)(vf + 0x54) =
              *(int *)(vf + 0x54) + ((int)uVar9 >> 0x1f) + (uint)CARRY4(uVar4,uVar9);
-        uVar11 = local_18;
+        uVar12 = local_18;
         if (((int)uVar6 >> 0x1f <= iVar2) && (((int)uVar6 >> 0x1f < iVar2 || (uVar6 < local_c)))) {
-          iVar2 = codec_synthesizeWindow(0,1,1);
-          uVar11 = local_18;
+          iVar2 = codec_synthesizeWindow(vf,(undefined1 *)0x0,1,1);
+          uVar12 = local_18;
           if (iVar2 < 1) {
-            uVar11 = codec_recursiveSum(vf,0xffffffff);
-            *(undefined8 *)(vf + 0x50) = uVar11;
-            uVar11 = local_18;
+            uVar12 = codec_recursiveSum(vf,0xffffffff);
+            *(undefined8 *)(vf + 0x50) = uVar12;
+            uVar12 = local_18;
           }
         }
-        local_18._4_4_ = (int)((ulonglong)uVar11 >> 0x20);
-        local_18._0_4_ = (uint)uVar11;
+        local_18._4_4_ = (int)((ulonglong)uVar12 >> 0x20);
+        local_18._0_4_ = (uint)uVar12;
       } while ((*(int *)(vf + 0x54) < local_18._4_4_) ||
               ((*(int *)(vf + 0x54) <= local_18._4_4_ &&
                (*(uint *)(vf + 0x50) < (uint)local_18))));

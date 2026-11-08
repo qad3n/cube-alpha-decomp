@@ -3,10 +3,11 @@
 
 /* cube::MapOverlayWidget::ctor_0 @ 004c95a0 */
 
-void cube::MapOverlayWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+MapOverlayWidget * __thiscall
+cube::MapOverlayWidget::ctor_0
+          (MapOverlayWidget *this,undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  undefined4 *in_ECX;
   void *local_28 [4];
   undefined4 local_18;
   uint local_14;
@@ -21,17 +22,17 @@ void cube::MapOverlayWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefi
   local_14 = 7;
   local_18 = 0;
   local_28[0] = (void *)((uint)local_28[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_28,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,local_28);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,local_28);
   if (7 < local_14) {
     operator_delete(local_28[0]);
   }
-  in_ECX[0x58] = param_3;
-  *in_ECX = vftable;
-  in_ECX[9] = vftable;
+  *(undefined4 *)(this + 0x160) = param_3;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 

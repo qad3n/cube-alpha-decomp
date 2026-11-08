@@ -3,6 +3,6 @@
 #define CUBE_UI_WORLDPREVIEWWIDGET_H
 #include "../include/cube_types.h"
 
-void cube::WorldPreviewWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3);
+WorldPreviewWidget * __thiscall cube::WorldPreviewWidget::ctor_0 (WorldPreviewWidget *this,undefined4 param_1,int param_2,undefined4 param_3);
 
 #endif

@@ -3006,7 +3006,7 @@ void sqlite3BtreeReassemblePage(int param_1,int param_2,int param_3,int param_4)
  */
 /* Global::sqlite3BtreeBalance @ 0052bbb0 */
 
-void sqlite3BtreeBalance(int param_1)
+undefined8 sqlite3BtreeBalance(int param_1)
 
 {
   short sVar1;
@@ -3016,6 +3016,7 @@ void sqlite3BtreeBalance(int param_1)
   int iVar5;
   int iVar6;
   int iVar7;
+  undefined8 uVar8;
   int local_20;
   undefined1 local_18 [16];
   uint local_8;
@@ -3069,8 +3070,8 @@ LAB_0052bd11:
   if (local_20 != 0) {
     pcache1_free(local_20);
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar8;
 }
 
 
@@ -3144,7 +3145,7 @@ int sqlite3BtreeBalanceDeeper(int param_1,int *param_2)
 /* Global::sqlite3BtreeBalanceNonroot @ 0052be70 */
 
 
-void sqlite3BtreeBalanceNonroot(int param_1,uint param_2,int param_3,int param_4,int param_5)
+undefined8 sqlite3BtreeBalanceNonroot(int param_1,uint param_2,int param_3,int param_4,int param_5)
 
 {
   short *psVar1;
@@ -3174,6 +3175,7 @@ void sqlite3BtreeBalanceNonroot(int param_1,uint param_2,int param_3,int param_4
   uint *puVar24;
   undefined4 *puVar25;
   undefined1 *puVar26;
+  undefined8 uVar27;
   undefined4 local_d0;
   undefined4 local_cc;
   ushort local_b8;
@@ -3215,8 +3217,8 @@ void sqlite3BtreeBalanceNonroot(int param_1,uint param_2,int param_3,int param_4
   local_7c = (undefined1 *)0x0;
   local_5c = 0;
   if (param_3 == 0) {
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar27 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar27;
   }
   uVar19 = (uint)*(byte *)(param_1 + 1) + (uint)*(ushort *)(param_1 + 0x10);
   if (uVar19 < 2) {
@@ -3390,8 +3392,8 @@ LAB_0052c150:
           iVar18 = iVar18 + 1;
         } while (iVar18 < iVar13);
       }
-      __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-      return;
+      uVar27 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+      return uVar27;
     }
     iVar13 = iVar13 + *(byte *)(*puVar24 + 1) + 1 + (uint)*(ushort *)(*puVar24 + 0x10);
     uVar17 = uVar19 - 1;
@@ -4744,7 +4746,7 @@ undefined4 checkRef(int param_1,uint param_2,undefined4 param_3)
  */
 /* Global::checkTreePage @ 0052f720 */
 
-void checkTreePage(int *param_1,int param_2,undefined4 param_3,uint *param_4,uint *param_5)
+undefined8 checkTreePage(int *param_1,int param_2,undefined4 param_3,uint *param_4,uint *param_5)
 
 {
   short *psVar1;
@@ -4765,8 +4767,9 @@ void checkTreePage(int *param_1,int param_2,undefined4 param_3,uint *param_4,uin
   size_t _Size;
   uint uVar15;
   undefined1 *puVar16;
-  char *pcVar17;
-  uint uVar18;
+  undefined8 uVar17;
+  char *pcVar18;
+  uint uVar19;
   uint local_c0;
   int local_bc;
   undefined1 *local_b4;
@@ -4796,8 +4799,8 @@ void checkTreePage(int *param_1,int param_2,undefined4 param_3,uint *param_4,uin
   local_8c = local_74[9];
   if ((param_2 == 0) || (iVar7 = checkRef(param_1,param_2,param_3), iVar7 != 0)) {
 LAB_0052feee:
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar17 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar17;
   }
   iVar7 = sqlite3_PagerGet(*local_74,param_2,&local_70,0);
   if (iVar7 != 0) {
@@ -4816,8 +4819,8 @@ LAB_0052feee:
   if (iVar7 != 0) {
     sqlite3_integck_append_msg(param_1,local_6c,"btreeInitPage() returns error code %d",iVar7);
     btree_release_page(puVar14);
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar17 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar17;
   }
   local_9c = 0;
   local_78 = 0;
@@ -4907,8 +4910,8 @@ LAB_0052feee:
     uVar15 = local_84[1];
     if (((int)uVar15 < local_94._4_4_) ||
        (((int)uVar15 <= local_94._4_4_ && (uVar11 < (uint)local_94)))) goto LAB_0052fbc0;
-    pcVar17 = "Rowid %lld out of order (min less than parent max of %lld)";
-    uVar18 = (uint)local_94;
+    pcVar18 = "Rowid %lld out of order (min less than parent max of %lld)";
+    uVar19 = (uint)local_94;
     iVar7 = local_94._4_4_;
   }
   else {
@@ -4932,11 +4935,11 @@ LAB_0052feee:
     }
     if (((int)local_80._4_4_ < (int)uVar15) ||
        (((int)local_80._4_4_ <= (int)uVar15 && ((uint)local_80 <= uVar11)))) goto LAB_0052fbc0;
-    pcVar17 = "Rowid %lld out of order (max larger than parent min of %lld)";
-    uVar18 = (uint)local_80;
+    pcVar18 = "Rowid %lld out of order (max larger than parent min of %lld)";
+    uVar19 = (uint)local_80;
     iVar7 = local_80._4_4_;
   }
-  sqlite3_integck_append_msg(param_1,local_6c,pcVar17,uVar18,iVar7,uVar11,uVar15);
+  sqlite3_integck_append_msg(param_1,local_6c,pcVar18,uVar19,iVar7,uVar11,uVar15);
 LAB_0052fbc0:
   local_84 = *(uint **)(puVar14 + 0x38);
   local_70 = (undefined1 *)(uint)(byte)puVar14[5];
@@ -5058,16 +5061,16 @@ LAB_0052fbc0:
           if (DAT_0076b3c0 != (code *)0x0) {
             (*DAT_0076b3c0)();
             pager_unlock(iVar7);
-            __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-            return;
+            uVar17 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+            return uVar17;
           }
         }
       }
       pager_unlock(iVar7);
     }
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar17 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar17;
 }
 
 
@@ -10188,7 +10191,7 @@ uint sqlite3ErrorWithMsg(undefined4 *param_1)
  */
 /* Global::multiSelect @ 0053e4b0 */
 
-void multiSelect(int *param_1,undefined4 *param_2,undefined8 *param_3)
+undefined8 multiSelect(int *param_1,undefined4 *param_2,undefined8 *param_3)
 
 {
   char cVar1;
@@ -10206,6 +10209,7 @@ void multiSelect(int *param_1,undefined4 *param_2,undefined8 *param_3)
   int iVar13;
   uint *puVar14;
   double dVar15;
+  undefined8 uVar16;
   int local_68;
   undefined4 *local_5c;
   int local_58;
@@ -10303,8 +10307,8 @@ void multiSelect(int *param_1,undefined4 *param_2,undefined8 *param_3)
   }
   if (param_2[0xe] != 0) {
     multiSelectOrderBy(param_1,param_2,param_3);
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar16 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar16;
   }
   cVar1 = *(char *)(param_2 + 1);
   if (cVar1 == 'p') {
@@ -10525,8 +10529,8 @@ LAB_0053ec3c:
     expr_delete_recursive(iVar11,local_68);
     sqlite3DbFree(iVar11,local_68);
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar16 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar16;
 }
 
 
@@ -10538,7 +10542,7 @@ LAB_0053ec3c:
  */
 /* Global::multiSelectOrderBy @ 0053ecd0 */
 
-void multiSelectOrderBy(int *param_1,undefined4 *param_2,char *param_3)
+undefined8 multiSelectOrderBy(int *param_1,undefined4 *param_2,char *param_3)
 
 {
   size_t _Size;
@@ -10564,6 +10568,7 @@ void multiSelectOrderBy(int *param_1,undefined4 *param_2,char *param_3)
   int *piVar19;
   int *piVar20;
   uint uVar21;
+  undefined8 uVar22;
   char *local_8c;
   uint local_88;
   int local_84;
@@ -10632,8 +10637,8 @@ void multiSelectOrderBy(int *param_1,undefined4 *param_2,char *param_3)
       if (iVar15 == local_48) {
         _Dst = (undefined1 *)sqlite3DbMallocRaw(local_3c,0x2d);
         if (_Dst == (undefined1 *)0x0) {
-          __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-          return;
+          uVar22 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+          return uVar22;
         }
         memset(_Dst,0,0x2d);
         *(undefined2 *)(_Dst + 0x1e) = 0xffff;
@@ -12040,8 +12045,8 @@ LAB_005406bf:
   }
   puVar7[0xf] = local_68;
   sqlite3_explainComposite(piVar6,*(undefined1 *)(puVar7 + 1),local_88,iVar10,0);
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar22 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar22;
 }
 
 
@@ -13638,13 +13643,13 @@ undefined4 selectExpander(char *param_1,int *param_2)
   void *_Dst_03;
   int iVar14;
   short *psVar15;
-  int extraout_EDX;
   undefined4 *puVar16;
   byte *pbVar17;
   byte *pbVar18;
   char *pcVar19;
   size_t sVar20;
   byte *pbVar21;
+  undefined8 uVar22;
   int local_44;
   int local_3c;
   int local_38;
@@ -13664,10 +13669,10 @@ undefined4 selectExpander(char *param_1,int *param_2)
   }
   *(ushort *)((int)param_2 + 6) = *(ushort *)((int)param_2 + 6) | 0x10;
   piVar7 = (int *)*param_2;
-  lib_fn_567310(piVar4,psVar6);
+  uVar22 = lib_fn_567310((int)piVar4,psVar6);
   psVar15 = psVar6 + 4;
   local_30 = 0;
-  iVar13 = extraout_EDX;
+  iVar13 = (int)((ulonglong)uVar22 >> 0x20);
   if (0 < *psVar6) {
     do {
       if (*(int *)(psVar15 + 8) != 0) {
@@ -16962,7 +16967,7 @@ int sqlite3_fn_54d680(int *param_1,undefined4 param_2,int param_3,int param_4,un
  */
 /* Global::sqlite3BtreeIntegrityCheck @ 0054d880 */
 
-void sqlite3BtreeIntegrityCheck(int param_1,int param_2,int param_3,int param_4,int *param_5)
+undefined8 sqlite3BtreeIntegrityCheck(int param_1,int param_2,int param_3,int param_4,int *param_5)
 
 {
   int *piVar1;
@@ -16973,6 +16978,7 @@ void sqlite3BtreeIntegrityCheck(int param_1,int param_2,int param_3,int param_4,
   int iVar5;
   uint uVar6;
   uint uVar7;
+  undefined8 uVar8;
   int *local_ac;
   int local_a8;
   void *local_a4;
@@ -17120,21 +17126,21 @@ void sqlite3BtreeIntegrityCheck(int param_1,int param_2,int param_3,int param_4,
           local_88 = (undefined1 *)0x0;
         }
         sqlite3_StrAccumFinish(&local_90);
-        __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-        return;
+        uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+        return uVar8;
       }
       if (local_88 != local_8c) {
         if ((char)local_77 == '\x01') {
           sqlite3DbFree(local_90);
           *local_74 = local_98 + 1;
-          __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-          return;
+          uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+          return uVar8;
         }
         sqlite3_free(local_88);
       }
       *local_74 = local_98 + 1;
-      __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-      return;
+      uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+      return uVar8;
     }
     *local_74 = 1;
     local_a4 = (void *)0x0;
@@ -17150,8 +17156,8 @@ void sqlite3BtreeIntegrityCheck(int param_1,int param_2,int param_3,int param_4,
       *(undefined1 *)(param_1 + 10) = 0;
     }
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar8;
 }
 
 
@@ -17772,7 +17778,7 @@ undefined4 sqlite3_fn_54f8c0(int *param_1,undefined4 param_2)
 
 /* Global::sqlite3_fn_54fa40 @ 0054fa40 */
 
-void sqlite3_fn_54fa40(int *param_1,int param_2,undefined4 param_3,undefined4 param_4)
+undefined8 sqlite3_fn_54fa40(int *param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   byte *pbVar1;
@@ -17787,6 +17793,7 @@ void sqlite3_fn_54fa40(int *param_1,int param_2,undefined4 param_3,undefined4 pa
   uint uVar10;
   uint uVar11;
   uint uVar12;
+  undefined8 uVar13;
   int local_3c;
   uint local_38;
   byte local_20 [24];
@@ -17856,8 +17863,8 @@ LAB_0054fb3f:
     }
     local_3c = local_3c + 1;
     if (3 < local_3c) {
-      __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-      return;
+      uVar13 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+      return uVar13;
     }
   } while( true );
 }
@@ -18890,16 +18897,19 @@ void sqlite3_fn_5524e0(int param_1)
 
 /* Global::sqlite3_fn_552540 @ 00552540 */
 
-void sqlite3_fn_552540(int param_1,undefined1 param_2)
+undefined8 sqlite3_fn_552540(int param_1,undefined1 param_2)
 
 {
-  int iVar1;
+  int *piVar1;
+  int iVar2;
+  undefined4 in_EDX;
   
-  if ((*(int *)(param_1 + 0x1fc) != 0) &&
-     (iVar1 = *(int *)(*(int *)(param_1 + 0x1fc) + 0x10), iVar1 != 0)) {
-    *(undefined1 *)(iVar1 + 0x18) = param_2;
+  iVar2 = *(int *)(param_1 + 0x1fc);
+  if ((iVar2 != 0) && (piVar1 = (int *)(iVar2 + 0x10), *piVar1 != 0)) {
+    iVar2 = CONCAT31((int3)((uint)iVar2 >> 8),param_2);
+    *(undefined1 *)(*piVar1 + 0x18) = param_2;
   }
-  return;
+  return CONCAT44(in_EDX,iVar2);
 }
 
 
@@ -19302,7 +19312,7 @@ void sqlite3_fn_553260(int *param_1,int *param_2)
  */
 /* Global::sqlite3EndTable_553490 @ 00553490 */
 
-void sqlite3EndTable_553490(int *param_1,int *param_2,int *param_3,int param_4)
+undefined8 sqlite3EndTable_553490(int *param_1,int *param_2,int *param_3,int param_4)
 
 {
   char cVar1;
@@ -19317,6 +19327,7 @@ void sqlite3EndTable_553490(int *param_1,int *param_2,int *param_3,int param_4)
   int iVar10;
   undefined4 *puVar11;
   char *pcVar12;
+  undefined8 uVar13;
   char *local_88;
   int local_7c;
   undefined2 local_78 [8];
@@ -19435,8 +19446,8 @@ void sqlite3EndTable_553490(int *param_1,int *param_2,int *param_3,int param_4)
     iVar4 = sqlite3_HashInsert(puVar2[0x10] + 8,pcVar12,uVar9,puVar2);
     if (iVar4 != 0) {
       *(undefined1 *)(iVar10 + 0x38) = 1;
-      __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-      return;
+      uVar13 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+      return uVar13;
     }
     param_1[0x7f] = 0;
     *(uint *)(iVar10 + 0x18) = *(uint *)(iVar10 + 0x18) | 2;
@@ -19449,8 +19460,8 @@ void sqlite3EndTable_553490(int *param_1,int *param_2,int *param_3,int param_4)
     }
   }
 LAB_0055384c:
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar13 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar13;
 }
 
 
@@ -21229,7 +21240,7 @@ undefined4 sqlite3_fn_55b540(int *param_1,undefined4 param_2,int *param_3)
  */
 /* Global::sqlite3InitOne @ 0055b750 */
 
-void sqlite3InitOne(int param_1,int param_2,undefined4 param_3)
+undefined8 sqlite3InitOne(int param_1,int param_2,undefined4 param_3)
 
 {
   ushort *puVar1;
@@ -21244,7 +21255,8 @@ void sqlite3InitOne(int param_1,int param_2,undefined4 param_3)
   byte bVar10;
   int iVar11;
   undefined4 *puVar12;
-  char *pcVar13;
+  undefined8 uVar13;
+  char *pcVar14;
   int local_4c;
   undefined4 local_48;
   int local_44;
@@ -21304,8 +21316,8 @@ void sqlite3InitOne(int param_1,int param_2,undefined4 param_3)
       puVar1 = (ushort *)(*(int *)(*(int *)(param_1 + 0x10) + 0x1c) + 0x4e);
       *puVar1 = *puVar1 | 1;
     }
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar13 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar13;
   }
   btree_enter(*(int *)(iVar11 + 4));
   local_24 = *(int *)(iVar11 + 4);
@@ -21373,7 +21385,7 @@ LAB_0055ba8f:
       *(undefined1 *)(*(int *)(iVar11 + 0xc) + 0x4c) = 1;
     }
     if (4 < *(byte *)(*(int *)(iVar11 + 0xc) + 0x4c)) {
-      pcVar13 = "unsupported file format";
+      pcVar14 = "unsupported file format";
       goto LAB_0055ba3b;
     }
     if ((iVar9 == 0) && (3 < (int)local_18)) {
@@ -21417,9 +21429,9 @@ LAB_0055bb6b:
       goto LAB_0055ba60;
     }
     if (local_c == *(byte *)(*(int *)(*(int *)(local_20 + 0x10) + 0xc) + 0x4d)) goto LAB_0055ba60;
-    pcVar13 = "attached databases must use the same text encoding as main database";
+    pcVar14 = "attached databases must use the same text encoding as main database";
 LAB_0055ba3b:
-    sqlite3_MPrintf(local_30,param_1,pcVar13);
+    sqlite3_MPrintf(local_30,param_1,pcVar14);
     iVar11 = 1;
   }
   if (local_3c != 0) {
@@ -21520,8 +21532,8 @@ LAB_0055bbfc:
   if ((iVar11 == 7) || (iVar11 == 0xc0a)) {
     *(undefined1 *)(param_1 + 0x38) = 1;
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar13 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar13;
 }
 
 
@@ -21688,9 +21700,10 @@ int sqlite3LocateTable(int *param_1,int param_2,undefined4 param_3,int param_4)
 
 /* Global::sqlite3_fn_55d8f0 @ 0055d8f0 */
 
-void sqlite3_fn_55d8f0(int param_1,undefined4 param_2,undefined4 param_3)
+undefined8 sqlite3_fn_55d8f0(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
+  undefined8 uVar1;
   int local_6c;
   undefined1 *local_68;
   undefined1 *local_64;
@@ -21717,8 +21730,8 @@ void sqlite3_fn_55d8f0(int param_1,undefined4 param_2,undefined4 param_3)
     *(undefined1 *)(param_1 + 0x38) = 1;
   }
   sqlite3DbFree(param_1,param_2);
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar1 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar1;
 }
 
 
@@ -23733,7 +23746,7 @@ LAB_0056314c:
 
 /* Global::sqlite3_fn_563680 @ 00563680 */
 
-void sqlite3_fn_563680(byte *param_1,uint param_2,uint param_3)
+undefined8 sqlite3_fn_563680(byte *param_1,uint param_2,uint param_3)
 
 {
   uint uVar1;
@@ -23742,6 +23755,7 @@ void sqlite3_fn_563680(byte *param_1,uint param_2,uint param_3)
   int iVar4;
   uint uVar5;
   int iVar6;
+  undefined8 uVar7;
   byte local_14 [12];
   uint local_8;
   
@@ -23761,8 +23775,8 @@ void sqlite3_fn_563680(byte *param_1,uint param_2,uint param_3)
       *param_1 = local_14[iVar6];
       param_1 = param_1 + 1;
     }
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar7 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar7;
   }
   param_1[8] = (byte)param_2;
   uVar1 = (param_2 >> 8 | param_3 << 0x18) >> 7;
@@ -23778,8 +23792,8 @@ void sqlite3_fn_563680(byte *param_1,uint param_2,uint param_3)
   param_1[2] = (byte)(uVar5 >> 7) | 0x80;
   param_1[1] = (byte)(uVar5 >> 0xe) | 0x80;
   *param_1 = (byte)(uVar5 >> 0x15) | 0x80;
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar7 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar7;
 }
 
 
@@ -24731,7 +24745,7 @@ LAB_00565008:
  */
 /* Global::sqlite3Select @ 005654f0 */
 
-void sqlite3Select(int *param_1,int *param_2,byte *param_3)
+undefined8 sqlite3Select(int *param_1,int *param_2,byte *param_3)
 
 {
   byte bVar1;
@@ -24749,6 +24763,7 @@ void sqlite3Select(int *param_1,int *param_2,byte *param_3)
   short *psVar13;
   int *piVar14;
   ushort in_FPUControlWord;
+  undefined8 uVar15;
   undefined8 local_ec;
   longlong local_e4;
   undefined8 local_dc;
@@ -24811,8 +24826,8 @@ void sqlite3Select(int *param_1,int *param_2,byte *param_3)
   local_34 = iVar6;
   if ((((param_2 == (int *)0x0) || (*(char *)(iVar6 + 0x38) != '\0')) || (param_1[0x11] != 0)) ||
      (iVar3 = sqlite3AuthContextPush(param_1,0x15,0,0,0), iVar3 != 0)) {
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar15;
   }
   local_b4 = 0;
   local_ac = 0;
@@ -24971,8 +24986,8 @@ void sqlite3Select(int *param_1,int *param_2,byte *param_3)
     }
     multiSelect(piVar14,param_2,local_58);
     piVar14[0x79] = local_c0;
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar15;
   }
   iVar6 = lib_fn_556680(local_28,local_38);
   if ((iVar6 == 0) && ((*(byte *)(local_34 + 0x34) & 4) == 0)) {
@@ -25694,8 +25709,8 @@ LAB_00566ca5:
   }
   sqlite3DbFree(iVar6,local_a4._4_4_);
   sqlite3DbFree(iVar6,(int)local_94);
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar15;
 }
 
 
@@ -28248,7 +28263,7 @@ void sqlite3_fn_56c960(int *param_1)
 /* Global::sqlite3VdbeExec @ 0056c9c0 */
 
 
-void sqlite3VdbeExec(int *param_1)
+undefined8 sqlite3VdbeExec(int *param_1)
 
 {
   ulonglong *puVar1;
@@ -29484,7 +29499,7 @@ LAB_0056eff6:
           }
 LAB_0056f1c0:
           if ((iVar25 == 2) && ((*(byte *)(puVar19 + 6) & 2) != 0)) {
-            sqlite3_MarkAllCursorsInvalid();
+            sqlite3_MarkAllCursorsInvalid((int)puVar19);
             lib_fn_564000();
             puVar19[6] = puVar19[6] | 2;
 LAB_0056f1dc:
@@ -29669,7 +29684,7 @@ LAB_0056f01f:
       uVar40 = local_d0;
       uVar39 = local_c0;
       if (*(int *)(local_e0 + 4 + iVar30 * 0x14) == 1) {
-        sqlite3_MarkAllCursorsInvalid();
+        sqlite3_MarkAllCursorsInvalid((int)puVar19);
         local_d8[0x18] = local_d8[0x18] & 0xffffffdf;
         iVar16 = local_d4;
         puVar35 = local_dc;
@@ -32080,7 +32095,7 @@ LAB_005720c2:
       break;
     case 0x81:
       if (*(int *)(local_e0 + 4 + iVar30 * 0x14) == 0) {
-        sqlite3_MarkAllCursorsInvalid();
+        sqlite3_MarkAllCursorsInvalid((int)puVar19);
         iVar16 = local_d4;
         puVar13 = local_dc;
         uVar40 = local_d0;
@@ -32591,8 +32606,8 @@ LAB_00572ea7:
   local_e8[9] = local_100;
   local_a0 = lVar41;
   sqlite3_fn_573db0();
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar42 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar42;
 }
 
 
@@ -32604,7 +32619,7 @@ LAB_00572ea7:
  */
 /* Global::sqlite3VdbeExpandSql @ 00573170 */
 
-void sqlite3VdbeExpandSql(uint *param_1,char *param_2)
+undefined8 sqlite3VdbeExpandSql(uint *param_1,char *param_2)
 
 {
   ushort uVar1;
@@ -32613,6 +32628,7 @@ void sqlite3VdbeExpandSql(uint *param_1,char *param_2)
   int iVar4;
   int iVar5;
   char *pcVar6;
+  undefined8 uVar7;
   undefined8 local_d0;
   undefined8 local_c8;
   undefined8 local_c0;
@@ -32753,8 +32769,8 @@ LAB_00573496:
     }
   }
   sqlite3_StrAccumFinish(&local_90);
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar7 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar7;
 }
 
 
@@ -33976,7 +33992,7 @@ int sqlite3_fn_5765a0(undefined4 param_1,int param_2,uint *param_3)
 
 /* Global::sqlite3_fn_576660 @ 00576660 */
 
-void sqlite3_fn_576660(undefined4 param_1,int param_2,uint *param_3)
+undefined8 sqlite3_fn_576660(undefined4 param_1,int param_2,uint *param_3)
 
 {
   undefined4 *puVar1;
@@ -33986,6 +34002,7 @@ void sqlite3_fn_576660(undefined4 param_1,int param_2,uint *param_3)
   int *piVar5;
   void *pvVar6;
   int *piVar7;
+  undefined8 uVar8;
   undefined8 local_74;
   undefined8 local_6c;
   undefined8 local_64;
@@ -34017,8 +34034,8 @@ void sqlite3_fn_576660(undefined4 param_1,int param_2,uint *param_3)
   if (puVar1[6] == 0) {
     *param_3 = (uint)(puVar1[0xc] == 0);
     sqlite3_fn_57d1b0();
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar8;
   }
   iVar2 = sqlite3_fn_57ced0(param_1,param_2);
   if (iVar2 != 0) goto LAB_00576923;
@@ -34043,8 +34060,8 @@ LAB_005766ea:
   }
   puVar1[9] = local_34;
   if (local_34 == (void *)0x0) {
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar8;
   }
   puVar1[5] = local_24;
   puVar1[10] = (void *)(local_24 * 0x30 + (int)local_34);
@@ -34113,8 +34130,8 @@ LAB_005768e3:
   }
   *local_44 = (uint)(*(int *)(puVar1[9] + 0x18 + *(int *)(puVar1[10] + 4) * 0x30) == 0);
 LAB_00576923:
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar8 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar8;
 }
 
 
@@ -35353,8 +35370,9 @@ LAB_0057b976:
 
 /* Global::sqlite3_fn_57b9f0 @ 0057b9f0 */
 
-void sqlite3_fn_57b9f0(int *param_1,undefined4 param_2,int param_3,int param_4,int param_5,int param_6,
-                 undefined4 param_7,int param_8)
+undefined8
+sqlite3_fn_57b9f0(int *param_1,undefined4 param_2,int param_3,int param_4,int param_5,int param_6,
+            undefined4 param_7,int param_8)
 
 {
   undefined2 *puVar1;
@@ -35378,6 +35396,7 @@ void sqlite3_fn_57b9f0(int *param_1,undefined4 param_2,int param_3,int param_4,i
   uint uVar19;
   char *pcVar20;
   size_t _Size;
+  undefined8 uVar21;
   uint local_28;
   int local_24;
   int *local_1c;
@@ -35742,8 +35761,8 @@ LAB_0057c1a7:
     sqlite3_ExprDelete(iVar6,puVar11[0x13]);
     sqlite3DbFree(iVar6,puVar11);
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar21 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar21;
 }
 
 
@@ -36306,13 +36325,14 @@ int sqlite3_fn_57cc30(undefined4 param_1,uint *param_2)
 
 /* Global::sqlite3_fn_57ce10 @ 0057ce10 */
 
-void sqlite3_fn_57ce10(undefined4 param_1,uint *param_2,undefined4 param_3)
+undefined8 sqlite3_fn_57ce10(undefined4 param_1,uint *param_2,undefined4 param_3)
 
 {
   char cVar1;
   int iVar2;
   uint uVar3;
   uint uVar4;
+  undefined8 uVar5;
   char *local_20;
   undefined4 local_1c;
   char local_18 [16];
@@ -36327,8 +36347,8 @@ void sqlite3_fn_57ce10(undefined4 param_1,uint *param_2,undefined4 param_3)
     uVar4 = *param_2;
     *param_2 = *param_2 + (uVar3 & 0xff);
     param_2[1] = param_2[1] + (uint)CARRY4(uVar4,uVar3 & 0xff);
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar5 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar5;
   }
   uVar4 = 0;
   do {
@@ -36341,8 +36361,8 @@ void sqlite3_fn_57ce10(undefined4 param_1,uint *param_2,undefined4 param_3)
   } while (cVar1 < '\0');
   sqlite3_GetVarint(local_18,local_1c);
 LAB_0057ceb8:
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar5 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar5;
 }
 
 
@@ -36350,7 +36370,7 @@ LAB_0057ceb8:
 
 /* Global::sqlite3_fn_57ced0 @ 0057ced0 */
 
-void sqlite3_fn_57ced0(undefined4 param_1,int param_2)
+undefined8 sqlite3_fn_57ced0(undefined4 param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -36358,6 +36378,7 @@ void sqlite3_fn_57ced0(undefined4 param_1,int param_2)
   undefined4 *puVar3;
   int iVar4;
   undefined4 uVar5;
+  undefined8 uVar6;
   undefined8 local_44;
   undefined8 local_3c;
   undefined8 local_34;
@@ -36378,8 +36399,8 @@ void sqlite3_fn_57ced0(undefined4 param_1,int param_2)
   local_24 = 0;
   local_1c = puVar1;
   if (puVar1[4] == 0) {
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar6 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar6;
   }
   iVar4 = sqlite3_fn_57d1b0(param_2);
   if ((iVar4 == 0) &&
@@ -36403,8 +36424,8 @@ void sqlite3_fn_57ced0(undefined4 param_1,int param_2)
     puVar1[0xc] = 0;
     sqlite3_memjrnlFlushClose(uVar5,&local_44,puVar1);
   }
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar6 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar6;
 }
 
 
@@ -36823,7 +36844,7 @@ LAB_00580cc0:
 
 /* Global::sqlite3_fn_580cd0 @ 00580cd0 */
 
-void sqlite3_fn_580cd0(int *param_1,int param_2)
+undefined8 sqlite3_fn_580cd0(int *param_1,int param_2)
 
 {
   uint *puVar1;
@@ -36838,10 +36859,10 @@ void sqlite3_fn_580cd0(int *param_1,int param_2)
   int *piVar9;
   undefined4 uVar10;
   undefined1 *puVar11;
-  int extraout_EDX;
   uint uVar12;
   ushort *puVar13;
-  undefined1 uVar14;
+  undefined8 uVar14;
+  undefined1 uVar15;
   undefined1 *local_2c;
   undefined8 local_28;
   int local_20;
@@ -37019,8 +37040,8 @@ void sqlite3_fn_580cd0(int *param_1,int param_2)
     puVar11 = local_1c;
     break;
   case 0x23:
-    sqlite3_fn_552540(piVar7,param_1[iVar4 * 4 + 4]);
-    puVar11 = (undefined1 *)extraout_EDX;
+    uVar14 = sqlite3_fn_552540((int)piVar7,(char)param_1[iVar4 * 4 + 4]);
+    puVar11 = (undefined1 *)((ulonglong)uVar14 >> 0x20);
     break;
   case 0x24:
     sqlite3SrcListAppend(piVar7,param_1 + iVar4 * 4 + 4);
@@ -37074,7 +37095,7 @@ void sqlite3_fn_580cd0(int *param_1,int param_2)
   case 0x33:
     sqlite3CreateForeignKey(piVar7,param_1[iVar4 * 4 + -0x14],param_1 + iVar4 * 4 + -8,param_1[iVar4 * 4 + -4],
                  param_1[iVar4 * 4]);
-    sqlite3_fn_552540(piVar7,param_1[iVar4 * 4 + 4]);
+    sqlite3_fn_552540((int)piVar7,(char)param_1[iVar4 * 4 + 4]);
     puVar11 = local_1c;
     break;
   case 0x34:
@@ -37390,12 +37411,12 @@ LAB_005816da:
     local_28 = CONCAT44(param_1[iVar4 * 4 + -4],param_1[iVar4 * 4]);
     break;
   case 99:
-    uVar14 = *(undefined1 *)((int)param_1 + iVar6 + 0xe);
+    uVar15 = *(undefined1 *)((int)param_1 + iVar6 + 0xe);
     goto LAB_005818c1;
   case 100:
-    uVar14 = 0x1a;
+    uVar15 = 0x1a;
 LAB_005818c1:
-    sqlite3ExprFunction(&local_28,piVar7,uVar14,param_1 + iVar4 * 4 + 4);
+    sqlite3ExprFunction(&local_28,piVar7,uVar15,param_1 + iVar4 * 4 + 4);
     puVar11 = (undefined1 *)local_20;
     break;
   case 0x65:
@@ -38181,8 +38202,8 @@ switchD_00580d2a_caseD_b3:
            ((int)*(short *)(&DAT_00714a98 + (uint)*puVar13 * 2) + (int)local_1c) * 2);
   if (0x272 < uVar3) {
     sqlite3_fn_580ac0(param_1);
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar14 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar14;
   }
   iVar4 = *param_1 + 1;
   if (uVar12 == 0) {
@@ -38192,20 +38213,20 @@ switchD_00580d2a_caseD_b3:
       *(ulonglong *)(param_1 + iVar4 * 4 + 4) = local_28;
       *(byte *)((int)param_1 + iVar4 * 0x10 + 0xe) = bVar2;
       param_1[iVar4 * 4 + 6] = (int)puVar11;
-      __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-      return;
+      uVar14 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+      return uVar14;
     }
     sqlite3_fn_580a70(param_1,&local_28);
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar14 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar14;
   }
   *param_1 = iVar4;
   *(ulonglong *)(puVar13 + 10) = local_28;
   puVar13[8] = uVar3;
   *(byte *)(puVar13 + 9) = bVar2;
   *(undefined1 **)(puVar13 + 0xe) = puVar11;
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar14 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar14;
 }
 
 

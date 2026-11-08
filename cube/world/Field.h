@@ -3,7 +3,7 @@
 #define CUBE_WORLD_FIELD_H
 #include "../include/cube_types.h"
 
-void cube::Field::ctor_0(void);
-void * cube::Field::vfunc_0(uint param_1);
+void __thiscall cube::Field::ctor_0(Field *this);
+Field * __thiscall cube::Field::vfunc_0(Field *this,uint param_1);
 
 #endif

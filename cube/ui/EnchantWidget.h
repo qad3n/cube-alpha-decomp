@@ -3,7 +3,7 @@
 #define CUBE_UI_ENCHANTWIDGET_H
 #include "../include/cube_types.h"
 
-void cube::EnchantWidget::ctor_0 (undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4);
-void cube::EnchantWidget::vfunc_10(void);
+EnchantWidget * __thiscall cube::EnchantWidget::ctor_0 (EnchantWidget *this,undefined4 param_1,uint param_2,undefined4 param_3,int param_4);
+void __thiscall cube::EnchantWidget::vfunc_10(int edxArg,EnchantWidget *this);
 
 #endif

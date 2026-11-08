@@ -3,12 +3,11 @@
 
 /* cube::QuestTextNode::ctor_0 @ 004da3b0 */
 
-void cube::QuestTextNode::ctor_0(void)
+QuestTextNode * __thiscall cube::QuestTextNode::ctor_0(QuestTextNode *this)
 
 {
   uint uVar1;
   undefined4 list;
-  undefined4 *self;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -18,33 +17,33 @@ void cube::QuestTextNode::ctor_0(void)
   local_10 = ExceptionList;
   uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  self[1] = 0;
-  self[2] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
   list = rbtree_allocHeaderNode_28(uVar1);
-  self[1] = list;
+  *(undefined4 *)(this + 4) = list;
   local_8 = 0;
-  self[3] = 0;
-  self[4] = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
   list = rbtree_allocHeaderNode_28();
-  self[3] = list;
+  *(undefined4 *)(this + 0xc) = list;
   local_8._0_1_ = 1;
-  self[5] = 0;
-  self[6] = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
   list = rbtree_allocHeaderNode_28();
-  self[5] = list;
-  self[0xc] = 7;
-  self[0xb] = 0;
-  *(undefined2 *)(self + 7) = 0;
-  self[0xd] = 0;
+  *(undefined4 *)(this + 0x14) = list;
+  *(undefined4 *)(this + 0x30) = 7;
+  *(undefined4 *)(this + 0x2c) = 0;
+  *(undefined2 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x34) = 0;
   local_8 = CONCAT31(local_8._1_3_,3);
-  self[0xe] = 0;
-  self[0xf] = 0;
+  *(undefined4 *)(this + 0x38) = 0;
+  *(undefined4 *)(this + 0x3c) = 0;
   list = list_buyNode_0c(0,0);
-  self[0xe] = list;
-  self[0x10] = 0;
+  *(undefined4 *)(this + 0x38) = list;
+  *(undefined4 *)(this + 0x40) = 0;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -52,13 +51,12 @@ void cube::QuestTextNode::ctor_0(void)
 
 /* cube::QuestTextNode::ctor_1 @ 004da540 */
 
-void cube::QuestTextNode::ctor_1(void)
+void __thiscall cube::QuestTextNode::ctor_1(QuestTextNode *this)
 
 {
   undefined4 *puVar1;
   void *pvVar2;
   uint cookie;
-  undefined4 *self;
   int *node;
   void *local_10;
   undefined1 *puStack_c;
@@ -68,26 +66,26 @@ void cube::QuestTextNode::ctor_1(void)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 4;
-  node = *(int **)self[0xe];
-  if (node != (int *)self[0xe]) {
+  node = (int *)**(int **)(this + 0x38);
+  if (node != *(int **)(this + 0x38)) {
     do {
       if ((undefined4 *)node[2] != (undefined4 *)0x0) {
         (*(code *)**(undefined4 **)node[2])(1,cookie);
       }
       node = (int *)*node;
-    } while (node != (int *)self[0xe]);
+    } while (node != (int *)*(int *)(this + 0x38));
   }
-  puVar1 = (undefined4 *)self[0xe];
+  puVar1 = *(undefined4 **)(this + 0x38);
   pvVar2 = (void *)*puVar1;
   *puVar1 = puVar1;
-  *(undefined4 *)(self[0xe] + 4) = self[0xe];
-  self[0xf] = 0;
-  if (pvVar2 != (void *)self[0xe]) {
+  *(int *)(*(int *)(this + 0x38) + 4) = *(int *)(this + 0x38);
+  *(undefined4 *)(this + 0x3c) = 0;
+  if (pvVar2 != *(void **)(this + 0x38)) {
     operator_delete(pvVar2);
   }
-  operator_delete((void *)self[0xe]);
+  operator_delete(*(void **)(this + 0x38));
 }
 
 
@@ -95,16 +93,14 @@ void cube::QuestTextNode::ctor_1(void)
 
 /* cube::QuestTextNode::vfunc_0 @ 004da700 */
 
-void cube::QuestTextNode::vfunc_0(byte param_1)
+QuestTextNode * __thiscall cube::QuestTextNode::vfunc_0(QuestTextNode *this,byte param_1)
 
 {
-  void *in_ECX;
-  
   ctor_1();
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

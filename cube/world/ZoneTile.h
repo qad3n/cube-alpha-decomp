@@ -3,8 +3,8 @@
 #define CUBE_WORLD_ZONETILE_H
 #include "../include/cube_types.h"
 
-void cube::ZoneTile::ctor_1(void);
-void cube::ZoneTile::ctor_0(void);
-void cube::ZoneTile::vfunc_0(byte param_1);
+ZoneTile * __thiscall cube::ZoneTile::ctor_1(ZoneTile *this);
+void __thiscall cube::ZoneTile::ctor_0(ZoneTile *this);
+ZoneTile * __thiscall cube::ZoneTile::vfunc_0(ZoneTile *this,byte param_1);
 
 #endif

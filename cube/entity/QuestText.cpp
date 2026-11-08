@@ -7,7 +7,7 @@
  */
 /* Global::QuestText_copyTree @ 004d9b10 */
 
-void QuestText_copyTree(int *srcRoot,undefined4 param_2)
+void __thiscall QuestText_copyTree(void *this,int *srcRoot,undefined4 param_2)
 
 {
   char cVar1;
@@ -16,18 +16,17 @@ void QuestText_copyTree(int *srcRoot,undefined4 param_2)
   int *child;
   int parent;
   int *leaf;
-  undefined4 uVar7;
-  int *in_ECX;
+  undefined4 *puVar7;
   
-  dstNode = *in_ECX;
-  uVar7 = QuestText_copyTreeNode(*(undefined4 *)(*srcRoot + 4),dstNode,param_2);
-  *(undefined4 *)(dstNode + 4) = uVar7;
-  root = (int *)*in_ECX;
-  in_ECX[1] = srcRoot[1];
+  dstNode = *(int *)this;
+  puVar7 = QuestText_copyTreeNode(this,*(undefined4 **)(*srcRoot + 4),dstNode,param_2);
+  *(undefined4 **)(dstNode + 4) = puVar7;
+  root = *(int **)this;
+  *(int *)((int)this + 4) = srcRoot[1];
   child = (int *)root[1];
   if (*(char *)((int)child + 0xd) != '\0') {
     *root = (int)root;
-    *(int *)(*in_ECX + 8) = *in_ECX;
+    *(int *)(*(int *)this + 8) = *(int *)this;
     return;
   }
   cVar1 = *(char *)(*child + 0xd);
@@ -38,7 +37,7 @@ void QuestText_copyTree(int *srcRoot,undefined4 param_2)
     leaf = (int *)*leaf;
   }
   *root = (int)child;
-  dstNode = *(int *)(*in_ECX + 4);
+  dstNode = *(int *)(*(int *)this + 4);
   parent = *(int *)(dstNode + 8);
   cVar1 = *(char *)(parent + 0xd);
   while (cVar1 == '\0') {
@@ -46,7 +45,7 @@ void QuestText_copyTree(int *srcRoot,undefined4 param_2)
     dstNode = parent;
     parent = *(int *)(parent + 8);
   }
-  *(int *)(*in_ECX + 8) = dstNode;
+  *(int *)(*(int *)this + 8) = dstNode;
   return;
 }
 
@@ -59,13 +58,13 @@ void QuestText_copyTree(int *srcRoot,undefined4 param_2)
  */
 /* Global::QuestText_copyTreeNode @ 004d9b90 */
 
-undefined4 * QuestText_copyTreeNode(undefined4 *srcNode,undefined4 parent,undefined4 param_3)
+undefined4 * __thiscall
+QuestText_copyTreeNode(void *this,undefined4 *srcNode,undefined4 parent,undefined4 param_3)
 
 {
-  undefined4 *newNode;
-  undefined4 childNode;
-  int *in_ECX;
-  undefined4 *root;
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -74,22 +73,22 @@ undefined4 * QuestText_copyTreeNode(undefined4 *srcNode,undefined4 parent,undefi
   puStack_c = &LAB_006e8e30;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  root = (undefined4 *)*in_ECX;
+  puVar3 = *(undefined4 **)this;
   if (*(char *)((int)srcNode + 0xd) == '\0') {
-    newNode = (undefined4 *)QuestText_cloneNode(srcNode + 4);
-    newNode[1] = parent;
-    *(undefined1 *)(newNode + 3) = *(undefined1 *)(srcNode + 3);
-    if (*(char *)((int)root + 0xd) != '\0') {
-      root = newNode;
+    puVar1 = QuestText_cloneNode(this,srcNode + 4);
+    puVar1[1] = parent;
+    *(undefined1 *)(puVar1 + 3) = *(undefined1 *)(srcNode + 3);
+    if (*(char *)((int)puVar3 + 0xd) != '\0') {
+      puVar3 = puVar1;
     }
     local_8 = 0;
-    childNode = QuestText_copyTreeNode(*srcNode,newNode,param_3);
-    *newNode = childNode;
-    childNode = QuestText_copyTreeNode(srcNode[2],newNode,param_3);
-    newNode[2] = childNode;
+    puVar2 = QuestText_copyTreeNode(this,(undefined4 *)*srcNode,puVar1,param_3);
+    *puVar1 = puVar2;
+    puVar2 = QuestText_copyTreeNode(this,(undefined4 *)srcNode[2],puVar1,param_3);
+    puVar1[2] = puVar2;
   }
   ExceptionList = local_10;
-  return root;
+  return puVar3;
 }
 
 
@@ -101,79 +100,79 @@ undefined4 * QuestText_copyTreeNode(undefined4 *srcNode,undefined4 parent,undefi
  */
 /* Global::std_map_insert_unique @ 004da050 */
 
-void std_map_insert_unique(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+void __thiscall
+std_map_insert_unique(void *this,undefined4 *param_1,undefined4 *param_2,ushort *param_3,undefined4 param_4)
 
 {
-  undefined4 *puVar1;
-  int iVar2;
-  int *piVar3;
+  ushort *this_00;
+  ushort **ppuVar1;
+  undefined4 *puVar2;
+  ushort *puVar3;
   undefined4 *puVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  int *in_ECX;
-  bool bVar7;
+  bool bVar5;
+  undefined8 uVar6;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
   
-  puVar5 = param_3;
+  this_00 = param_3;
   puStack_c = &LAB_006e8e50;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  bVar7 = true;
+  bVar5 = true;
   local_8 = 0;
-  puVar1 = (undefined4 *)*in_ECX;
-  puVar4 = (undefined4 *)((undefined4 *)*in_ECX)[1];
+  puVar2 = *(undefined4 **)this;
+  puVar4 = (undefined4 *)(*(undefined4 **)this)[1];
   while (*(char *)((int)puVar4 + 0xd) == '\0') {
     if ((char)param_2 == '\0') {
-      piVar3 = puVar4 + 4;
+      puVar3 = (ushort *)(puVar4 + 4);
       if (7 < (uint)puVar4[9]) {
-        piVar3 = (int *)*piVar3;
+        puVar3 = *(ushort **)puVar3;
       }
-      iVar2 = u16string_compare(0,puVar5[4],piVar3,puVar4[8]);
-      bVar7 = iVar2 < 0;
+      uVar6 = u16string_compare(this_00,0,*(uint *)(this_00 + 8),puVar3,puVar4[8]);
+      bVar5 = (int)uVar6 < 0;
     }
     else {
-      puVar1 = puVar5;
-      if (7 < (uint)puVar5[5]) {
-        puVar1 = (undefined4 *)*puVar5;
+      puVar3 = this_00;
+      if (7 < *(uint *)(this_00 + 10)) {
+        puVar3 = *(ushort **)this_00;
       }
-      iVar2 = u16string_compare(0,puVar4[8],puVar1,puVar5[4]);
-      bVar7 = -1 < iVar2;
+      uVar6 = u16string_compare(puVar4 + 4,0,puVar4[8],puVar3,*(uint *)(this_00 + 8));
+      bVar5 = -1 < (int)uVar6;
     }
-    puVar1 = puVar4;
-    if (bVar7 == false) {
+    puVar2 = puVar4;
+    if (bVar5 == false) {
       puVar4 = (undefined4 *)puVar4[2];
     }
     else {
       puVar4 = (undefined4 *)*puVar4;
     }
   }
-  param_2 = puVar1;
-  if (bVar7 != false) {
-    if (puVar1 == *(undefined4 **)*in_ECX) {
-      puVar4 = &param_2;
-      bVar7 = true;
+  param_2 = puVar2;
+  if (bVar5 != false) {
+    if (puVar2 == (undefined4 *)**(int **)this) {
+      ppuVar1 = (ushort **)&param_2;
+      bVar5 = true;
       goto LAB_004da111;
     }
-    rbtree_iteratorIncrement();
+    rbtree_iteratorIncrement(&param_2);
   }
   puVar4 = param_2;
-  puVar6 = puVar5;
-  if (7 < (uint)puVar5[5]) {
-    puVar6 = (undefined4 *)*puVar5;
+  puVar3 = this_00;
+  if (7 < *(uint *)(this_00 + 10)) {
+    puVar3 = *(ushort **)this_00;
   }
-  iVar2 = u16string_compare(0,param_2[8],puVar6,puVar5[4]);
-  if (-1 < iVar2) {
+  uVar6 = u16string_compare(param_2 + 4,0,param_2[8],puVar3,*(uint *)(this_00 + 8));
+  if (-1 < (int)uVar6) {
     *param_1 = puVar4;
     *(undefined1 *)(param_1 + 1) = 0;
     ExceptionList = local_10;
     return;
   }
-  puVar4 = &param_3;
+  ppuVar1 = &param_3;
 LAB_004da111:
-  puVar5 = (undefined4 *)std_Tree_insert_rebalance(puVar4,bVar7,puVar1,puVar5,param_4);
-  *param_1 = *puVar5;
+  puVar2 = (undefined4 *)std_Tree_insert_rebalance(this,ppuVar1,bVar5,puVar2,this_00,param_4);
+  *param_1 = *puVar2;
   *(undefined1 *)(param_1 + 1) = 1;
   ExceptionList = local_10;
   return;
@@ -184,19 +183,18 @@ LAB_004da111:
 
 /* cube::QuestText::ctor_1 @ 004da380 */
 
-void cube::QuestText::ctor_1(void)
+QuestText * __thiscall cube::QuestText::ctor_1(QuestText *this)
 
 {
   undefined4 list;
-  undefined4 *self;
   
-  *self = vftable;
-  self[1] = 0;
-  self[2] = 0;
-  self[3] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
   list = rbtree_allocHeaderNode_28();
-  self[2] = list;
-  return;
+  *(undefined4 *)(this + 8) = list;
+  return this;
 }
 
 
@@ -204,12 +202,11 @@ void cube::QuestText::ctor_1(void)
 
 /* cube::QuestText::ctor_2 @ 004da4c0 */
 
-void cube::QuestText::ctor_2(void)
+void __thiscall cube::QuestText::ctor_2(QuestText *this)
 
 {
   uint cookie;
-  undefined4 *self;
-  undefined1 local_14 [4];
+  QuestText *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -218,14 +215,15 @@ void cube::QuestText::ctor_2(void)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 0;
-  if ((undefined4 *)self[1] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[1])(1,cookie);
+  local_14 = this;
+  if (*(undefined4 **)(this + 4) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 4))(1,cookie);
   }
   local_8 = 0xffffffff;
-  std_map_eraseRange_661a20(local_14,*(undefined4 *)self[2],(undefined4 *)self[2]);
-  operator_delete((void *)self[2]);
+  std_map_eraseRange_661a20(this + 8,&local_14,(int *)**(int **)(this + 8),*(int **)(this + 8));
+  operator_delete(*(void **)(this + 8));
 }
 
 
@@ -233,12 +231,11 @@ void cube::QuestText::ctor_2(void)
 
 /* cube::QuestText::vfunc_0 @ 004da670 */
 
-void cube::QuestText::vfunc_0(void)
+void __thiscall cube::QuestText::vfunc_0(QuestText *this)
 
 {
   uint cookie;
-  undefined4 *self;
-  undefined1 local_14 [4];
+  QuestText *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -247,14 +244,15 @@ void cube::QuestText::vfunc_0(void)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 0;
-  if ((undefined4 *)self[1] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)self[1])(1,cookie);
+  local_14 = this;
+  if (*(undefined4 **)(this + 4) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 4))(1,cookie);
   }
   local_8 = 0xffffffff;
-  std_map_eraseRange_661a20(local_14,*(undefined4 *)self[2],(undefined4 *)self[2]);
-  operator_delete((void *)self[2]);
+  std_map_eraseRange_661a20(this + 8,&local_14,(int *)**(int **)(this + 8),*(int **)(this + 8));
+  operator_delete(*(void **)(this + 8));
 }
 
 
@@ -266,34 +264,34 @@ void cube::QuestText::vfunc_0(void)
  */
 /* Global::cube_QuestTextNode_destroyTree @ 004da770 */
 
-void cube_QuestTextNode_destroyTree(uint param_1)
+void __thiscall cube_QuestTextNode_destroyTree(void *this,uint param_1)
 
 {
-  int *piVar1;
-  uint uVar2;
-  int *piVar3;
+  int *this_00;
+  uint uVar1;
+  int *piVar2;
   
-  uVar2 = param_1;
+  uVar1 = param_1;
   if (param_1 != 0) {
-    piVar3 = (int *)(param_1 + 4);
-    std_Tree_destroy_subtree(**(undefined4 **)(param_1 + 4),*(undefined4 **)(param_1 + 4));
-    piVar1 = (int *)(param_1 + 0xc);
-    if (piVar1 != piVar3) {
-      std_map_eraseTreeRec(*(undefined4 *)(*piVar1 + 4));
+    piVar2 = (int *)(param_1 + 4);
+    std_Tree_destroy_subtree((void *)((int)this + 8),(int *)**(int **)(param_1 + 4),*(int **)(param_1 + 4));
+    this_00 = (int *)(param_1 + 0xc);
+    if (this_00 != piVar2) {
+      std_map_eraseTreeRec(*(undefined4 *)(*this_00 + 4));
       param_1 = param_1 & 0xffffff00;
-      *(int *)(*piVar1 + 4) = *piVar1;
-      *(int *)*piVar1 = *piVar1;
-      *(int *)(*piVar1 + 8) = *piVar1;
-      *(undefined4 *)(uVar2 + 0x10) = 0;
-      QuestText_copyTree(piVar3,param_1);
+      *(int *)(*this_00 + 4) = *this_00;
+      *(int *)*this_00 = *this_00;
+      *(int *)(*this_00 + 8) = *this_00;
+      *(undefined4 *)(uVar1 + 0x10) = 0;
+      QuestText_copyTree(this_00,piVar2,param_1);
     }
-    piVar3 = (int *)**(int **)(uVar2 + 0x38);
-    if (piVar3 != *(int **)(uVar2 + 0x38)) {
+    piVar2 = (int *)**(int **)(uVar1 + 0x38);
+    if (piVar2 != *(int **)(uVar1 + 0x38)) {
       do {
-        cube_QuestTextNode_destroyTree(piVar3[2]);
-        std_Tree_destroy_subtree(**(undefined4 **)(piVar3[2] + 0xc),*(undefined4 **)(piVar3[2] + 0xc));
-        piVar3 = (int *)*piVar3;
-      } while (piVar3 != (int *)*(int *)(uVar2 + 0x38));
+        cube_QuestTextNode_destroyTree(this,piVar2[2]);
+        std_Tree_destroy_subtree(this_00,(int *)**(int **)(piVar2[2] + 0xc),*(int **)(piVar2[2] + 0xc));
+        piVar2 = (int *)*piVar2;
+      } while (piVar2 != (int *)*(int *)(uVar1 + 0x38));
     }
   }
   return;
@@ -308,16 +306,19 @@ void cube_QuestTextNode_destroyTree(uint param_1)
  */
 /* Global::QuestText_isPunctuation @ 004da800 */
 
-undefined2 QuestText_isPunctuation(short param_1)
+longlong QuestText_isPunctuation(undefined4 eaxArg,undefined4 edxArg,short param_3)
 
 {
-  if ((((((param_1 != 0x2e) && (param_1 != 0x3a)) && (param_1 != 0x2d)) &&
-       ((param_1 != 0x2c && (param_1 != 0x3b)))) &&
-      ((param_1 != 0x21 && ((param_1 != 0x3f && (param_1 != 0x2f)))))) &&
-     ((param_1 != 0x28 && (param_1 != 0x29)))) {
-    return 0;
+  undefined3 uVar1;
+  
+  uVar1 = (undefined3)(CONCAT22((short)((uint)eaxArg >> 0x10),param_3) >> 8);
+  if ((((((param_3 != 0x2e) && (param_3 != 0x3a)) && (param_3 != 0x2d)) &&
+       ((param_3 != 0x2c && (param_3 != 0x3b)))) &&
+      ((param_3 != 0x21 && ((param_3 != 0x3f && (param_3 != 0x2f)))))) &&
+     ((param_3 != 0x28 && (param_3 != 0x29)))) {
+    return (ulonglong)CONCAT43(edxArg,uVar1) << 8;
   }
-  return 1;
+  return CONCAT44(edxArg,CONCAT31(uVar1,1));
 }
 
 
@@ -333,40 +334,39 @@ undefined2 QuestText_isPunctuation(short param_1)
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
 
-void cube::QuestText::parseTemplate(undefined4 *param_1)
+void __thiscall cube::QuestText::parseTemplate(void *this,undefined4 *param_2)
 
 {
-  short sVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  int iVar5;
-  undefined4 *puVar6;
-  int *piVar7;
+  ushort uVar1;
+  short sVar2;
+  int *piVar3;
+  QuestTextNode *pQVar4;
+  int *piVar5;
+  int iVar6;
+  undefined4 *puVar7;
   int iVar8;
   short *******pppppppsVar9;
-  undefined4 *puVar10;
-  int in_ECX;
   uint extraout_ECX;
-  uint uVar11;
-  short *psVar12;
-  undefined4 *extraout_EDX;
+  uint uVar10;
+  short *psVar11;
+  undefined4 *puVar12;
   uint uVar13;
+  undefined8 uVar14;
   int in_stack_00000014;
   uint in_stack_00000018;
-  undefined1 local_68 [8];
-  undefined1 local_60 [8];
-  int local_58;
-  void *local_54;
+  undefined4 local_68 [2];
+  undefined4 local_60 [2];
+  void *local_58;
+  QuestTextNode *local_54;
   int local_50;
   short local_4c [2];
   undefined4 *local_48;
   int *local_44;
   uint local_40;
-  int *local_3c;
-  int *local_38;
+  QuestTextNode *local_3c;
+  QuestTextNode *local_38;
   int local_34;
-  undefined4 *local_30;
+  QuestTextNode *local_30;
   short *******local_2c [5];
   uint local_18;
   uint local_14;
@@ -378,151 +378,152 @@ void cube::QuestText::parseTemplate(undefined4 *param_1)
   local_10 = ExceptionList;
   local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  puVar10 = (undefined4 *)(in_ECX + 4);
+  puVar12 = (undefined4 *)((int)this + 4);
   local_8 = 0;
-  local_58 = in_ECX;
-  if (*(undefined4 **)(in_ECX + 4) != (undefined4 *)0x0) {
-    (**(code **)**(undefined4 **)(in_ECX + 4))(1,local_14);
-    *puVar10 = 0;
+  local_58 = this;
+  if (*(undefined4 **)((int)this + 4) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)((int)this + 4))(1,local_14);
+    *puVar12 = 0;
   }
   local_54 = operator_new(0x44);
   local_8._0_1_ = 1;
-  if (local_54 == (void *)0x0) {
-    uVar3 = 0;
+  if (local_54 == (QuestTextNode *)0x0) {
+    pQVar4 = (QuestTextNode *)0x0;
   }
   else {
-    uVar3 = cube::QuestTextNode::ctor_0();
+    pQVar4 = cube::QuestTextNode::ctor_0(local_54);
   }
-  *puVar10 = uVar3;
+  *puVar12 = pQVar4;
   local_8._0_1_ = 0;
-  std_map_eraseTreeRec(*(undefined4 *)(*(int *)(in_ECX + 8) + 4));
-  *(int *)(*(int *)(in_ECX + 8) + 4) = *(int *)(in_ECX + 8);
-  *(undefined4 *)*(undefined4 *)(in_ECX + 8) = *(undefined4 *)(in_ECX + 8);
-  *(int *)(*(int *)(in_ECX + 8) + 8) = *(int *)(in_ECX + 8);
-  *(undefined4 *)(in_ECX + 0xc) = 0;
+  std_map_eraseTreeRec(*(undefined4 *)(*(int *)((int)this + 8) + 4));
+  *(int *)(*(int *)((int)this + 8) + 4) = *(int *)((int)this + 8);
+  *(undefined4 *)*(undefined4 *)((int)this + 8) = *(undefined4 *)((int)this + 8);
+  *(int *)(*(int *)((int)this + 8) + 8) = *(int *)((int)this + 8);
+  *(undefined4 *)((int)this + 0xc) = 0;
   local_40 = 0;
-  piVar4 = (int *)list_buyNode_0c(0,0);
+  piVar5 = (int *)list_buyNode_0c(0,0);
   local_8._0_1_ = 2;
-  local_44 = piVar4;
-  iVar5 = IntMap_SetScalar(piVar4,piVar4[1],puVar10);
-  piVar4[1] = iVar5;
-  **(int **)(iVar5 + 4) = iVar5;
+  local_44 = piVar5;
+  iVar6 = IntMap_SetScalar(piVar5,piVar5[1],puVar12);
+  piVar5[1] = iVar6;
+  **(int **)(iVar6 + 4) = iVar6;
   uVar13 = 1;
   local_40 = 1;
-  local_54 = (void *)in_stack_00000014;
+  local_54 = (QuestTextNode *)in_stack_00000014;
   local_50 = -1;
   local_34 = 0;
-  uVar11 = in_stack_00000018;
-  puVar10 = param_1;
+  uVar10 = in_stack_00000018;
+  puVar12 = param_2;
   if (-1 < in_stack_00000014) {
     do {
-      iVar5 = local_34;
-      puVar6 = &param_1;
-      if (7 < uVar11) {
-        puVar6 = puVar10;
+      iVar6 = local_34;
+      puVar7 = &param_2;
+      if (7 < uVar10) {
+        puVar7 = puVar12;
       }
-      if (*(short *)((int)puVar6 + local_34 * 2) == 0x20) {
+      if (*(short *)((int)puVar7 + local_34 * 2) == 0x20) {
 LAB_004da9f8:
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x7b) {
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x7b) {
           local_30 = operator_new(0x44);
           local_8._0_1_ = 3;
-          if (local_30 == (undefined4 *)0x0) {
-            piVar7 = (int *)0x0;
+          if (local_30 == (QuestTextNode *)0x0) {
+            pQVar4 = (QuestTextNode *)0x0;
           }
           else {
-            piVar7 = (int *)cube::QuestTextNode::ctor_0();
+            pQVar4 = cube::QuestTextNode::ctor_0(local_30);
           }
-          piVar7[0x10] = 2;
-          local_38 = (int *)(*(int *)(piVar4[1] + 8) + 0x38);
-          local_48 = (undefined4 *)*local_38;
+          *(int *)(pQVar4 + 0x40) = 2;
+          local_38 = (QuestTextNode *)(*(int *)(piVar5[1] + 8) + 0x38);
+          local_48 = *(undefined4 **)local_38;
           local_8._0_1_ = 2;
-          local_3c = piVar7;
-          local_30 = (undefined4 *)IntMap_SetScalar(local_48,local_48[1],&local_3c);
-          if (local_38[1] == 0x15555554) goto LAB_004db0eb;
-          local_38[1] = local_38[1] + 1;
+          local_3c = pQVar4;
+          local_30 = (QuestTextNode *)IntMap_SetScalar(local_48,local_48[1],&local_3c);
+          if (*(int *)(local_38 + 4) == 0x15555554) goto LAB_004db0eb;
+          *(int *)(local_38 + 4) = *(int *)(local_38 + 4) + 1;
           local_48[1] = local_30;
-          *(undefined4 **)local_30[1] = local_30;
-          piVar7[0xd] = *(int *)(piVar4[1] + 8);
-          iVar5 = IntMap_SetScalar(piVar4,piVar4[1],&local_3c);
+          **(undefined4 **)(local_30 + 4) = local_30;
+          *(int *)(pQVar4 + 0x34) = *(int *)(piVar5[1] + 8);
+          iVar6 = IntMap_SetScalar(piVar5,piVar5[1],&local_3c);
           if (uVar13 == 0x15555554) goto LAB_004db0eb;
-          piVar4[1] = iVar5;
-          **(int **)(iVar5 + 4) = iVar5;
+          piVar5[1] = iVar6;
+          **(int **)(iVar6 + 4) = iVar6;
           local_40 = uVar13 + 1;
           local_30 = operator_new(0x44);
           local_8._0_1_ = 4;
-          if (local_30 == (undefined4 *)0x0) {
-            local_3c = (int *)0x0;
+          if (local_30 == (QuestTextNode *)0x0) {
+            local_3c = (QuestTextNode *)0x0;
           }
           else {
-            local_3c = (int *)cube::QuestTextNode::ctor_0();
+            local_3c = cube::QuestTextNode::ctor_0(local_30);
           }
-          iVar5 = *(int *)(piVar4[1] + 8);
-          local_30 = *(undefined4 **)(iVar5 + 0x38);
+          iVar6 = *(int *)(piVar5[1] + 8);
+          local_30 = *(QuestTextNode **)(iVar6 + 0x38);
           local_8._0_1_ = 2;
           local_38 = local_3c;
-          iVar8 = IntMap_SetScalar(local_30,local_30[1],&local_38);
-          if (*(int *)(iVar5 + 0x3c) == 0x15555554) goto LAB_004db0eb;
-          *(int *)(iVar5 + 0x3c) = *(int *)(iVar5 + 0x3c) + 1;
-          local_30[1] = iVar8;
+          iVar8 = IntMap_SetScalar(local_30,*(undefined4 *)(local_30 + 4),&local_38);
+          if (*(int *)(iVar6 + 0x3c) == 0x15555554) goto LAB_004db0eb;
+          *(int *)(iVar6 + 0x3c) = *(int *)(iVar6 + 0x3c) + 1;
+          *(int *)(local_30 + 4) = iVar8;
           **(int **)(iVar8 + 4) = iVar8;
-          local_3c[0xd] = *(int *)(piVar4[1] + 8);
-          iVar5 = IntMap_SetScalar(piVar4,piVar4[1],&local_38);
+          *(int *)(local_3c + 0x34) = *(int *)(piVar5[1] + 8);
+          iVar6 = IntMap_SetScalar(piVar5,piVar5[1],&local_38);
           if (uVar13 + 1 == 0x15555554) goto LAB_004db0eb;
-          piVar4[1] = iVar5;
+          piVar5[1] = iVar6;
           uVar13 = uVar13 + 2;
-          **(int **)(iVar5 + 4) = iVar5;
+          **(int **)(iVar6 + 4) = iVar6;
           local_40 = uVar13;
-          uVar11 = in_stack_00000018;
-          puVar10 = param_1;
-          iVar5 = local_34;
+          uVar10 = in_stack_00000018;
+          puVar12 = param_2;
+          iVar6 = local_34;
         }
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x5b) {
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x5b) {
           local_30 = operator_new(0x44);
           local_8._0_1_ = 5;
-          if (local_30 == (undefined4 *)0x0) {
-            piVar7 = (int *)0x0;
+          if (local_30 == (QuestTextNode *)0x0) {
+            pQVar4 = (QuestTextNode *)0x0;
           }
           else {
-            piVar7 = (int *)cube::QuestTextNode::ctor_0();
+            pQVar4 = cube::QuestTextNode::ctor_0(local_30);
           }
-          piVar7[0x10] = 3;
-          local_30 = (undefined4 *)(*(int *)(piVar4[1] + 8) + 0x38);
-          local_48 = (undefined4 *)*local_30;
+          *(int *)(pQVar4 + 0x40) = 3;
+          local_30 = (QuestTextNode *)(*(int *)(piVar5[1] + 8) + 0x38);
+          local_48 = *(undefined4 **)local_30;
           local_8._0_1_ = 2;
-          local_38 = piVar7;
-          local_3c = (int *)IntMap_SetScalar(local_48,local_48[1],&local_38);
-          if (local_30[1] == 0x15555554) goto LAB_004db0eb;
-          local_30[1] = local_30[1] + 1;
+          local_38 = pQVar4;
+          local_3c = (QuestTextNode *)IntMap_SetScalar(local_48,local_48[1],&local_38);
+          if (*(int *)(local_30 + 4) == 0x15555554) goto LAB_004db0eb;
+          *(int *)(local_30 + 4) = *(int *)(local_30 + 4) + 1;
           local_48[1] = local_3c;
-          *(int **)local_3c[1] = local_3c;
-          piVar7[0xd] = *(int *)(piVar4[1] + 8);
-          iVar5 = IntMap_SetScalar(piVar4,piVar4[1],&local_38);
+          **(undefined4 **)(local_3c + 4) = local_3c;
+          *(int *)(pQVar4 + 0x34) = *(int *)(piVar5[1] + 8);
+          iVar6 = IntMap_SetScalar(piVar5,piVar5[1],&local_38);
           if (uVar13 == 0x15555554) goto LAB_004db0eb;
-          piVar4[1] = iVar5;
+          piVar5[1] = iVar6;
           uVar13 = uVar13 + 1;
-          **(int **)(iVar5 + 4) = iVar5;
+          **(int **)(iVar6 + 4) = iVar6;
           local_40 = uVar13;
-          uVar11 = in_stack_00000018;
-          puVar10 = param_1;
+          uVar10 = in_stack_00000018;
+          puVar12 = param_2;
         }
         if (local_50 + 1 < local_34) {
 LAB_004dac89:
-          wstring_ctorFromRange(local_2c,local_50 + 1,(local_34 - local_50) + -1);
+          wstring_ctorFromRange(&param_2,(undefined2 *)local_2c,local_50 + 1,(local_34 - local_50) + -1);
           pppppppsVar9 = (short *******)local_2c;
           if (7 < local_18) {
             pppppppsVar9 = local_2c[0];
           }
           local_8._0_1_ = 6;
           if (*(short *)pppppppsVar9 == 0x23) {
-            std_map_insert_unique(local_68,0,local_2c,DAT_0076b2a6);
+            std_map_insert_unique((void *)(*(int *)(piVar5[1] + 8) + 4),local_68,(undefined4 *)0x0,
+                         (ushort *)local_2c,(uint)DAT_0076b2a6);
           }
           else {
             pppppppsVar9 = (short *******)local_2c;
@@ -530,235 +531,237 @@ LAB_004dac89:
               pppppppsVar9 = local_2c[0];
             }
             if (*(short *)pppppppsVar9 == 0x24) {
-              std_map_insert_unique(local_60,0,local_2c,DAT_0076b2a6);
+              std_map_insert_unique((void *)(*(int *)(piVar5[1] + 8) + 0x14),local_60,(undefined4 *)0x0,
+                           (ushort *)local_2c,(uint)DAT_0076b2a6);
             }
             else {
               local_30 = operator_new(0x44);
               local_8._0_1_ = 7;
-              if (local_30 == (undefined4 *)0x0) {
-                puVar10 = (undefined4 *)0x0;
+              if (local_30 == (QuestTextNode *)0x0) {
+                pQVar4 = (QuestTextNode *)0x0;
               }
               else {
-                puVar10 = (undefined4 *)cube::QuestTextNode::ctor_0();
+                pQVar4 = cube::QuestTextNode::ctor_0(local_30);
               }
               local_8._0_1_ = 6;
-              local_30 = puVar10;
-              if ((short ********)(puVar10 + 7) != local_2c) {
-                u16string_replaceRange(local_2c,0,0xffffffff);
+              local_30 = pQVar4;
+              if (pQVar4 + 0x1c != (QuestTextNode *)local_2c) {
+                u16string_replaceRange(pQVar4 + 0x1c,(undefined4 *)local_2c,0,0xffffffff);
               }
-              local_48 = (undefined4 *)(*(int *)(piVar4[1] + 8) + 0x38);
-              local_38 = (int *)*local_48;
-              local_30 = (undefined4 *)IntMap_SetScalar(local_38,local_38[1],&local_30);
+              local_48 = (undefined4 *)(*(int *)(piVar5[1] + 8) + 0x38);
+              local_38 = (QuestTextNode *)*local_48;
+              local_30 = (QuestTextNode *)IntMap_SetScalar(local_38,*(int *)(local_38 + 4),&local_30);
               if (local_48[1] == 0x15555554) goto LAB_004db0eb;
               local_48[1] = local_48[1] + 1;
-              local_38[1] = (int)local_30;
-              *(undefined4 **)local_30[1] = local_30;
-              puVar10[0xd] = *(undefined4 *)(piVar4[1] + 8);
-              puVar10 = &param_1;
+              *(QuestTextNode **)(local_38 + 4) = local_30;
+              **(undefined4 **)(local_30 + 4) = local_30;
+              *(undefined4 *)(pQVar4 + 0x34) = *(undefined4 *)(piVar5[1] + 8);
+              puVar12 = &param_2;
               if (7 < in_stack_00000018) {
-                puVar10 = param_1;
+                puVar12 = param_2;
               }
-              sVar1 = *(short *)((int)puVar10 + local_34 * 2);
-              if (((((sVar1 == 0x2e) || (sVar1 == 0x3a)) || (sVar1 == 0x2d)) ||
-                  (((sVar1 == 0x2c || (sVar1 == 0x3b)) ||
-                   ((sVar1 == 0x21 || ((sVar1 == 0x3f || (sVar1 == 0x2f)))))))) ||
-                 ((sVar1 == 0x28 || (sVar1 == 0x29)))) {
-                puVar10 = &param_1;
+              sVar2 = *(short *)((int)puVar12 + local_34 * 2);
+              if (((((sVar2 == 0x2e) || (sVar2 == 0x3a)) || (sVar2 == 0x2d)) ||
+                  (((sVar2 == 0x2c || (sVar2 == 0x3b)) ||
+                   ((sVar2 == 0x21 || ((sVar2 == 0x3f || (sVar2 == 0x2f)))))))) ||
+                 ((sVar2 == 0x28 || (sVar2 == 0x29)))) {
+                puVar12 = &param_2;
                 if (7 < in_stack_00000018) {
-                  puVar10 = param_1;
+                  puVar12 = param_2;
                 }
-                local_4c[0] = *(short *)((int)puVar10 + local_34 * 2);
+                local_4c[0] = *(short *)((int)puVar12 + local_34 * 2);
                 local_4c[1] = 0;
                 local_30 = operator_new(0x44);
                 local_8._0_1_ = 8;
-                if (local_30 == (undefined4 *)0x0) {
-                  puVar10 = (undefined4 *)0x0;
+                if (local_30 == (QuestTextNode *)0x0) {
+                  pQVar4 = (QuestTextNode *)0x0;
                 }
                 else {
-                  puVar10 = (undefined4 *)cube::QuestTextNode::ctor_0();
+                  pQVar4 = cube::QuestTextNode::ctor_0(local_30);
                 }
                 local_8._0_1_ = 6;
-                local_30 = puVar10;
+                local_30 = pQVar4;
                 if (local_4c[0] == 0) {
-                  iVar5 = 0;
+                  uVar10 = 0;
                 }
                 else {
-                  psVar12 = local_4c;
+                  psVar11 = local_4c;
                   do {
-                    sVar1 = *psVar12;
-                    psVar12 = psVar12 + 1;
-                  } while (sVar1 != 0);
-                  iVar5 = (int)psVar12 - (int)(local_4c + 1) >> 1;
+                    sVar2 = *psVar11;
+                    psVar11 = psVar11 + 1;
+                  } while (sVar2 != 0);
+                  uVar10 = (int)psVar11 - (int)(local_4c + 1) >> 1;
                 }
-                u16string_assignPtrLen(local_4c,iVar5);
-                puVar10[0x10] = 1;
-                puVar10[0xd] = *(undefined4 *)(piVar4[1] + 8);
-                iVar5 = *(int *)(piVar4[1] + 8);
-                local_48 = *(undefined4 **)(iVar5 + 0x38);
+                u16string_assignPtrLen(pQVar4 + 0x1c,local_4c,uVar10);
+                *(undefined4 *)(pQVar4 + 0x40) = 1;
+                *(undefined4 *)(pQVar4 + 0x34) = *(undefined4 *)(piVar5[1] + 8);
+                iVar6 = *(int *)(piVar5[1] + 8);
+                local_48 = *(undefined4 **)(iVar6 + 0x38);
                 iVar8 = IntMap_SetScalar(local_48,local_48[1],&local_30);
-                if (*(int *)(iVar5 + 0x3c) == 0x15555554) goto LAB_004db0eb;
-                *(int *)(iVar5 + 0x3c) = *(int *)(iVar5 + 0x3c) + 1;
+                if (*(int *)(iVar6 + 0x3c) == 0x15555554) goto LAB_004db0eb;
+                *(int *)(iVar6 + 0x3c) = *(int *)(iVar6 + 0x3c) + 1;
                 local_48[1] = iVar8;
                 **(int **)(iVar8 + 4) = iVar8;
               }
             }
           }
           local_8._0_1_ = 2;
-          puVar10 = param_1;
+          puVar12 = param_2;
           if (7 < local_18) {
             operator_delete(local_2c[0]);
           }
         }
         else {
-          puVar6 = &param_1;
-          if (7 < uVar11) {
-            puVar6 = puVar10;
+          puVar7 = &param_2;
+          if (7 < uVar10) {
+            puVar7 = puVar12;
           }
-          sVar1 = *(short *)((int)puVar6 + local_34 * 2);
-          if (((((((sVar1 == 0x2e) || (sVar1 == 0x3a)) || (sVar1 == 0x2d)) ||
-                ((sVar1 == 0x2c || (sVar1 == 0x3b)))) ||
-               ((sVar1 == 0x21 || ((sVar1 == 0x3f || (sVar1 == 0x2f)))))) || (sVar1 == 0x28)) ||
-             (sVar1 == 0x29)) goto LAB_004dac89;
+          sVar2 = *(short *)((int)puVar7 + local_34 * 2);
+          if (((((((sVar2 == 0x2e) || (sVar2 == 0x3a)) || (sVar2 == 0x2d)) ||
+                ((sVar2 == 0x2c || (sVar2 == 0x3b)))) ||
+               ((sVar2 == 0x21 || ((sVar2 == 0x3f || (sVar2 == 0x2f)))))) || (sVar2 == 0x28)) ||
+             (sVar2 == 0x29)) goto LAB_004dac89;
         }
-        puVar6 = &param_1;
+        puVar7 = &param_2;
         if (7 < in_stack_00000018) {
-          puVar6 = puVar10;
+          puVar7 = puVar12;
         }
         local_50 = local_34;
-        if (*(short *)((int)puVar6 + local_34 * 2) == 0x7c) {
+        if (*(short *)((int)puVar7 + local_34 * 2) == 0x7c) {
           if (uVar13 < 2) goto LAB_004db094;
-          piVar7 = (int *)piVar4[1];
-          if (piVar7 != piVar4) {
-            *(int *)piVar7[1] = *piVar7;
-            *(int *)(*piVar7 + 4) = piVar7[1];
-            operator_delete(piVar7);
+          piVar3 = (int *)piVar5[1];
+          if (piVar3 != piVar5) {
+            *(int *)piVar3[1] = *piVar3;
+            *(int *)(*piVar3 + 4) = piVar3[1];
+            operator_delete(piVar3);
           }
           local_30 = operator_new(0x44);
           local_8._0_1_ = 9;
-          if (local_30 == (undefined4 *)0x0) {
-            local_3c = (int *)0x0;
+          if (local_30 == (QuestTextNode *)0x0) {
+            local_3c = (QuestTextNode *)0x0;
           }
           else {
-            local_3c = (int *)cube::QuestTextNode::ctor_0();
+            local_3c = cube::QuestTextNode::ctor_0(local_30);
           }
-          iVar5 = *(int *)(piVar4[1] + 8);
-          local_30 = *(undefined4 **)(iVar5 + 0x38);
+          iVar6 = *(int *)(piVar5[1] + 8);
+          local_30 = *(QuestTextNode **)(iVar6 + 0x38);
           local_8._0_1_ = 2;
           local_38 = local_3c;
-          iVar8 = IntMap_SetScalar(local_30,local_30[1],&local_3c);
-          if (*(int *)(iVar5 + 0x3c) == 0x15555554) {
+          iVar8 = IntMap_SetScalar(local_30,*(undefined4 *)(local_30 + 4),&local_3c);
+          if (*(int *)(iVar6 + 0x3c) == 0x15555554) {
 LAB_004db0eb:
             std::_Xlength_error("list<T> too long");
           }
-          *(int *)(iVar5 + 0x3c) = *(int *)(iVar5 + 0x3c) + 1;
-          local_30[1] = iVar8;
+          *(int *)(iVar6 + 0x3c) = *(int *)(iVar6 + 0x3c) + 1;
+          *(int *)(local_30 + 4) = iVar8;
           **(int **)(iVar8 + 4) = iVar8;
-          local_38[0xd] = *(int *)(piVar4[1] + 8);
-          iVar5 = IntMap_SetScalar(piVar4,piVar4[1],&local_3c);
+          *(int *)(local_38 + 0x34) = *(int *)(piVar5[1] + 8);
+          iVar6 = IntMap_SetScalar(piVar5,piVar5[1],&local_3c);
           if (uVar13 == 0x15555554) goto LAB_004db0eb;
-          piVar4[1] = iVar5;
+          piVar5[1] = iVar6;
           uVar13 = uVar13 + 1;
-          **(int **)(iVar5 + 4) = iVar5;
+          **(int **)(iVar6 + 4) = iVar6;
           local_40 = uVar13;
-          puVar10 = param_1;
+          puVar12 = param_2;
         }
-        puVar6 = &param_1;
+        puVar7 = &param_2;
         if (7 < in_stack_00000018) {
-          puVar6 = puVar10;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + local_34 * 2) == 0x7d) {
+        if (*(short *)((int)puVar7 + local_34 * 2) == 0x7d) {
           if (uVar13 < 3) goto LAB_004db094;
-          piVar7 = (int *)piVar4[1];
-          if (piVar7 != piVar4) {
-            *(int *)piVar7[1] = *piVar7;
-            *(int *)(*piVar7 + 4) = piVar7[1];
-            operator_delete(piVar7);
+          piVar3 = (int *)piVar5[1];
+          if (piVar3 != piVar5) {
+            *(int *)piVar3[1] = *piVar3;
+            *(int *)(*piVar3 + 4) = piVar3[1];
+            operator_delete(piVar3);
           }
-          piVar7 = (int *)piVar4[1];
-          if (piVar7 != piVar4) {
-            *(int *)piVar7[1] = *piVar7;
-            *(int *)(*piVar7 + 4) = piVar7[1];
-            operator_delete(piVar7);
+          piVar3 = (int *)piVar5[1];
+          if (piVar3 != piVar5) {
+            *(int *)piVar3[1] = *piVar3;
+            *(int *)(*piVar3 + 4) = piVar3[1];
+            operator_delete(piVar3);
           }
         }
-        puVar6 = &param_1;
+        puVar7 = &param_2;
         if (7 < in_stack_00000018) {
-          puVar6 = puVar10;
+          puVar7 = puVar12;
         }
-        uVar11 = in_stack_00000018;
-        iVar5 = local_34;
-        if (*(short *)((int)puVar6 + local_34 * 2) == 0x5d) {
+        uVar10 = in_stack_00000018;
+        iVar6 = local_34;
+        if (*(short *)((int)puVar7 + local_34 * 2) == 0x5d) {
           if (uVar13 < 2) goto LAB_004db094;
-          piVar7 = (int *)piVar4[1];
-          if (piVar7 != piVar4) {
-            *(int *)piVar7[1] = *piVar7;
-            *(int *)(*piVar7 + 4) = piVar7[1];
-            operator_delete(piVar7);
+          piVar3 = (int *)piVar5[1];
+          if (piVar3 != piVar5) {
+            *(int *)piVar3[1] = *piVar3;
+            *(int *)(*piVar3 + 4) = piVar3[1];
+            operator_delete(piVar3);
           }
         }
       }
       else {
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + local_34 * 2) == 10) goto LAB_004da9f8;
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        if (*(short *)((int)puVar7 + local_34 * 2) == 10) goto LAB_004da9f8;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + local_34 * 2) == 9) goto LAB_004da9f8;
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        if (*(short *)((int)puVar7 + local_34 * 2) == 9) goto LAB_004da9f8;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + local_34 * 2) == 0) goto LAB_004da9f8;
-        puVar6 = &param_1;
-        if (7 < uVar11) {
-          puVar6 = puVar10;
+        if (*(short *)((int)puVar7 + local_34 * 2) == 0) goto LAB_004da9f8;
+        puVar7 = &param_2;
+        if (7 < uVar10) {
+          puVar7 = puVar12;
         }
-        cVar2 = QuestText_isPunctuation(*(undefined2 *)((int)puVar6 + local_34 * 2));
-        uVar11 = extraout_ECX;
-        puVar10 = extraout_EDX;
-        if (cVar2 != '\0') goto LAB_004da9f8;
-        puVar6 = &param_1;
+        uVar1 = *(ushort *)((int)puVar7 + local_34 * 2);
+        uVar14 = QuestText_isPunctuation((uint)uVar1,puVar12,uVar1);
+        puVar12 = (undefined4 *)((ulonglong)uVar14 >> 0x20);
+        uVar10 = extraout_ECX;
+        if ((char)uVar14 != '\0') goto LAB_004da9f8;
+        puVar7 = &param_2;
         if (7 < extraout_ECX) {
-          puVar6 = extraout_EDX;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x7b) goto LAB_004da9f8;
-        puVar6 = &param_1;
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x7b) goto LAB_004da9f8;
+        puVar7 = &param_2;
         if (7 < extraout_ECX) {
-          puVar6 = extraout_EDX;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x7d) goto LAB_004da9f8;
-        puVar6 = &param_1;
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x7d) goto LAB_004da9f8;
+        puVar7 = &param_2;
         if (7 < extraout_ECX) {
-          puVar6 = extraout_EDX;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x5b) goto LAB_004da9f8;
-        puVar6 = &param_1;
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x5b) goto LAB_004da9f8;
+        puVar7 = &param_2;
         if (7 < extraout_ECX) {
-          puVar6 = extraout_EDX;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x5d) goto LAB_004da9f8;
-        puVar6 = &param_1;
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x5d) goto LAB_004da9f8;
+        puVar7 = &param_2;
         if (7 < extraout_ECX) {
-          puVar6 = extraout_EDX;
+          puVar7 = puVar12;
         }
-        if (*(short *)((int)puVar6 + iVar5 * 2) == 0x7c) goto LAB_004da9f8;
+        if (*(short *)((int)puVar7 + iVar6 * 2) == 0x7c) goto LAB_004da9f8;
       }
-      local_34 = iVar5 + 1;
-    } while (iVar5 + 1 <= (int)local_54);
+      local_34 = iVar6 + 1;
+    } while (iVar6 + 1 <= (int)local_54);
   }
-  cube_QuestTextNode_destroyTree(*(undefined4 *)(local_58 + 4));
+  cube_QuestTextNode_destroyTree(local_58,*(uint *)((int)local_58 + 4));
 LAB_004db094:
-  piVar7 = (int *)*piVar4;
-  *piVar4 = (int)piVar4;
-  piVar4[1] = (int)piVar4;
-  if (piVar7 == piVar4) {
-    operator_delete(piVar4);
+  piVar3 = (int *)*piVar5;
+  *piVar5 = (int)piVar5;
+  piVar5[1] = (int)piVar5;
+  if (piVar3 == piVar5) {
+    operator_delete(piVar5);
   }
-  operator_delete(piVar7);
+  operator_delete(piVar3);
 }
 
 
@@ -766,11 +769,11 @@ LAB_004db094:
 
 /* cube::QuestText::ctor_3 @ 004e0250 */
 
-int cube::QuestText::ctor_3(int src)
+undefined4 * __thiscall cube::QuestText::ctor_3(QuestText *this,undefined4 *param_1)
 
 {
-  int srcSaved;
-  int node;
+  undefined4 *puVar1;
+  undefined4 *puVar2;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -779,20 +782,20 @@ int cube::QuestText::ctor_3(int src)
   puStack_c = &LAB_006e9489;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  node = rbtree_alloc_node();
-  srcSaved = src;
-  *(undefined2 *)(node + 0xc) = 0;
+  puVar2 = rbtree_alloc_node(this);
+  puVar1 = param_1;
+  *(undefined2 *)(puVar2 + 3) = 0;
   local_8._0_1_ = 1;
   local_8._1_3_ = 0;
-  if (node != -0x10) {
-    u16string_moveConstruct(src);
-    *(undefined ***)(node + 0x28) = vftable;
-    *(undefined4 *)(node + 0x2c) = *(undefined4 *)(srcSaved + 0x1c);
+  if (puVar2 + 4 != (undefined4 *)0x0) {
+    u16string_moveConstruct(puVar2 + 4,param_1);
+    puVar2[10] = vftable;
+    puVar2[0xb] = puVar1[7];
     local_8 = CONCAT31(local_8._1_3_,2);
-    QuestText_member_ctor(srcSaved + 0x20,(int)&src + 3);
+    QuestText_member_ctor(puVar2 + 0xc,puVar1 + 8,(int)&param_1 + 3);
   }
   ExceptionList = local_10;
-  return node;
+  return puVar2;
 }
 
 
@@ -804,95 +807,108 @@ int cube::QuestText::ctor_3(int src)
  */
 /* Global::QuestText_insertHint_str @ 004e0fe0 */
 
-undefined4 * QuestText_insertHint_str(undefined4 *param_1,int *hint,undefined4 *key,undefined4 value)
+undefined4 * __thiscall
+QuestText_insertHint_str(void *this,undefined4 *param_1,ushort *param_2,ushort *param_3,int *param_4)
 
 {
-  char cVar1;
-  int cmp;
-  int *root;
-  undefined4 *keyPtr;
-  int *in_ECX;
-  undefined4 insertLeft;
+  ushort *puVar1;
+  char cVar2;
+  ushort *puVar3;
+  ushort *puVar4;
+  undefined4 *puVar5;
+  undefined8 uVar6;
   uint uStack_2c;
-  undefined1 local_1c [4];
+  undefined4 local_1c;
   int *local_18;
   undefined1 *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
   
+  puVar1 = param_3;
   puStack_c = &LAB_006e9570;
   local_10 = ExceptionList;
   uStack_2c = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   local_14 = (undefined1 *)&uStack_2c;
   ExceptionList = &local_10;
   local_8 = 0;
-  if (in_ECX[1] == 0) {
-    hint = (int *)*in_ECX;
+  local_18 = this;
+  if (*(int *)((int)this + 4) == 0) {
+    puVar3 = *(ushort **)this;
     local_14 = (undefined1 *)&uStack_2c;
   }
   else {
-    root = (int *)*in_ECX;
-    if (hint != (int *)*root) {
-      if (hint == root) {
-        keyPtr = key;
-        if (7 < (uint)key[5]) {
-          keyPtr = (undefined4 *)*key;
+    puVar4 = *(ushort **)this;
+    puVar3 = param_2;
+    if (param_2 != *(ushort **)puVar4) {
+      if (param_2 == puVar4) {
+        puVar3 = param_3;
+        if (7 < *(uint *)(param_3 + 10)) {
+          puVar3 = *(ushort **)param_3;
         }
         local_14 = (undefined1 *)&uStack_2c;
-        cmp = u16string_compare(0,*(undefined4 *)(root[2] + 0x20),keyPtr,key[4]);
-        if (-1 < cmp) goto LAB_004e1181;
-        hint = *(int **)(*in_ECX + 8);
-        insertLeft = 0;
+        uVar6 = u16string_compare((void *)(*(int *)(puVar4 + 4) + 0x10),0,
+                             *(uint *)(*(int *)(puVar4 + 4) + 0x20),puVar3,*(uint *)(param_3 + 8));
+        if (-1 < (int)uVar6) goto LAB_004e1181;
+        puVar3 = *(ushort **)(*(int *)this + 8);
+        cVar2 = '\0';
         goto LAB_004e1029;
       }
-      root = hint + 4;
-      if (7 < (uint)hint[9]) {
-        root = (int *)*root;
+      puVar4 = param_2 + 8;
+      if (7 < *(uint *)(param_2 + 0x12)) {
+        puVar4 = *(ushort **)puVar4;
       }
-      local_18 = in_ECX;
-      cmp = u16string_compare(0,key[4],root,hint[8]);
-      if (cmp < 0) {
-        rbtree_iteratorIncrement();
-        cVar1 = less_stringKey_map(hint + 4,key);
-        if (cVar1 == '\0') goto LAB_004e1126;
-        if (*(char *)(hint[2] + 0xd) == '\0') {
-          insertLeft = 1;
+      uVar6 = u16string_compare(param_3,0,*(uint *)(param_3 + 8),puVar4,*(uint *)(param_2 + 0x10));
+      if ((int)uVar6 < 0) {
+        param_3 = param_2;
+        rbtree_iteratorIncrement(&param_3);
+        puVar4 = param_3;
+        cVar2 = less_stringKey_map(param_3 + 8,puVar1);
+        if (cVar2 == '\0') goto LAB_004e1126;
+        if (*(char *)(*(int *)(puVar4 + 4) + 0xd) == '\0') {
+          cVar2 = '\x01';
           goto LAB_004e1029;
         }
       }
       else {
 LAB_004e1126:
-        cVar1 = less_stringKey_map(hint + 4,key);
-        if ((cVar1 == '\0') ||
-           ((rbtree_iterator_increment(), hint != (int *)*local_18 &&
-            (cVar1 = less_stringKey_map(key,hint + 4), cVar1 == '\0')))) {
+        cVar2 = less_stringKey_map(param_2 + 8,puVar1);
+        if (cVar2 == '\0') {
 LAB_004e1181:
           local_8 = 0xffffffff;
-          keyPtr = (undefined4 *)QuestText_insertUnique_str(local_1c,0,key,value);
-          *param_1 = *keyPtr;
+          puVar5 = (undefined4 *)QuestText_insertUnique_str(this,&local_1c,(undefined4 *)0x0,puVar1,param_4);
+          *param_1 = *puVar5;
           ExceptionList = local_10;
           return param_1;
         }
-        if (*(char *)(hint[2] + 0xd) == '\0') {
-          insertLeft = 1;
+        param_3 = param_2;
+        rbtree_iterator_increment(&param_3);
+        puVar3 = param_3;
+        if ((param_3 != (ushort *)*local_18) &&
+           (cVar2 = less_stringKey_map(puVar1,param_3 + 8), this = local_18, cVar2 == '\0'))
+        goto LAB_004e1181;
+        this = local_18;
+        puVar4 = param_2;
+        if (*(char *)(*(int *)(param_2 + 4) + 0xd) == '\0') {
+          cVar2 = '\x01';
           goto LAB_004e1029;
         }
       }
-      insertLeft = 0;
+      cVar2 = '\0';
+      puVar3 = puVar4;
       goto LAB_004e1029;
     }
-    root = hint + 4;
-    if (7 < (uint)hint[9]) {
-      root = (int *)*root;
+    puVar4 = param_2 + 8;
+    if (7 < *(uint *)(param_2 + 0x12)) {
+      puVar4 = *(ushort **)puVar4;
     }
     local_14 = (undefined1 *)&uStack_2c;
-    cmp = u16string_compare(0,key[4],root,hint[8]);
-    if (-1 < cmp) goto LAB_004e1181;
+    uVar6 = u16string_compare(param_3,0,*(uint *)(param_3 + 8),puVar4,*(uint *)(param_2 + 0x10));
+    if (-1 < (int)uVar6) goto LAB_004e1181;
   }
-  insertLeft = 1;
+  cVar2 = '\x01';
 LAB_004e1029:
-  QuestText_insertRebalance(param_1,insertLeft,hint,key,value);
+  QuestText_insertRebalance(this,param_1,cVar2,(undefined4 *)puVar3,puVar1,param_4);
   ExceptionList = local_10;
   return param_1;
 }
@@ -902,87 +918,87 @@ LAB_004e1029:
 
 /* [AUDIT] proposed: QuestText_insertUnique_str  (confidence: high)
  * purpose: QuestText std::map insert-unique for string key; finds slot, checks duplicate, rebalances via QuestText_insertRebalance
- * vars: key key; +8 str
+ * vars: param_3 key; +8 str
  */
 /* Global::QuestText_insertUnique_str @ 004e1480 */
 
-void QuestText_insertUnique_str(undefined4 *param_1,undefined4 *insertLeft,undefined4 *key,undefined4 value)
+undefined4 * __thiscall
+QuestText_insertUnique_str(void *this,undefined4 *param_1,undefined4 *insertLeft,ushort *param_3,int *param_4)
 
 {
-  undefined4 *root;
-  int cmp;
-  int *piVar3;
-  undefined4 *cur;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  int *in_ECX;
-  bool less;
+  ushort *this_00;
+  ushort **ppuVar1;
+  undefined4 *puVar2;
+  ushort *puVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  bool local_1c;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
   
-  puVar5 = key;
+  this_00 = param_3;
   puStack_c = &LAB_006e95d0;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  less = true;
   local_8 = 0;
-  root = (undefined4 *)*in_ECX;
-  cur = (undefined4 *)((undefined4 *)*in_ECX)[1];
-  while (*(char *)((int)cur + 0xd) == '\0') {
+  local_1c = true;
+  puVar2 = *(undefined4 **)this;
+  puVar4 = (undefined4 *)(*(undefined4 **)this)[1];
+  while (*(char *)((int)puVar4 + 0xd) == '\0') {
     if ((char)insertLeft == '\0') {
-      piVar3 = cur + 4;
-      if (7 < (uint)cur[9]) {
-        piVar3 = (int *)*piVar3;
+      puVar3 = (ushort *)(puVar4 + 4);
+      if (7 < (uint)puVar4[9]) {
+        puVar3 = *(ushort **)puVar3;
       }
-      cmp = u16string_compare(0,puVar5[4],piVar3,cur[8]);
-      less = cmp < 0;
+      uVar5 = u16string_compare(this_00,0,*(uint *)(this_00 + 8),puVar3,puVar4[8]);
+      local_1c = (int)uVar5 < 0;
     }
     else {
-      root = puVar5;
-      if (7 < (uint)puVar5[5]) {
-        root = (undefined4 *)*puVar5;
+      puVar3 = this_00;
+      if (7 < *(uint *)(this_00 + 10)) {
+        puVar3 = *(ushort **)this_00;
       }
-      cmp = u16string_compare(0,cur[8],root,puVar5[4]);
-      less = -1 < cmp;
+      uVar5 = u16string_compare(puVar4 + 4,0,puVar4[8],puVar3,*(uint *)(this_00 + 8));
+      local_1c = -1 < (int)uVar5;
     }
-    root = cur;
-    if (less == false) {
-      cur = (undefined4 *)cur[2];
+    puVar2 = puVar4;
+    if (local_1c == false) {
+      puVar4 = (undefined4 *)puVar4[2];
     }
     else {
-      cur = (undefined4 *)*cur;
+      puVar4 = (undefined4 *)*puVar4;
     }
   }
-  insertLeft = root;
-  if (less != false) {
-    if (root == *(undefined4 **)*in_ECX) {
-      cur = &insertLeft;
-      less = true;
+  insertLeft = puVar2;
+  if (local_1c != false) {
+    if (puVar2 == (undefined4 *)**(int **)this) {
+      ppuVar1 = (ushort **)&insertLeft;
+      local_1c = true;
       goto LAB_004e1541;
     }
-    rbtree_iteratorIncrement();
+    rbtree_iteratorIncrement(&insertLeft);
   }
-  cur = insertLeft;
-  puVar6 = puVar5;
-  if (7 < (uint)puVar5[5]) {
-    puVar6 = (undefined4 *)*puVar5;
+  puVar4 = insertLeft;
+  puVar3 = this_00;
+  if (7 < *(uint *)(this_00 + 10)) {
+    puVar3 = *(ushort **)this_00;
   }
-  cmp = u16string_compare(0,insertLeft[8],puVar6,puVar5[4]);
-  if (-1 < cmp) {
-    QuestText_delete_node(value);
-    *param_1 = cur;
+  uVar5 = u16string_compare(insertLeft + 4,0,insertLeft[8],puVar3,*(uint *)(this_00 + 8));
+  if (-1 < (int)uVar5) {
+    QuestText_delete_node();
+    *param_1 = puVar4;
     *(undefined1 *)(param_1 + 1) = 0;
     ExceptionList = local_10;
-    return;
+    return param_1;
   }
-  cur = &key;
+  ppuVar1 = &param_3;
 LAB_004e1541:
-  puVar5 = (undefined4 *)QuestText_insertRebalance(cur,less,root,puVar5,value);
-  *param_1 = *puVar5;
+  puVar2 = (undefined4 *)QuestText_insertRebalance(this,ppuVar1,local_1c,puVar2,this_00,param_4);
+  *param_1 = *puVar2;
   *(undefined1 *)(param_1 + 1) = 1;
   ExceptionList = local_10;
-  return;
+  return param_1;
 }
 
 
@@ -994,11 +1010,10 @@ LAB_004e1541:
  */
 /* Global::QuestText_member_ctor @ 004e1830 */
 
-void QuestText_member_ctor(undefined4 srcRoot)
+void * __thiscall QuestText_member_ctor(void *this,int *param_2)
 
 {
   undefined4 list;
-  undefined4 *self;
   uint flag;
   void *local_10;
   undefined1 *puStack_c;
@@ -1008,15 +1023,15 @@ void QuestText_member_ctor(undefined4 srcRoot)
   puStack_c = &LAB_006e9668;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  *self = 0;
-  self[1] = 0;
+  *(undefined4 *)this = 0;
+  *(undefined4 *)((int)this + 4) = 0;
   list = rbtree_allocHeaderNode_28();
-  *self = list;
+  *(undefined4 *)this = list;
   flag = flag & 0xffffff00;
   local_8 = 1;
-  QuestText_copyTree(srcRoot,flag);
+  QuestText_copyTree(this,param_2,flag);
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -1024,21 +1039,23 @@ void QuestText_member_ctor(undefined4 srcRoot)
 
 /* cube::QuestText::ctor_0 @ 004e3320 */
 
-void cube::QuestText::ctor_0(int key)
+undefined4 __thiscall cube::QuestText::ctor_0(QuestText *this,undefined4 *param_1)
 
 {
-  uint uVar1;
-  int existing;
-  int *keyPtr;
-  int cmp;
-  int *in_ECX;
+  ushort *puVar1;
+  ushort *puVar2;
+  QuestText *pQVar3;
+  undefined4 *puVar4;
+  undefined8 uVar5;
+  QuestText local_54 [19];
   undefined1 local_41;
-  undefined1 local_40 [4];
+  QuestText *local_40;
   void *local_3c [4];
   undefined4 local_2c;
   uint local_28;
   undefined **vftablePtr;
   undefined4 local_20;
+  undefined1 local_1c [8];
   uint local_14;
   void *local_10;
   undefined1 *puStack_c;
@@ -1047,30 +1064,30 @@ void cube::QuestText::ctor_0(int key)
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e9a20;
   local_10 = ExceptionList;
-  uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  local_14 = uVar1;
-  existing = map_lower_bound_string(key);
-  if (existing != *in_ECX) {
-    keyPtr = (int *)(existing + 0x10);
-    if (7 < *(uint *)(existing + 0x24)) {
-      keyPtr = (int *)*keyPtr;
+  local_40 = this;
+  puVar1 = (ushort *)map_lower_bound_string(this,(ushort *)param_1);
+  if (puVar1 != *(ushort **)this) {
+    puVar2 = puVar1 + 8;
+    if (7 < *(uint *)(puVar1 + 0x12)) {
+      puVar2 = *(ushort **)puVar2;
     }
-    cmp = u16string_compare(0,*(undefined4 *)(key + 0x10),keyPtr,*(undefined4 *)(existing + 0x20));
-    if (-1 < cmp) goto LAB_004e3423;
+    uVar5 = u16string_compare(param_1,0,param_1[4],puVar2,*(uint *)(puVar1 + 0x10));
+    if (-1 < (int)uVar5) goto LAB_004e3423;
   }
-  cmp = ctor_1(uVar1);
+  pQVar3 = ctor_1(local_54);
   local_8 = 0;
-  u16string_moveConstruct(key);
+  u16string_moveConstruct(local_3c,param_1);
   vftablePtr = vftable;
-  local_20 = *(undefined4 *)(cmp + 4);
+  local_20 = *(undefined4 *)(pQVar3 + 4);
   local_8._0_1_ = 1;
-  QuestText_member_ctor(cmp + 8,&local_41);
+  QuestText_member_ctor(local_1c,pQVar3 + 8,&local_41);
   local_8._0_1_ = 2;
-  cmp = ctor_3(local_3c);
-  QuestText_insertHint_str(local_40,existing,cmp + 0x10,cmp);
+  puVar4 = ctor_3(local_40,local_3c);
+  QuestText_insertHint_str(local_40,&local_40,puVar1,(ushort *)(puVar4 + 4),puVar4);
   local_8 = CONCAT31(local_8._1_3_,3);
-  ctor_2();
+  ctor_2((QuestText *)&vftablePtr);
   if (7 < local_28) {
     operator_delete(local_3c[0]);
   }
@@ -1078,11 +1095,11 @@ void cube::QuestText::ctor_0(int key)
   local_2c = 0;
   local_3c[0] = (void *)((uint)local_3c[0] & 0xffff0000);
   local_8 = 0xffffffff;
-  ctor_2();
+  ctor_2(local_54);
 LAB_004e3423:
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar5 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return (int)uVar5;
 }
 
 
@@ -1090,7 +1107,7 @@ LAB_004e3423:
 
 /* [AUDIT] proposed: QuestText::delete_node  (confidence: med)
  * purpose: Destroys one QuestText tree node: runs dtor, frees string if cap>7, operator_delete node
- * vars: key=node; string ptr +0x10 cap +0x24
+ * vars: param_1=node; string ptr +0x10 cap +0x24
  */
 /* Global::QuestText_delete_node @ 004e3550 */
 
@@ -1105,7 +1122,7 @@ void QuestText_delete_node(void *param_1)
   local_10 = ExceptionList;
   ExceptionList = &local_10;
   local_8 = 0;
-  cube::QuestText::ctor_2(DAT_0076aa78 ^ (uint)&stack0xfffffffc);
+  cube::QuestText::ctor_2((QuestText *)((int)param_1 + 0x28),DAT_0076aa78 ^ (uint)&stack0xfffffffc);
   if (7 < *(uint *)((int)param_1 + 0x24)) {
     operator_delete(*(void **)((int)param_1 + 0x10));
   }

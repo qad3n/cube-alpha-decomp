@@ -7,22 +7,21 @@
  */
 /* Global::std_wstring_Tidy @ 0040f4a0 */
 
-void std_wstring_Tidy(char param_1,int param_2)
+void __thiscall std_wstring_Tidy(void *this,char param_1,int param_2)
 
 {
   void *_Src;
-  undefined4 *in_ECX;
   
-  if ((param_1 != '\0') && (7 < (uint)in_ECX[5])) {
-    _Src = (void *)*in_ECX;
+  if ((param_1 != '\0') && (7 < *(uint *)((int)this + 0x14))) {
+    _Src = *(void **)this;
     if (param_2 != 0) {
-      memcpy(in_ECX,_Src,param_2 * 2);
+      memcpy(this,_Src,param_2 * 2);
     }
     operator_delete(_Src);
   }
-  in_ECX[4] = param_2;
-  in_ECX[5] = 7;
-  *(undefined2 *)((int)in_ECX + param_2 * 2) = 0;
+  *(int *)((int)this + 0x10) = param_2;
+  *(undefined4 *)((int)this + 0x14) = 7;
+  *(undefined2 *)((int)this + param_2 * 2) = 0;
   return;
 }
 
@@ -34,37 +33,40 @@ void std_wstring_Tidy(char param_1,int param_2)
  * Via GC *(this+0x160): anim timer +0x118c += (*(this+4)+0xe4 dt)*0.0075, zeroes +0x5c/+0x68/+0x124/+0x128, GameController_updateWidgetLayout(), vec3_lerp camera +0x40/+0x34; strings 'New character'/'Specialization:' via AdaptionWidget. stringstream vftable is on a local stack scratch, not this.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-void cube::Interface::drawCharacterCreation(void)
+void __thiscall
+cube::Interface::drawCharacterCreation
+          (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this)
 
 {
-  int *piVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
-  float *pfVar5;
-  undefined4 *puVar6;
-  undefined8 *puVar7;
-  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *this;
+  char cVar1;
+  int *piVar2;
+  int iVar3;
+  float *pfVar4;
+  undefined4 *puVar5;
+  undefined8 *puVar6;
+  undefined4 uVar7;
+  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *this_00;
   undefined4 *****pppppuVar8;
-  int in_ECX;
   int iVar9;
   undefined8 *puVar10;
-  char *pcVar11;
-  int iVar12;
-  char *pcVar13;
-  void **ppvVar14;
-  float *pfVar15;
-  float fVar16;
+  uint uVar11;
+  char *pcVar12;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this_01;
+  int iVar13;
+  char *pcVar14;
+  void **ppvVar15;
+  float *pfVar16;
+  float extraout_ST0;
   float fVar17;
   double dVar18;
-  undefined **ppuVar19;
+  float fVar19;
   float fVar20;
   float fVar21;
-  float fVar22;
-  void *pvVar23;
+  void *pvVar22;
+  float fVar23;
   float fVar24;
-  float fVar25;
-  undefined **local_8cc;
+  undefined8 uVar25;
+  undefined **ppuVar26;
   float fStack_8c0;
   undefined *puStack_8bc;
   float local_8b8;
@@ -78,6 +80,8 @@ void cube::Interface::drawCharacterCreation(void)
   int iStack_898;
   int iStack_894;
   int iStack_890;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_88c;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> abStack_880 [4];
   undefined4 uStack_87c;
   uint uStack_878;
   undefined1 auStack_870 [12];
@@ -214,7 +218,7 @@ void cube::Interface::drawCharacterCreation(void)
   undefined4 uStack_478;
   undefined4 uStack_474;
   undefined4 uStack_470;
-  undefined4 uStack_46c;
+  uint uStack_46c;
   uint uStack_468;
   undefined4 uStack_464;
   undefined4 uStack_458;
@@ -248,19 +252,19 @@ void cube::Interface::drawCharacterCreation(void)
   float fStack_378;
   undefined4 uStack_374;
   uint uStack_370;
-  void *pvStack_350;
+  void *apvStack_350 [4];
   undefined4 uStack_340;
   uint uStack_33c;
   void *pvStack_324;
-  void *pvStack_320;
+  void *apvStack_320 [3];
   undefined4 uStack_314;
   uint uStack_310;
   void *pvStack_30c;
-  void *pvStack_308;
+  void *apvStack_308 [3];
   undefined4 uStack_2fc;
   uint uStack_2f8;
   void *pvStack_2f4;
-  void *pvStack_2f0;
+  void *apvStack_2f0 [3];
   undefined4 uStack_2e4;
   uint uStack_2e0;
   uint uStack_2dc;
@@ -291,12 +295,12 @@ void cube::Interface::drawCharacterCreation(void)
   puStack_10 = &LAB_006e1e08;
   local_14 = ExceptionList;
   local_1c = DAT_0076aa78 ^ (uint)&fStack_8c0;
-  local_8cc = (undefined **)(DAT_0076aa78 ^ (uint)&stack0xfffff738);
   ExceptionList = &local_14;
   local_8a4 = 0.0;
-  if (*(int *)(in_ECX + 0x160) == 0) {
-    fVar16 = (float)Widget_measureGuarded();
-    local_8a4 = (float)fVar16;
+  local_88c = this;
+  if (*(int *)(this + 0x160) == 0) {
+    Widget_measureGuarded(this,(float *)(DAT_0076aa78 ^ (uint)&stack0xfffff738));
+    local_8a4 = (float)extraout_ST0;
     fVar17 = local_8a4 * 0.5;
     local_7d0[0] = &PTR_006fcd00;
     local_7c0[0] = &DAT_006fcd08;
@@ -320,9 +324,9 @@ void cube::Interface::drawCharacterCreation(void)
     local_77c = 0;
     local_c = 3;
     wostream_insertWide(local_7c0);
-    u16string_assignCStr();
+    u16string_assignCStr(apvStack_238,L"resource1.dat");
     local_c._0_1_ = 4;
-    uVar3 = u16_ostrstream_str_wrap();
+    uVar25 = u16_ostrstream_str_wrap(local_7d0,apvStack_320);
     local_c._0_1_ = 5;
     uStack_608 = 0;
     uStack_604 = 0;
@@ -336,21 +340,22 @@ void cube::Interface::drawCharacterCreation(void)
     pvStack_494 = (void *)0x3f800000;
     uStack_490 = 0x3f800000;
     uStack_48c = 0x3f800000;
-    AdaptionWidget_draw_text_locked(apvStack_238,uVar3,0,0x40000000,(float)(int)fVar17,0x41f00000,0x41600000,0x40400000
-                 ,&uStack_498,&uStack_4d8,&uStack_608,5,0x43340000);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),apvStack_238,(int)uVar25,0,0x40000000,
+                 (float)(int)fVar17,0x41f00000,0x41600000,0x40400000,&uStack_498,&uStack_4d8,
+                 &uStack_608,5,0x43340000,1);
     if ((void *)0x7 < pvStack_30c) {
-      operator_delete(pvStack_320);
+      operator_delete(apvStack_320[0]);
     }
     pvStack_30c = (void *)0x7;
     uStack_310 = 0;
-    pvStack_320 = (void *)((uint)pvStack_320 & 0xffff0000);
+    apvStack_320[0] = (void *)((uint)apvStack_320[0] & 0xffff0000);
     local_c._0_1_ = 3;
     if (7 < uStack_224) {
       operator_delete(apvStack_238[0]);
     }
-    u16string_assignCStr();
+    u16string_assignCStr(apvStack_280,L"resource1.dat");
     local_c._0_1_ = 6;
-    uVar3 = u16_ostrstream_str_wrap();
+    uVar25 = u16_ostrstream_str_wrap(local_7d0,apvStack_350);
     uStack_478 = 0;
     uStack_474 = 0;
     uStack_470 = 0;
@@ -364,58 +369,61 @@ void cube::Interface::drawCharacterCreation(void)
     uStack_520 = 0x3f800000;
     uStack_51c = 0x3f800000;
     local_c = CONCAT31(local_c._1_3_,7);
-    AdaptionWidget_draw_text_locked(apvStack_280,uVar3,0,0x40000000,(float)(int)fVar17,0x41f00000,0x41600000,0,
-                 &uStack_528,&uStack_458,&uStack_478,5,0x43340000);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),apvStack_280,(int)uVar25,0,0x40000000,
+                 (float)(int)fVar17,0x41f00000,0x41600000,0,&uStack_528,&uStack_458,&uStack_478,5,
+                 0x43340000,1);
     if (7 < uStack_33c) {
-      operator_delete(pvStack_350);
+      operator_delete(apvStack_350[0]);
     }
     uStack_33c = 7;
     uStack_340 = 0;
-    pvStack_350 = (void *)((uint)pvStack_350 & 0xffff0000);
+    apvStack_350[0] = (void *)((uint)apvStack_350[0] & 0xffff0000);
     if (7 < uStack_26c) {
       operator_delete(apvStack_280[0]);
     }
+    this_01 = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)
+              local_7d0;
     goto LAB_004277eb;
   }
-  *(undefined4 *)(*(int *)(in_ECX + 0x160) + 0x128) = 0;
-  *(undefined4 *)(*(int *)(in_ECX + 0x160) + 300) = 0;
-  *(undefined2 *)(*(int *)(in_ECX + 0x160) + 0x124) = 0;
-  *(undefined4 *)(*(int *)(in_ECX + 0x160) + 0x5c) = 0;
-  *(float *)(*(int *)(in_ECX + 0x160) + 0x118c) =
-       (float)*(int *)(*(int *)(in_ECX + 4) + 0xe4) * 0.0075 +
-       *(float *)(*(int *)(in_ECX + 0x160) + 0x118c);
-  *(undefined1 *)(*(int *)(in_ECX + 0x160) + 0x68) = 0;
-  cVar2 = GameController_updateWidgetLayout();
-  if (cVar2 == '\0') {
-    iVar4 = *(int *)(*(int *)(in_ECX + 4) + 0xe4);
-    ppuVar19 = (undefined **)0x0;
-    iVar12 = 0;
+  *(undefined4 *)(*(int *)(this + 0x160) + 0x128) = 0;
+  *(undefined4 *)(*(int *)(this + 0x160) + 300) = 0;
+  *(undefined2 *)(*(int *)(this + 0x160) + 0x124) = 0;
+  *(undefined4 *)(*(int *)(this + 0x160) + 0x5c) = 0;
+  *(float *)(*(int *)(this + 0x160) + 0x118c) =
+       (float)*(int *)(*(int *)(this + 4) + 0xe4) * 0.0075 +
+       *(float *)(*(int *)(this + 0x160) + 0x118c);
+  *(undefined1 *)(*(int *)(this + 0x160) + 0x68) = 0;
+  uVar25 = GameController_updateWidgetLayout(this);
+  if ((char)uVar25 == '\0') {
+    iVar3 = *(int *)(*(int *)(this + 4) + 0xe4);
+    ppuVar26 = (undefined **)0x0;
+    iVar13 = 0;
     local_8b4 = (undefined **)0x0;
-    if (7 < iVar4) {
-      iVar9 = (iVar4 - 8U >> 3) + 1;
-      iVar12 = iVar9 * 8;
+    if (7 < iVar3) {
+      iVar9 = (iVar3 - 8U >> 3) + 1;
+      iVar13 = iVar9 * 8;
       do {
-        fVar17 = (1.0 - (float)ppuVar19) * 0.01 + (float)ppuVar19;
+        fVar17 = (1.0 - (float)ppuVar26) * 0.01 + (float)ppuVar26;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (1.0 - fVar17) * 0.01 + fVar17;
-        ppuVar19 = (undefined **)((1.0 - fVar17) * 0.01 + fVar17);
+        ppuVar26 = (undefined **)((1.0 - fVar17) * 0.01 + fVar17);
         iVar9 = iVar9 + -1;
-        local_8b4 = ppuVar19;
+        local_8b4 = ppuVar26;
       } while (iVar9 != 0);
     }
-    if (iVar12 < iVar4) {
-      iVar4 = iVar4 - iVar12;
+    if (iVar13 < iVar3) {
+      iVar3 = iVar3 - iVar13;
       do {
         local_8b4 = (undefined **)((float)local_8b4 + (1.0 - (float)local_8b4) * 0.01);
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
-    iVar12 = *(int *)(in_ECX + 0x160);
-    local_8b0 = *(float *)(iVar12 + 0x137c);
+    iVar13 = *(int *)(this + 0x160);
+    local_8b0 = *(float *)(iVar13 + 0x137c);
     local_8a0 = (local_8b0 / 180.0) * 3.1415927;
     dVar18 = libm_sse2_sin_precise((double)local_8a0);
     local_8b8 = (float)dVar18;
@@ -428,65 +436,65 @@ void cube::Interface::drawCharacterCreation(void)
     dVar18 = libm_sse2_cos_precise((double)local_8a0);
     local_1f0 = (undefined1  [8])(double)(float)dVar18;
     local_1e8 = (double)(float)local_8a8;
-    fVar22 = (float)(local_1e8 * local_290 - (double)local_1f0 * (double)local_8b8);
+    fVar21 = (float)(local_1e8 * local_290 - (double)local_1f0 * (double)local_8b8);
     fVar17 = 1.0;
-    if ((1.0 < fVar22) || (fVar17 = -1.0, fVar22 < -1.0)) {
-      fVar22 = fVar17;
+    if ((1.0 < fVar21) || (fVar17 = -1.0, fVar21 < -1.0)) {
+      fVar21 = fVar17;
     }
-    dVar18 = libm_sse2_asin_precise((double)fVar22);
-    *(float *)(iVar12 + 0x137c) =
+    dVar18 = libm_sse2_asin_precise((double)fVar21);
+    *(float *)(iVar13 + 0x137c) =
          local_8b0 + (float)dVar18 * (((float)local_8b4 * 180.0) / 3.1415927);
-    iVar12 = 0;
-    iVar4 = *(int *)(*(int *)(in_ECX + 4) + 0xe4);
-    pfVar5 = (float *)(*(int *)(in_ECX + 0x160) + 0x1188);
-    if (3 < iVar4) {
-      iVar9 = (iVar4 - 4U >> 2) + 1;
-      iVar12 = iVar9 * 4;
+    iVar13 = 0;
+    iVar3 = *(int *)(*(int *)(this + 4) + 0xe4);
+    pfVar4 = (float *)(*(int *)(this + 0x160) + 0x1188);
+    if (3 < iVar3) {
+      iVar9 = (iVar3 - 4U >> 2) + 1;
+      iVar13 = iVar9 * 4;
       do {
-        fVar17 = (0.0 - *pfVar5) * 0.01 + *pfVar5;
+        fVar17 = (0.0 - *pfVar4) * 0.01 + *pfVar4;
         fVar17 = (0.0 - fVar17) * 0.01 + fVar17;
         fVar17 = (0.0 - fVar17) * 0.01 + fVar17;
-        *pfVar5 = (0.0 - fVar17) * 0.01 + fVar17;
+        *pfVar4 = (0.0 - fVar17) * 0.01 + fVar17;
         iVar9 = iVar9 + -1;
       } while (iVar9 != 0);
     }
-    if (iVar12 < iVar4) {
-      iVar4 = iVar4 - iVar12;
+    if (iVar13 < iVar3) {
+      iVar3 = iVar3 - iVar13;
       do {
-        *pfVar5 = (0.0 - *pfVar5) * 0.01 + *pfVar5;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        *pfVar4 = (0.0 - *pfVar4) * 0.01 + *pfVar4;
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
     local_63c = 0.0;
     local_638 = 0.0;
     local_634 = 0.0;
-    vec3_lerp(*(int *)(in_ECX + 0x160) + 0x40,&local_63c,
-                 *(undefined4 *)(*(int *)(in_ECX + 4) + 0xe4));
+    vec3_lerp(*(int *)(this + 0x160) + 0x40,&local_63c,*(undefined4 *)(*(int *)(this + 4) + 0xe4)
+                );
     local_624 = 0;
-    uVar3 = *(undefined4 *)(*(int *)(in_ECX + 4) + 0xe4);
+    uVar7 = *(undefined4 *)(*(int *)(this + 4) + 0xe4);
     local_620 = 0;
     local_61c = 0;
-    puVar6 = &local_624;
+    puVar5 = &local_624;
   }
   else {
     local_660 = 0;
     local_65c = 0x41000000;
     local_658 = 0;
-    *(float *)(*(int *)(in_ECX + 0x160) + 0x137c) =
-         *(float *)(*(int *)(in_ECX + 0x160) + 0x137c) -
-         (float)*(int *)(*(int *)(in_ECX + 4) + 0xe4) * 0.05;
-    *(undefined4 *)(*(int *)(in_ECX + 0x160) + 0x1188) = 0x3e4ccccd;
-    vec3_lerp(*(int *)(in_ECX + 0x160) + 0x40,&local_660,
-                 *(undefined4 *)(*(int *)(in_ECX + 4) + 0xe4));
+    *(float *)(*(int *)(this + 0x160) + 0x137c) =
+         *(float *)(*(int *)(this + 0x160) + 0x137c) -
+         (float)*(int *)(*(int *)(this + 4) + 0xe4) * 0.05;
+    *(undefined4 *)(*(int *)(this + 0x160) + 0x1188) = 0x3e4ccccd;
+    vec3_lerp(*(int *)(this + 0x160) + 0x40,&local_660,*(undefined4 *)(*(int *)(this + 4) + 0xe4)
+                );
     local_654 = 0;
-    uVar3 = *(undefined4 *)(*(int *)(in_ECX + 4) + 0xe4);
+    uVar7 = *(undefined4 *)(*(int *)(this + 4) + 0xe4);
     local_650 = 0x40400000;
     local_64c = 0;
-    puVar6 = &local_654;
+    puVar5 = &local_654;
   }
-  vec3_lerp(*(int *)(in_ECX + 0x160) + 0x34,puVar6,uVar3);
-  piVar1 = *(int **)(*(int *)(in_ECX + 0x164) + 0x134);
-  (**(code **)(*piVar1 + 0xe4))(piVar1,7);
+  vec3_lerp(*(int *)(this + 0x160) + 0x34,puVar5,uVar7);
+  (**(code **)(**(int **)(*(int *)(this + 0x164) + 0x134) + 0xe4))
+            (*(int **)(*(int *)(this + 0x164) + 0x134),7);
   uStack_67c = 0;
   uStack_678 = 0;
   uStack_674 = 0;
@@ -494,31 +502,31 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_6a0 = 0;
   uStack_69c = 0;
   uStack_698 = 0;
-  puVar7 = (undefined8 *)(local_1f0 + 4);
+  puVar6 = (undefined8 *)(local_1f0 + 4);
   puVar10 = auStack_12c;
-  iVar12 = 0x10;
+  iVar13 = 0x10;
   do {
     *puVar10 = 0;
-    *puVar7 = 0;
+    *puVar6 = 0;
     puVar10[1] = 0;
-    *(undefined4 *)(puVar7 + 1) = 0;
+    *(undefined4 *)(puVar6 + 1) = 0;
     puVar10 = puVar10 + 2;
-    puVar7 = (undefined8 *)((int)puVar7 + 0xc);
-    iVar12 = iVar12 + -1;
-  } while (iVar12 != 0);
-  render_bindNodeTransformA();
-  render_uploadBoneMatrices(auStack_12c,local_1f0 + 4);
-  render_setVec3Uniform5c(0x3f800000);
-  render_setVec3Uniform58(0);
+    puVar6 = (undefined8 *)((int)puVar6 + 0xc);
+    iVar13 = iVar13 + -1;
+  } while (iVar13 != 0);
+  render_bindNodeTransformA(*(void **)(*(int *)(this + 0x164) + 0x800580));
+  render_uploadBoneMatrices(*(void **)(*(int *)(this + 0x164) + 0x800580),auStack_12c,(int)(local_1f0 + 4));
+  render_setVec3Uniform5c(*(void **)(*(int *)(this + 0x164) + 0x800580),0x3f800000);
+  render_setVec3Uniform58(*(void **)(*(int *)(this + 0x164) + 0x800580),0);
   uStack_4c4 = 0x3f800000;
   uStack_4c0 = 0x3f800000;
   uStack_4bc = 0x3f800000;
   uStack_4b8 = 0x3f800000;
-  render_setUniform30(&uStack_4c4);
+  render_setUniform30(*(void **)(*(int *)(this + 0x164) + 0x800580),&uStack_4c4);
   local_654 = 0;
   local_650 = 0;
   local_64c = 0;
-  render_setVec3Uniform70(&local_654);
+  render_setVec3Uniform70(*(void **)(*(int *)(this + 0x164) + 0x800580),&local_654);
   uStack_5f4 = 0x3ecccccd;
   uStack_5f0 = 0x3ecccccd;
   uStack_5ec = 0x3ecccccd;
@@ -535,21 +543,22 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_5d0 = 0x3f800000;
   uStack_5cc = 0x3f800000;
   uStack_5c8 = 0x3f800000;
-  render_setLightDirUniform(&uStack_5d4,&pvStack_494,&local_63c,&uStack_5f4);
-  render_setInvUniform60(0x4e6e6b28);
-  iVar12 = *(int *)(in_ECX + 0x148);
-  iVar4 = *(int *)(*(int *)(iVar12 + 0x38) + 0x170);
-  iVar9 = *(int *)(*(int *)(iVar12 + 0x38) + 0x19c);
-  fVar17 = *(float *)(iVar9 + 4 + iVar4 * 8);
-  fVar22 = *(float *)(iVar9 + iVar4 * 8);
-  fStack_6ec = 1.0 / (fVar22 * *(float *)(iVar12 + 0x54) + fVar17 * *(float *)(iVar12 + 100) +
-                     *(float *)(iVar12 + 0x84));
+  render_setLightDirUniform(*(void **)(*(int *)(this + 0x164) + 0x800580),&uStack_5d4,&pvStack_494,&local_63c,
+               &uStack_5f4);
+  render_setInvUniform60(*(void **)(*(int *)(this + 0x164) + 0x800580),1e+09);
+  iVar13 = *(int *)(this + 0x148);
+  iVar3 = *(int *)(*(int *)(iVar13 + 0x38) + 0x170);
+  iVar9 = *(int *)(*(int *)(iVar13 + 0x38) + 0x19c);
+  fVar17 = *(float *)(iVar9 + 4 + iVar3 * 8);
+  fVar21 = *(float *)(iVar9 + iVar3 * 8);
+  fStack_6ec = 1.0 / (fVar21 * *(float *)(iVar13 + 0x54) + fVar17 * *(float *)(iVar13 + 100) +
+                     *(float *)(iVar13 + 0x84));
   fStack_6e8 = fStack_6ec *
-               (fVar17 * *(float *)(iVar12 + 0x5c) + fVar22 * *(float *)(iVar12 + 0x4c) +
-               *(float *)(iVar12 + 0x7c));
+               (fVar17 * *(float *)(iVar13 + 0x5c) + fVar21 * *(float *)(iVar13 + 0x4c) +
+               *(float *)(iVar13 + 0x7c));
   fStack_6ec = fStack_6ec *
-               (fVar17 * *(float *)(iVar12 + 0x58) + fVar22 * *(float *)(iVar12 + 0x48) +
-               *(float *)(iVar12 + 0x78));
+               (fVar17 * *(float *)(iVar13 + 0x58) + fVar21 * *(float *)(iVar13 + 0x48) +
+               *(float *)(iVar13 + 0x78));
   fStack_89c = 0.0;
   local_8a0 = 0.0;
   fStack_6fc = 0.0;
@@ -559,48 +568,48 @@ void cube::Interface::drawCharacterCreation(void)
   dVar18 = libm_sse2_cos_precise(-1.6580628156661987);
   puStack_8bc = (undefined *)(float)dVar18;
   dVar18 = libm_sse2_sin_precise(-1.6580628156661987);
-  fVar24 = (float)dVar18;
-  fVar22 = fVar24 * 0.0;
+  fVar23 = (float)dVar18;
+  fVar21 = fVar23 * 0.0;
   fVar17 = (float)puStack_8bc * 0.0;
-  fStack_70c = fVar17 - fVar22;
-  fStack_8ac = (float)puStack_8bc + fVar22;
-  fStack_704 = (float)puStack_8bc - fVar22;
-  fStack_708 = fVar17 - fVar24;
-  puStack_8bc = (undefined *)(fVar22 + fVar17);
+  fStack_70c = fVar17 - fVar21;
+  fStack_8ac = (float)puStack_8bc + fVar21;
+  fStack_704 = (float)puStack_8bc - fVar21;
+  fStack_708 = fVar17 - fVar23;
+  puStack_8bc = (undefined *)(fVar21 + fVar17);
   fStack_700 = fStack_70c;
   dVar18 = libm_sse2_cos_precise(0.7853981852531433);
   local_8b4 = (undefined **)(float)dVar18;
   dVar18 = libm_sse2_sin_precise(0.7853981852531433);
-  fVar22 = (float)dVar18;
+  fVar21 = (float)dVar18;
   fStack_720 = (float)local_8b4 * 0.0;
-  fStack_72c = fVar22 * (float)puStack_8bc + (float)local_8b4;
-  fStack_710 = fVar22 * 0.0;
-  iVar12 = *(int *)(in_ECX + 0x160);
-  fStack_71c = (float)local_8b4 * (float)puStack_8bc - fVar22;
-  fStack_728 = fVar22 * fStack_8ac + fStack_720;
+  fStack_72c = fVar21 * (float)puStack_8bc + (float)local_8b4;
+  fStack_710 = fVar21 * 0.0;
+  ppuVar26 = *(undefined ***)(this + 0x160);
+  fStack_71c = (float)local_8b4 * (float)puStack_8bc - fVar21;
+  fStack_728 = fVar21 * fStack_8ac + fStack_720;
   fStack_718 = (float)local_8b4 * fStack_8ac - fStack_710;
-  fStack_724 = fVar22 * (fVar24 + fVar17) + fStack_720;
-  fStack_720 = fVar22 * (float)puStack_8bc + fStack_720;
-  fStack_714 = (float)local_8b4 * (fVar24 + fVar17) - fStack_710;
+  fStack_724 = fVar21 * (fVar23 + fVar17) + fStack_720;
+  fStack_720 = fVar21 * (float)puStack_8bc + fStack_720;
+  fStack_714 = (float)local_8b4 * (fVar23 + fVar17) - fStack_710;
   fStack_710 = (float)local_8b4 * (float)puStack_8bc - fStack_710;
-  local_8b8 = (float)-(*(int *)(iVar12 + 0x24) + (uint)(*(int *)(iVar12 + 0x20) != 0));
-  puStack_8bc = (undefined *)(float)CONCAT44(local_8b8,-*(int *)(iVar12 + 0x20));
+  local_8b8 = (float)-(int)(ppuVar26[9] + (ppuVar26[8] != (undefined *)0x0));
+  puStack_8bc = (undefined *)(float)CONCAT44(local_8b8,-(int)ppuVar26[8]);
   fVar17 = (float)puStack_8bc * 1.5258789e-05;
   fStack_6fc = fStack_71c * 0.0 + fStack_72c * 0.0 + fVar17 * fStack_70c + fStack_6fc;
   fStack_6f8 = fStack_718 * 0.0 + fStack_728 * 0.0 + fVar17 * fStack_708 + fStack_6f8;
-  iVar4 = *(int *)(in_ECX + 4);
+  iVar13 = *(int *)(this + 4);
   fStack_6f4 = fStack_714 * 0.0 + fStack_724 * 0.0 + fVar17 * fStack_704 + fStack_6f4;
   fStack_6f0 = fStack_710 * 0.0 + fStack_720 * 0.0 + fVar17 * fStack_700 + fStack_6f0;
-  local_8b4 = (undefined **)iVar12;
+  local_8b4 = ppuVar26;
   dVar18 = libm_sse2_tan_precise(0.39269909262657166);
-  fVar25 = 1.0 / (float)dVar18;
-  fStack_8c0 = -(fVar25 / ((float)*(int *)(iVar4 + 0x10c) / (float)*(int *)(iVar4 + 0x110)));
+  fVar24 = 1.0 / (float)dVar18;
+  fStack_8c0 = -(fVar24 / ((float)*(int *)(iVar13 + 0x10c) / (float)*(int *)(iVar13 + 0x110)));
   afStack_3f4[0] = fStack_8c0;
   afStack_3f4[4] = 0.0;
   uStack_3d4 = 0;
   uStack_3c4 = 0;
   afStack_3f4[1] = 0.0;
-  afStack_3f4[5] = fVar25;
+  afStack_3f4[5] = fVar24;
   uStack_3d0 = 0;
   uStack_3c0 = 0;
   afStack_3f4[2] = 0.0;
@@ -611,8 +620,8 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_3d8 = 0;
   uStack_3c8 = 0x3f800000;
   uStack_3b8 = 0;
-  fVar24 = (((fStack_6ec + 100.0) - (float)*(int *)(iVar4 + 0x10c) * 0.5) /
-           (float)*(int *)(iVar4 + 0x10c)) * 2.0;
+  fVar23 = (((fStack_6ec + 100.0) - (float)*(int *)(iVar13 + 0x10c) * 0.5) /
+           (float)*(int *)(iVar13 + 0x10c)) * 2.0;
   apvStack_3b4[0] = (void *)0x3f800000;
   apvStack_3b4[1] = (void *)0x0;
   apvStack_3b4[2] = (void *)0x0;
@@ -625,91 +634,91 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_390 = 0;
   uStack_38c = 0x3f800000;
   uStack_388 = 0;
-  fVar22 = (((fStack_6e8 + 110.0) - (float)*(int *)(iVar4 + 0x110) * 0.5) /
-           (float)*(int *)(iVar4 + 0x110)) * -2.0;
-  fVar20 = fVar24 * 0.0;
-  iVar12 = 0x10;
-  fVar17 = fVar22 * 0.0;
-  fVar21 = fVar20 + fVar17;
-  pvVar23 = (void *)(fVar24 + fVar17 + fStack_89c + 0.0);
-  fStack_380 = fVar22 + fVar20 + fStack_89c + 0.0;
-  pvStack_384 = pvVar23;
-  fVar17 = (float)pvVar23 * 0.0;
-  fStack_37c = fVar21 + 0.0 + 0.0;
-  fStack_378 = fVar21 + fStack_89c + 1.0;
-  ppvVar14 = apvStack_3b4;
-  pfVar5 = afStack_6e4;
+  fVar21 = (((fStack_6e8 + 110.0) - (float)*(int *)(iVar13 + 0x110) * 0.5) /
+           (float)*(int *)(iVar13 + 0x110)) * -2.0;
+  fVar19 = fVar23 * 0.0;
+  iVar13 = 0x10;
+  fVar17 = fVar21 * 0.0;
+  fVar20 = fVar19 + fVar17;
+  pvVar22 = (void *)(fVar23 + fVar17 + fStack_89c + 0.0);
+  fStack_380 = fVar21 + fVar19 + fStack_89c + 0.0;
+  pvStack_384 = pvVar22;
+  fVar17 = (float)pvVar22 * 0.0;
+  fStack_37c = fVar20 + 0.0 + 0.0;
+  fStack_378 = fVar20 + fStack_89c + 1.0;
+  ppvVar15 = apvStack_3b4;
+  pfVar4 = afStack_6e4;
   while( true ) {
-    if (iVar12 == 0) break;
-    iVar12 = iVar12 + -1;
-    *pfVar5 = (float)*ppvVar14;
-    ppvVar14 = ppvVar14 + 1;
-    pfVar5 = pfVar5 + 1;
+    if (iVar13 == 0) break;
+    iVar13 = iVar13 + -1;
+    *pfVar4 = (float)*ppvVar15;
+    ppvVar15 = ppvVar15 + 1;
+    pfVar4 = pfVar4 + 1;
   }
   afStack_6e4[0] = fStack_8c0 + fStack_89c + fStack_89c + fVar17;
-  ppppuStack_6d4 = (undefined4 ****)(fVar25 * 0.0 + 0.0 + fStack_89c + fVar17);
-  fStack_6c4 = local_8a0 + 0.0 + (float)pvVar23;
-  fVar24 = afStack_6e4[1] * 0.0;
-  fVar22 = fStack_6b0 * 0.0;
+  ppppuStack_6d4 = (undefined4 ****)(fVar24 * 0.0 + 0.0 + fStack_89c + fVar17);
+  fStack_6c4 = local_8a0 + 0.0 + (float)pvVar22;
+  fVar23 = afStack_6e4[1] * 0.0;
+  fVar21 = fStack_6b0 * 0.0;
   fStack_6b4 = (local_8a0 - 0.0) + fVar17;
-  afStack_6e4[1] = afStack_6e4[1] * fStack_8c0 + fStack_6d0 * 0.0 + fStack_6c0 * 0.0 + fVar22;
-  fVar20 = fVar24 + fStack_6d0 * 0.0;
-  fStack_6d0 = fVar25 * fStack_6d0 + fVar24 + fStack_6c0 * 0.0 + fVar22;
-  fVar24 = fStack_6c0 * 0.10001;
-  fStack_6c0 = fStack_6c0 * 1.0001 + fVar20 + fStack_6b0;
+  afStack_6e4[1] = afStack_6e4[1] * fStack_8c0 + fStack_6d0 * 0.0 + fStack_6c0 * 0.0 + fVar21;
+  fVar19 = fVar23 + fStack_6d0 * 0.0;
+  fStack_6d0 = fVar24 * fStack_6d0 + fVar23 + fStack_6c0 * 0.0 + fVar21;
+  fVar23 = fStack_6c0 * 0.10001;
+  fStack_6c0 = fStack_6c0 * 1.0001 + fVar19 + fStack_6b0;
   fVar17 = fStack_6ac * 0.0;
-  fStack_6b0 = (fVar20 - fVar24) + fVar22;
-  fVar22 = afStack_6e4[2] * 0.0;
-  fVar24 = fStack_6cc * 0.0 + fVar22;
+  fStack_6b0 = (fVar19 - fVar23) + fVar21;
+  fVar21 = afStack_6e4[2] * 0.0;
+  fVar23 = fStack_6cc * 0.0 + fVar21;
   afStack_6e4[2] = afStack_6e4[2] * fStack_8c0 + fStack_6cc * 0.0 + fStack_6bc * 0.0 + fVar17;
-  fStack_6cc = fVar25 * fStack_6cc + fVar22 + fStack_6bc * 0.0 + fVar17;
-  fVar20 = fStack_6bc * 0.10001;
-  fStack_6bc = fStack_6bc * 1.0001 + fVar24 + fStack_6ac;
-  fVar22 = fStack_6a8 * 0.0;
-  fStack_6ac = (fVar24 - fVar20) + fVar17;
+  fStack_6cc = fVar24 * fStack_6cc + fVar21 + fStack_6bc * 0.0 + fVar17;
+  fVar19 = fStack_6bc * 0.10001;
+  fStack_6bc = fStack_6bc * 1.0001 + fVar23 + fStack_6ac;
+  fVar21 = fStack_6a8 * 0.0;
+  fStack_6ac = (fVar23 - fVar19) + fVar17;
   fVar17 = afStack_6e4[3] * 0.0;
-  fVar24 = fStack_6c8 * 0.0 + fVar17;
-  afStack_6e4[3] = afStack_6e4[3] * fStack_8c0 + fStack_6c8 * 0.0 + fStack_6b8 * 0.0 + fVar22;
-  fStack_6c8 = fVar25 * fStack_6c8 + fVar17 + fStack_6b8 * 0.0 + fVar22;
+  fVar23 = fStack_6c8 * 0.0 + fVar17;
+  afStack_6e4[3] = afStack_6e4[3] * fStack_8c0 + fStack_6c8 * 0.0 + fStack_6b8 * 0.0 + fVar21;
+  fStack_6c8 = fVar24 * fStack_6c8 + fVar17 + fStack_6b8 * 0.0 + fVar21;
   fVar17 = fStack_6b8 * 0.10001;
-  fStack_6b8 = fStack_6b8 * 1.0001 + fVar24 + fStack_6a8;
-  fStack_6a8 = (fVar24 - fVar17) + fVar22;
-  pfVar5 = afStack_6e4;
-  pfVar15 = afStack_3f4;
-  for (iVar12 = 0x10; iVar12 != 0; iVar12 = iVar12 + -1) {
-    *pfVar15 = *pfVar5;
-    pfVar5 = pfVar5 + 1;
-    pfVar15 = pfVar15 + 1;
+  fStack_6b8 = fStack_6b8 * 1.0001 + fVar23 + fStack_6a8;
+  fStack_6a8 = (fVar23 - fVar17) + fVar21;
+  pfVar4 = afStack_6e4;
+  pfVar16 = afStack_3f4;
+  for (iVar13 = 0x10; iVar13 != 0; iVar13 = iVar13 + -1) {
+    *pfVar16 = *pfVar4;
+    pfVar4 = pfVar4 + 1;
+    pfVar16 = pfVar16 + 1;
   }
-  fStack_8ac = (float)-*(int *)((int)local_8b4 + 0x18);
-  local_8a8 = (undefined4 *)
-              -(*(int *)((int)local_8b4 + 0x1c) + (uint)(*(int *)((int)local_8b4 + 0x18) != 0));
-  iStack_894 = -*(int *)((int)local_8b4 + 0x10);
-  iStack_890 = -(*(int *)((int)local_8b4 + 0x14) + (uint)(*(int *)((int)local_8b4 + 0x10) != 0));
+  fStack_8ac = (float)-(int)local_8b4[6];
+  local_8a8 = (undefined4 *)-(int)(local_8b4[7] + (local_8b4[6] != (undefined *)0x0));
+  iStack_894 = -(int)local_8b4[4];
+  iStack_890 = -(int)(local_8b4[5] + (local_8b4[4] != (undefined *)0x0));
   uStack_514 = 0x3f800000;
   uStack_510 = 0x3f800000;
   uStack_50c = 0x3f800000;
   uStack_508 = 0x3f800000;
-  Creature_drawModel(*(undefined4 *)(*(int *)(iStack_898 + 0x164) + 0x800580),&fStack_72c,afStack_3f4,
-               *(int *)(iStack_898 + 0x164) + 0x300,*(undefined4 *)(*(int *)(iStack_898 + 4) + 0xe4)
-               ,&uStack_514,&iStack_894,&fStack_8ac,0,0);
-  piVar1 = *(int **)(*(int *)(iStack_898 + 0x164) + 0x134);
-  (**(code **)(*piVar1 + 0xe4))(piVar1,0x16,1);
-  piVar1 = *(int **)(*(int *)(iStack_898 + 0x164) + 0x134);
-  (**(code **)(*piVar1 + 0xe4))(piVar1,7,0);
-  local_8cc = &PTR_006fcd00;
+  Creature_drawModel(local_8b4 + 0x526,*(undefined4 *)(*(int *)(iStack_898 + 0x164) + 0x800580),
+               &fStack_72c,afStack_3f4,*(int *)(iStack_898 + 0x164) + 0x300,
+               *(undefined4 *)(*(int *)(iStack_898 + 4) + 0xe4),&uStack_514,&iStack_894,&fStack_8ac,
+               0,0);
+  piVar2 = *(int **)(*(int *)(iStack_898 + 0x164) + 0x134);
+  (**(code **)(*piVar2 + 0xe4))(piVar2,0x16,1);
+  piVar2 = *(int **)(*(int *)(iStack_898 + 0x164) + 0x134);
+  (**(code **)(*piVar2 + 0xe4))(piVar2,7,0);
+  ppuVar26 = &PTR_006fcd00;
   puStack_8bc = &DAT_006fcd08;
   std::basic_ios<wchar_t,std::char_traits<wchar_t>_>::basic_ios<wchar_t,std::char_traits<wchar_t>_>
             (abStack_864);
   uStack_58 = 8;
   std::basic_iostream<wchar_t,std::char_traits<wchar_t>_>::
   basic_iostream<wchar_t,std::char_traits<wchar_t>_>
-            ((basic_iostream<wchar_t,std::char_traits<wchar_t>_> *)&local_8cc,
+            ((basic_iostream<wchar_t,std::char_traits<wchar_t>_> *)&stack0xfffff734,
              (basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)&local_8b4);
   uStack_58 = 9;
-  *(undefined ***)((int)&local_8cc + (int)local_8cc[1]) =
+  *(undefined ***)(&stack0xfffff734 + (int)ppuVar26[1]) =
        basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_>::vftable;
-  *(undefined **)(&stack0xfffff730 + (int)local_8cc[1]) = local_8cc[1] + -0x68;
+  *(undefined **)(&stack0xfffff730 + (int)ppuVar26[1]) = ppuVar26[1] + -0x68;
   std::basic_streambuf<wchar_t,std::char_traits<wchar_t>_>::
   basic_streambuf<wchar_t,std::char_traits<wchar_t>_>
             ((basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)&local_8b4);
@@ -717,26 +726,26 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_87c = 0;
   uStack_878 = 0;
   uStack_58 = 0xb;
-  pcVar13 = (char *)(*(int *)(iStack_898 + 0x160) + 0x1168);
+  pcVar14 = (char *)(*(int *)(iStack_898 + 0x160) + 0x1168);
   uStack_480 = 0xf;
   uStack_484 = 0;
   pvStack_494 = (void *)((uint)pvStack_494 & 0xffffff00);
-  if (*pcVar13 == '\0') {
-    iVar12 = 0;
+  if (*pcVar14 == '\0') {
+    uVar11 = 0;
   }
   else {
-    pcVar11 = pcVar13;
+    pcVar12 = pcVar14;
     do {
-      cVar2 = *pcVar11;
-      pcVar11 = pcVar11 + 1;
-    } while (cVar2 != '\0');
-    iVar12 = (int)pcVar11 - (*(int *)(iStack_898 + 0x160) + 0x1169);
+      cVar1 = *pcVar12;
+      pcVar12 = pcVar12 + 1;
+    } while (cVar1 != '\0');
+    uVar11 = (int)pcVar12 - (*(int *)(iStack_898 + 0x160) + 0x1169);
   }
-  string_assignPtrLen(pcVar13,iVar12);
+  string_assignPtrLen(&pvStack_494,pcVar14,uVar11);
   uStack_58._0_1_ = 0xc;
-  uVar3 = copy_two_words(&pvStack_324,&pvStack_494);
+  uVar7 = copy_two_words(&pvStack_324,&pvStack_494);
   uStack_58._0_1_ = 0xd;
-  wostream_insertU16string(&puStack_8bc,uVar3);
+  wostream_insertU16string(&puStack_8bc,uVar7);
   if (7 < uStack_310) {
     operator_delete(pvStack_324);
   }
@@ -750,9 +759,9 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_450 = 7;
   uStack_454 = 0;
   uStack_464 = (void *)((uint)uStack_464._2_2_ << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&uStack_464,L"resource1.dat",0xd);
   uStack_58._0_1_ = 0xe;
-  uVar3 = u16_ostrstream_str_wrap(&pvStack_2f4);
+  uVar25 = u16_ostrstream_str_wrap(&stack0xfffff734,&pvStack_2f4);
   uStack_5f4 = 0;
   uStack_5f0 = 0;
   uStack_5ec = 0;
@@ -766,8 +775,9 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_5cc = 0x3f800000;
   uStack_5c8 = 0x3f800000;
   uStack_58._0_1_ = 0xf;
-  AdaptionWidget_draw_text_locked(&uStack_464,uVar3,0,0x40000000,0x43480000,0x41f00000,0x41600000,0x40400000,
-               &uStack_5d4,&uStack_4f4,&uStack_5f4,0x10,0x43340000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),&uStack_464,(int)uVar25,0,0x40000000,
+               0x43480000,0x41f00000,0x41600000,0x40400000,&uStack_5d4,&uStack_4f4,&uStack_5f4,0x10,
+               0x43340000,1);
   if (7 < uStack_2e0) {
     operator_delete(pvStack_2f4);
   }
@@ -781,9 +791,9 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_438 = 7;
   uStack_43c = 0;
   uStack_44c = (void *)((uint)uStack_44c._2_2_ << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&uStack_44c,L"resource1.dat",0xd);
   uStack_58._0_1_ = 0x10;
-  uVar3 = u16_ostrstream_str_wrap(&pvStack_30c);
+  uVar25 = u16_ostrstream_str_wrap(&stack0xfffff734,&pvStack_30c);
   uStack_534 = 0;
   uStack_530 = 0;
   uStack_52c = 0;
@@ -797,8 +807,9 @@ void cube::Interface::drawCharacterCreation(void)
   uStack_4ac = 0x3f800000;
   uStack_4a8 = 0x3f800000;
   uStack_58._0_1_ = 0x11;
-  AdaptionWidget_draw_text_locked(&uStack_44c,uVar3,0,0x40000000,0x43480000,0x41f00000,0x41600000,0,&uStack_4b4,
-               &uStack_5b4,&uStack_534,0x10,0x43340000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),&uStack_44c,(int)uVar25,0,0x40000000,
+               0x43480000,0x41f00000,0x41600000,0,&uStack_4b4,&uStack_5b4,&uStack_534,0x10,
+               0x43340000,1);
   if (7 < uStack_2f8) {
     operator_delete(pvStack_30c);
   }
@@ -812,7 +823,7 @@ void cube::Interface::drawCharacterCreation(void)
   fStack_6c0 = 9.80909e-45;
   fStack_6c4 = 0.0;
   ppppuStack_6d4 = (undefined4 ****)((uint)ppppuStack_6d4 & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(&ppppuStack_6d4,&PTR_006fccac,0);
   uStack_58._0_1_ = 0x12;
   if ((uStack_878 & 1) != 0) {
     operator_delete((void *)*local_8a8);
@@ -829,70 +840,70 @@ void cube::Interface::drawCharacterCreation(void)
     pppppuVar8 = (undefined4 *****)ppppuStack_6d4;
   }
   uStack_87c = 0;
-  strstreambuf_init(pppppuVar8,fStack_6c4,uStack_878);
+  strstreambuf_init(&local_8b4,pppppuVar8,(uint)fStack_6c4,uStack_878);
   uStack_58 = CONCAT31(uStack_58._1_3_,0xb);
   if (7 < (uint)fStack_6c0) {
     operator_delete(ppppuStack_6d4);
   }
-  iVar12 = *(int *)(*(int *)(iStack_898 + 0x160) + 400);
-  this = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(&puStack_8bc,L"LVL ");
-  std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(this,iVar12);
+  iVar13 = *(int *)(*(int *)(iStack_898 + 0x160) + 400);
+  this_00 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(&puStack_8bc,L"LVL ");
+  std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(this_00,iVar13);
   wostream_insertNarrow(&puStack_8bc,&DAT_006fcfbc);
   switch(*(undefined4 *)(*(int *)(iStack_898 + 0x160) + 100)) {
   case 0:
   case 1:
-    pcVar13 = "Elf";
+    pcVar14 = "Elf";
     break;
   case 2:
   case 3:
-    pcVar13 = "Human";
+    pcVar14 = "Human";
     break;
   case 4:
   case 5:
-    pcVar13 = "Goblin";
+    pcVar14 = "Goblin";
     break;
   default:
     goto LAB_00427036;
   case 7:
   case 8:
-    pcVar13 = "Lizardman";
+    pcVar14 = "Lizardman";
     break;
   case 9:
   case 10:
-    pcVar13 = "Dwarf";
+    pcVar14 = "Dwarf";
     break;
   case 0xb:
   case 0xc:
-    pcVar13 = "Orc";
+    pcVar14 = "Orc";
     break;
   case 0xf:
   case 0x10:
-    pcVar13 = "Undead";
+    pcVar14 = "Undead";
   }
-  wostream_insertNarrow(&puStack_8bc,pcVar13);
+  wostream_insertNarrow(&puStack_8bc,pcVar14);
 LAB_00427036:
   wostream_insertNarrow(&puStack_8bc,&DAT_006fcfbc);
   switch(*(undefined1 *)(*(int *)(iStack_898 + 0x160) + 0x140)) {
   case 1:
-    pcVar13 = "Warrior";
+    pcVar14 = "Warrior";
     break;
   case 2:
-    pcVar13 = "Ranger";
+    pcVar14 = "Ranger";
     break;
   case 3:
-    pcVar13 = "Mage";
+    pcVar14 = "Mage";
     break;
   case 4:
-    pcVar13 = "Rogue";
+    pcVar14 = "Rogue";
     break;
   default:
     goto LAB_00427089;
   }
-  wostream_insertNarrow(&puStack_8bc,pcVar13);
+  wostream_insertNarrow(&puStack_8bc,pcVar14);
 LAB_00427089:
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&pvStack_254,L"resource1.dat");
   uStack_58._0_1_ = 0x13;
-  uVar3 = u16_ostrstream_str_wrap(&pvStack_384);
+  uVar25 = u16_ostrstream_str_wrap(&stack0xfffff734,&pvStack_384);
   uStack_594 = 0;
   uStack_590 = 0;
   uStack_58c = 0;
@@ -906,8 +917,9 @@ LAB_00427089:
   local_65c = 0x3f800000;
   local_658 = 0x3f800000;
   uStack_58._0_1_ = 0x14;
-  AdaptionWidget_draw_text_locked(&pvStack_254,uVar3,0,0x40000000,0x43480000,0x425c0000,0x41400000,0x40400000,
-               &uStack_664,&uStack_514,&uStack_594,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),&pvStack_254,(int)uVar25,0,0x40000000,
+               0x43480000,0x425c0000,0x41400000,0x40400000,&uStack_664,&uStack_514,&uStack_594,0,
+               0xbf800000,1);
   if (7 < uStack_370) {
     operator_delete(pvStack_384);
   }
@@ -918,9 +930,9 @@ LAB_00427089:
   if (7 < uStack_240) {
     operator_delete(pvStack_254);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(apvStack_2b4,L"resource1.dat");
   uStack_58._0_1_ = 0x15;
-  uVar3 = u16_ostrstream_str_wrap(apvStack_3b4);
+  uVar25 = u16_ostrstream_str_wrap(&stack0xfffff734,apvStack_3b4);
   uStack_644 = 0;
   uStack_640 = 0;
   local_63c = 0.0;
@@ -934,8 +946,9 @@ LAB_00427089:
   uStack_5fc = 0x3f800000;
   uStack_5f8 = 0x3f800000;
   uStack_58._0_1_ = 0x16;
-  AdaptionWidget_draw_text_locked(apvStack_2b4,uVar3,0,0x40000000,0x43480000,0x425c0000,0x41400000,0,&uStack_604,
-               &local_624,&uStack_644,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),apvStack_2b4,(int)uVar25,0,0x40000000,
+               0x43480000,0x425c0000,0x41400000,0,&uStack_604,&local_624,&uStack_644,0,0xbf800000,1)
+  ;
   if (7 < uStack_3a0) {
     operator_delete(apvStack_3b4[0]);
   }
@@ -946,55 +959,55 @@ LAB_00427089:
   if (7 < uStack_2a0) {
     operator_delete(apvStack_2b4[0]);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(&ppppuStack_47c,(short *)&PTR_006fccac);
   uStack_58._0_1_ = 0x17;
-  strstreambuf_tidy();
+  strstreambuf_tidy(&local_8b4);
   pppppuVar8 = &ppppuStack_47c;
   if (7 < uStack_468) {
     pppppuVar8 = (undefined4 *****)ppppuStack_47c;
   }
-  strstreambuf_init(pppppuVar8,uStack_46c,uStack_878);
+  strstreambuf_init(&local_8b4,pppppuVar8,uStack_46c,uStack_878);
   uStack_58 = CONCAT31(uStack_58._1_3_,0xb);
   if (7 < uStack_468) {
     operator_delete(ppppuStack_47c);
   }
   wostream_insertWide(&puStack_8bc,L"Specialization: ");
-  iVar12 = *(int *)(iStack_898 + 0x160);
-  switch(*(undefined1 *)(iVar12 + 0x140)) {
+  iVar13 = *(int *)(iStack_898 + 0x160);
+  switch(*(undefined1 *)(iVar13 + 0x140)) {
   case 1:
-    if (*(char *)(iVar12 + 0x141) == '\0') {
+    if (*(char *)(iVar13 + 0x141) == '\0') {
       wostream_insertNarrow(auStack_870);
     }
-    cVar2 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
+    cVar1 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
     break;
   case 2:
-    if (*(char *)(iVar12 + 0x141) == '\0') {
+    if (*(char *)(iVar13 + 0x141) == '\0') {
       wostream_insertNarrow(auStack_870);
     }
-    cVar2 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
+    cVar1 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
     break;
   case 3:
-    if (*(char *)(iVar12 + 0x141) == '\0') {
+    if (*(char *)(iVar13 + 0x141) == '\0') {
       wostream_insertNarrow(auStack_870);
     }
-    cVar2 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
+    cVar1 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
     break;
   case 4:
-    if (*(char *)(iVar12 + 0x141) == '\0') {
+    if (*(char *)(iVar13 + 0x141) == '\0') {
       wostream_insertNarrow(auStack_870);
     }
-    cVar2 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
+    cVar1 = *(char *)(*(int *)(iStack_898 + 0x160) + 0x141);
     break;
   default:
     goto LAB_004274f9;
   }
-  if (cVar2 == '\x01') {
+  if (cVar1 == '\x01') {
     wostream_insertNarrow(auStack_870);
   }
 LAB_004274f9:
-  u16string_assignCStr();
+  u16string_assignCStr(apvStack_250,L"resource1.dat");
   local_c._0_1_ = 0x18;
-  uVar3 = u16_ostrstream_str_wrap();
+  uVar25 = u16_ostrstream_str_wrap(abStack_880,apvStack_308);
   uStack_598 = 0;
   uStack_594 = 0;
   uStack_590 = 0;
@@ -1008,21 +1021,22 @@ LAB_004274f9:
   uStack_550 = 0x3f800000;
   uStack_54c = 0x3f800000;
   local_c._0_1_ = 0x19;
-  AdaptionWidget_draw_text_locked(apvStack_250,uVar3,0,0x40000000,0x43480000,0x42960000,0x41200000,0x40400000,
-               &uStack_558,&uStack_578,&uStack_598,0,0xbf800000);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),apvStack_250,(int)uVar25,0,0x40000000,
+               0x43480000,0x42960000,0x41200000,0x40400000,&uStack_558,&uStack_578,&uStack_598,0,
+               0xbf800000,1);
   if ((void *)0x7 < pvStack_2f4) {
-    operator_delete(pvStack_308);
+    operator_delete(apvStack_308[0]);
   }
   pvStack_2f4 = (void *)0x7;
   uStack_2f8 = 0;
-  pvStack_308 = (void *)((uint)pvStack_308 & 0xffff0000);
+  apvStack_308[0] = (void *)((uint)apvStack_308[0] & 0xffff0000);
   local_c._0_1_ = 0xb;
   if (7 < uStack_23c) {
     operator_delete(apvStack_250[0]);
   }
-  u16string_assignCStr();
+  u16string_assignCStr(apvStack_220,L"resource1.dat");
   local_c._0_1_ = 0x1a;
-  uVar3 = u16_ostrstream_str_wrap();
+  uVar25 = u16_ostrstream_str_wrap(abStack_880,apvStack_2f0);
   uStack_538 = 0;
   uStack_534 = 0;
   uStack_530 = 0;
@@ -1036,19 +1050,21 @@ LAB_004274f9:
   uStack_4f0 = 0x3f800000;
   uStack_4ec = 0x3f800000;
   local_c = CONCAT31(local_c._1_3_,0x1b);
-  AdaptionWidget_draw_text_locked(apvStack_220,uVar3,0,0x40000000,0x43480000,0x42960000,0x41200000,0,&uStack_4f8,
-               &uStack_518,&uStack_538,0,0xbf800000);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(iStack_898 + 4) + 0x34),apvStack_220,(int)uVar25,0,0x40000000,
+               0x43480000,0x42960000,0x41200000,0,&uStack_4f8,&uStack_518,&uStack_538,0,0xbf800000,1
+              );
   if (7 < uStack_2dc) {
-    operator_delete(pvStack_2f0);
+    operator_delete(apvStack_2f0[0]);
   }
   uStack_2dc = 7;
   uStack_2e0 = 0;
-  pvStack_2f0 = (void *)((uint)pvStack_2f0 & 0xffff0000);
+  apvStack_2f0[0] = (void *)((uint)apvStack_2f0[0] & 0xffff0000);
   if (7 < uStack_20c) {
     operator_delete(apvStack_220[0]);
   }
+  this_01 = abStack_880;
 LAB_004277eb:
-  ctor_18();
+  ctor_18(this_01);
   ExceptionList = local_14;
   __security_check_cookie(local_1c ^ (uint)&fStack_8c0);
   return;
@@ -1062,37 +1078,54 @@ LAB_004277eb:
  * Body reads *(this+0x160)+0x8006d0=Creature: name@+0x1168, level@+0x190 ('LVL '), switch class byte@+0x140 -> Warrior/Ranger/Mage/Rogue +spec@+0x141; strings Power/ARMOR/RESI/CRIT/Weapon Rating via AdaptionWidget_draw_text_locked. The basic_stringstream vftable is written to a LOCAL stack scratch, not this.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-void cube::Interface::drawCharacterStatsPanel(void)
+undefined8 __thiscall
+cube::Interface::drawCharacterStatsPanel
+          (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this)
 
 {
-  uint uVar1;
-  char cVar2;
-  undefined4 uVar3;
-  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *pbVar4;
+  char cVar1;
+  undefined4 uVar2;
+  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *pbVar3;
+  int iVar4;
   undefined4 ****ppppuVar5;
   int *piVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar10;
-  pair<unsigned___int64,unsigned___int64> *ppVar11;
-  int in_ECX;
-  int iVar12;
-  char *pcVar13;
-  char *pcVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  void **ppvVar18;
-  undefined1 *puVar19;
+  void *pvVar7;
+  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar8;
+  uint uVar9;
+  char *pcVar10;
+  char *pcVar11;
+  undefined4 edxArg;
+  float fVar12;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float extraout_ST0_03;
+  float extraout_ST0_04;
+  float extraout_ST0_05;
+  float extraout_ST0_06;
+  float extraout_ST0_07;
+  float extraout_ST0_08;
+  float extraout_ST0_09;
+  float extraout_ST0_10;
+  float fVar13;
+  float fVar14;
+  undefined8 uVar15;
+  void **ppvVar16;
+  undefined1 *puVar17;
+  undefined4 *puVar18;
+  undefined4 uVar19;
   undefined4 uVar20;
   undefined4 uVar21;
   undefined4 uVar22;
   undefined4 uVar23;
-  undefined4 uVar24;
+  pair<unsigned___int64,unsigned___int64> *ppVar24;
   undefined4 uVar25;
   undefined4 uVar26;
-  undefined *puVar27;
+  undefined4 uVar27;
+  undefined4 uVar28;
+  undefined4 uVar29;
+  undefined *puVar30;
   int iStack_370;
   undefined **local_36c [4];
   undefined *local_35c [2];
@@ -1109,38 +1142,38 @@ void cube::Interface::drawCharacterStatsPanel(void)
   undefined1 local_2a4 [24];
   undefined1 local_28c [24];
   undefined1 local_274 [24];
-  undefined1 local_25c [24];
-  undefined1 local_244 [24];
+  undefined4 local_25c [6];
+  undefined4 local_244 [6];
   undefined1 local_22c [24];
   undefined1 local_214 [24];
   undefined1 local_1fc [24];
-  undefined1 local_1e4 [24];
+  undefined4 local_1e4 [6];
   undefined1 local_1cc [24];
-  undefined1 local_1b4 [24];
+  undefined4 local_1b4 [6];
   undefined1 local_19c [24];
   undefined1 local_184 [24];
-  undefined1 local_16c [24];
+  undefined4 local_16c [6];
   undefined1 local_154 [24];
-  undefined1 local_13c [24];
-  undefined1 local_124 [24];
+  undefined4 local_13c [6];
+  undefined4 local_124 [6];
   undefined1 local_10c [24];
   undefined1 local_f4 [24];
-  undefined1 local_dc [24];
-  undefined1 local_c4 [24];
+  undefined4 local_dc [6];
+  undefined4 local_c4 [6];
   pair<unsigned___int64,unsigned___int64> local_ac [16];
   undefined1 local_9c [24];
   void *local_84 [4];
   undefined4 local_74;
   uint local_70;
   undefined4 ***local_6c [4];
-  undefined4 local_5c;
+  uint local_5c;
   uint local_58;
   int local_54;
   int local_50;
   undefined4 ***local_4c [2];
   undefined4 local_44;
   undefined4 local_40;
-  undefined4 local_3c;
+  uint local_3c;
   uint local_38;
   undefined4 local_34;
   undefined4 local_30;
@@ -1184,44 +1217,43 @@ void cube::Interface::drawCharacterStatsPanel(void)
   local_31c = 0;
   local_318 = 0;
   local_8 = 3;
-  iVar12 = *(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0);
-  pcVar14 = (char *)(iVar12 + 0x1168);
+  pcVar11 = (char *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x1168);
   local_38 = 0xf;
   local_3c = 0;
   local_4c[0] = (undefined4 ***)((uint)local_4c[0] & 0xffffff00);
-  if (*pcVar14 == '\0') {
-    iVar12 = 0;
+  if (*pcVar11 == '\0') {
+    uVar9 = 0;
   }
   else {
-    pcVar13 = pcVar14;
+    pcVar10 = pcVar11;
     do {
-      cVar2 = *pcVar13;
-      pcVar13 = pcVar13 + 1;
-    } while (cVar2 != '\0');
-    iVar12 = (int)pcVar13 - (iVar12 + 0x1169);
+      cVar1 = *pcVar10;
+      pcVar10 = pcVar10 + 1;
+    } while (cVar1 != '\0');
+    uVar9 = (int)pcVar10 - (*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x1169);
   }
-  string_assignPtrLen(pcVar14,iVar12);
+  string_assignPtrLen(local_4c,pcVar11,uVar9);
   local_8._0_1_ = 4;
-  uVar3 = copy_two_words(local_6c,local_4c);
+  uVar2 = copy_two_words(local_6c,local_4c);
   local_8._0_1_ = 5;
-  wostream_insertU16string(local_35c,uVar3);
+  wostream_insertU16string(local_35c,uVar2);
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
   local_58 = 7;
   local_5c = 0;
-  uVar1 = (uint)local_6c[0] >> 0x10;
-  local_6c[0] = (undefined4 ***)(uVar1 << 0x10);
+  uVar9 = (uint)local_6c[0] >> 0x10;
+  local_6c[0] = (undefined4 ***)(uVar9 << 0x10);
   local_8._0_1_ = 3;
   if (0xf < local_38) {
     operator_delete(local_4c[0]);
   }
   local_58 = 7;
   local_5c = 0;
-  local_6c[0] = (undefined4 ***)(uVar1 << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  local_6c[0] = (undefined4 ***)(uVar9 << 0x10);
+  u16string_assignPtrLen(local_6c,L"resource1.dat",0xd);
   local_8._0_1_ = 6;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_2b8 = 0.0f;
   local_34 = 0;
   local_30 = 0;
@@ -1236,8 +1268,9 @@ void cube::Interface::drawCharacterStatsPanel(void)
   local_3c = 0x3f800000;
   local_38 = 0x3f800000;
   local_8._0_1_ = 7;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41400000,0x40400000,
-               &local_44,&local_24,&local_34,0x10,0x43340000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41400000,0x40400000,&local_44,&local_24,&local_34,
+               0x10,0x43340000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1251,9 +1284,9 @@ void cube::Interface::drawCharacterStatsPanel(void)
   local_58 = 7;
   local_5c = 0;
   local_6c[0] = (undefined4 ***)((uint)local_6c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(local_6c,L"resource1.dat",0xd);
   local_8._0_1_ = 8;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1267,8 +1300,9 @@ void cube::Interface::drawCharacterStatsPanel(void)
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 9;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41400000,0,&local_34,
-               &local_24,&local_44,0x10,0x43340000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41400000,0,&local_34,&local_24,&local_44,0x10,
+               0x43340000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1283,77 +1317,77 @@ void cube::Interface::drawCharacterStatsPanel(void)
   local_38 = 7;
   local_3c = 0;
   local_4c[0] = (undefined4 ***)((uint)local_4c[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_4c,&PTR_006fccac,0);
   local_8._0_1_ = 10;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_4c;
   if (7 < local_38) {
     ppppuVar5 = (undefined4 ****)local_4c[0];
   }
-  strstreambuf_init(ppppuVar5,local_3c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_3c,local_318);
   local_8 = CONCAT31(local_8._1_3_,3);
   if (7 < local_38) {
     operator_delete(local_4c[0]);
   }
-  iVar12 = *(int *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 400);
-  pbVar4 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(local_35c,L"LVL ");
-  std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(pbVar4,iVar12);
-  switch(*(undefined1 *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 0x140)) {
+  iVar4 = *(int *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 400);
+  pbVar3 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(local_35c,L"LVL ");
+  std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(pbVar3,iVar4);
+  switch(*(undefined1 *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x140)) {
   case 1:
     wostream_insertNarrow(local_35c," Warrior");
-    cVar2 = *(char *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 0x141);
-    if (cVar2 == '\0') {
-      pcVar14 = " | Berserker";
+    cVar1 = *(char *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x141);
+    if (cVar1 == '\0') {
+      pcVar11 = " | Berserker";
     }
     else {
-      if (cVar2 != '\x01') goto LAB_004353f8;
-      pcVar14 = " | Guardian";
+      if (cVar1 != '\x01') goto LAB_004353f8;
+      pcVar11 = " | Guardian";
     }
     break;
   case 2:
     wostream_insertNarrow(local_35c," Ranger");
-    cVar2 = *(char *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 0x141);
-    if (cVar2 == '\0') {
-      pcVar14 = " | Sniper";
+    cVar1 = *(char *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x141);
+    if (cVar1 == '\0') {
+      pcVar11 = " | Sniper";
     }
     else {
-      if (cVar2 != '\x01') goto LAB_004353f8;
-      pcVar14 = " | Scout";
+      if (cVar1 != '\x01') goto LAB_004353f8;
+      pcVar11 = " | Scout";
     }
     break;
   case 3:
     wostream_insertNarrow(local_35c," Mage");
-    cVar2 = *(char *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 0x141);
-    if (cVar2 == '\0') {
-      pcVar14 = " | Fire";
+    cVar1 = *(char *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x141);
+    if (cVar1 == '\0') {
+      pcVar11 = " | Fire";
     }
     else {
-      if (cVar2 != '\x01') goto LAB_004353f8;
-      pcVar14 = " | Water";
+      if (cVar1 != '\x01') goto LAB_004353f8;
+      pcVar11 = " | Water";
     }
     break;
   case 4:
     wostream_insertNarrow(local_35c," Rogue");
-    cVar2 = *(char *)(*(int *)(*(int *)(in_ECX + 0x160) + 0x8006d0) + 0x141);
-    if (cVar2 == '\0') {
-      pcVar14 = " | Assassin";
+    cVar1 = *(char *)(*(int *)(*(int *)(this + 0x160) + 0x8006d0) + 0x141);
+    if (cVar1 == '\0') {
+      pcVar11 = " | Assassin";
     }
     else {
-      if (cVar2 != '\x01') goto LAB_004353f8;
-      pcVar14 = " | Ninja";
+      if (cVar1 != '\x01') goto LAB_004353f8;
+      pcVar11 = " | Ninja";
     }
     break;
   default:
     goto LAB_004353f8;
   }
-  wostream_insertNarrow(local_35c,pcVar14);
+  wostream_insertNarrow(local_35c,pcVar11);
 LAB_004353f8:
   local_58 = 7;
   local_5c = 0;
   local_6c[0] = (undefined4 ***)((uint)local_6c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(local_6c,L"resource1.dat",0xd);
   local_8._0_1_ = 0xb;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1367,8 +1401,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0xc;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41400000,0x40400000,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41400000,0x40400000,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1382,9 +1417,9 @@ LAB_004353f8:
   local_58 = 7;
   local_5c = 0;
   local_6c[0] = (undefined4 ***)((uint)local_6c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(local_6c,L"resource1.dat",0xd);
   local_8._0_1_ = 0xd;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1398,8 +1433,9 @@ LAB_004353f8:
   local_2c = 0;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0xe;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41400000,0,&local_34,
-               &local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41400000,0,&local_34,&local_24,&local_44,0,
+               0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1414,14 +1450,14 @@ LAB_004353f8:
   local_38 = 7;
   local_3c = 0;
   local_4c[0] = (undefined4 ***)((uint)local_4c[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_4c,&PTR_006fccac,0);
   local_8._0_1_ = 0xf;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_4c;
   if (7 < local_38) {
     ppppuVar5 = (undefined4 ****)local_4c[0];
   }
-  strstreambuf_init(ppppuVar5,local_3c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_3c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c[0]);
@@ -1430,9 +1466,9 @@ LAB_004353f8:
   local_58 = 7;
   local_5c = 0;
   local_6c[0] = (undefined4 ***)((uint)local_6c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(local_6c,L"resource1.dat",0xd);
   local_8._0_1_ = 0x10;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1446,8 +1482,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x11;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0x40400000,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0x40400000,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1458,9 +1495,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x12;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1474,8 +1511,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x13;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0,&local_34,
-               &local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0,
+               0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1486,24 +1524,24 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x14;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  iVar12 = stat_diminishing_returns_pct();
+  iVar4 = stat_diminishing_returns_pct(*(void **)(*(int *)(this + 0x160) + 0x8006d0));
   std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,iVar12);
-  u16string_assignCStr(L"resource1.dat");
+            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,iVar4);
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x15;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1517,8 +1555,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x16;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,
-               0x40400000,&local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0x40400000,&local_34,&local_24,
+               &local_44,0,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1529,9 +1568,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x17;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1545,8 +1584,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x18;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,0,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1558,22 +1598,22 @@ LAB_004353f8:
     operator_delete(local_6c[0]);
   }
   local_50 = local_50 + 0x14;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x19;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
   wostream_insertWide(local_35c,&DAT_006fd6fc);
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x1a;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1587,8 +1627,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x1b;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0x40400000,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0x40400000,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1599,9 +1640,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x1c;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1615,8 +1656,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x1d;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0,&local_34,
-               &local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0,
+               0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1627,25 +1669,25 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x1e;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  fVar15 = (float)stat_calcAttackDamage();
-  fVar15 = (float)math_round_to_tenth((float)fVar15);
+  fVar12 = stat_calcAttackDamage(*(void **)(*(int *)(this + 0x160) + 0x8006d0));
+  fVar12 = (float)math_round_to_tenth((float)fVar12);
   std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15);
-  u16string_assignCStr(L"resource1.dat");
+            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x1f;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1659,8 +1701,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x20;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,
-               0x40400000,&local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0x40400000,&local_34,&local_24,
+               &local_44,0,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1671,9 +1714,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x21;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1687,8 +1730,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x22;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,0,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1700,22 +1744,22 @@ LAB_004353f8:
     operator_delete(local_6c[0]);
   }
   local_50 = local_50 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x23;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
   wostream_insertWide(local_35c,L"ARMOR");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x24;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1729,8 +1773,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x25;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0x40400000,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0x40400000,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1741,9 +1786,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x26;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1757,8 +1802,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x27;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0,&local_34,
-               &local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0,
+               0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1769,25 +1815,25 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x28;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  fVar15 = (float)stat_calcArmor();
-  fVar15 = (float)math_round_to_tenth((float)fVar15);
+  fVar12 = stat_calcArmor(*(void **)(*(int *)(this + 0x160) + 0x8006d0));
+  fVar12 = (float)math_round_to_tenth((float)fVar12);
   std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15);
-  u16string_assignCStr(L"resource1.dat");
+            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x29;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1801,8 +1847,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x2a;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,
-               0x40400000,&local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0x40400000,&local_34,&local_24,
+               &local_44,0,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1813,9 +1860,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x2b;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1829,8 +1876,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x2c;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,0,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1842,22 +1890,22 @@ LAB_004353f8:
     operator_delete(local_6c[0]);
   }
   local_50 = local_50 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x2d;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
   wostream_insertWide(local_35c,L"RESI");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x2e;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1871,8 +1919,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x2f;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0x40400000,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0x40400000,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1883,9 +1932,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x30;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1899,8 +1948,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x31;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)local_54,(float)local_50,0x41200000,0,&local_34,
-               &local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)local_54,(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0,
+               0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1911,25 +1961,25 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_6c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x32;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_6c;
   if (7 < local_58) {
     ppppuVar5 = (undefined4 ****)local_6c[0];
   }
-  strstreambuf_init(ppppuVar5,local_5c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_5c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  fVar15 = (float)stat_calcSpirit();
-  fVar15 = (float)math_round_to_tenth((float)fVar15);
+  fVar12 = stat_calcSpirit(*(void **)(*(int *)(this + 0x160) + 0x8006d0));
+  fVar12 = (float)math_round_to_tenth((float)fVar12);
   std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15);
-  u16string_assignCStr(L"resource1.dat");
+            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x33;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1943,8 +1993,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x34;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,
-               0x40400000,&local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0x40400000,&local_34,&local_24,
+               &local_44,0,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1955,9 +2006,9 @@ LAB_004353f8:
   if (7 < local_58) {
     operator_delete(local_6c[0]);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x35;
-  uVar3 = u16_ostrstream_str_wrap(local_84);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_84);
   local_44 = 0;
   local_40 = 0;
   local_3c = 0;
@@ -1971,8 +2022,9 @@ LAB_004353f8:
   local_2c = 0x3f800000;
   local_28 = 0x3f800000;
   local_8._0_1_ = 0x36;
-  AdaptionWidget_draw_text_locked(local_6c,uVar3,0,0x40000000,(float)(local_54 + 0x96),(float)local_50,0x41200000,0,
-               &local_34,&local_24,&local_44,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_6c,(int)uVar15,0,0x40000000,
+               (float)(local_54 + 0x96),(float)local_50,0x41200000,0,&local_34,&local_24,&local_44,0
+               ,0xbf800000,1);
   if (7 < local_70) {
     operator_delete(local_84[0]);
   }
@@ -1984,796 +2036,916 @@ LAB_004353f8:
     operator_delete(local_6c[0]);
   }
   local_50 = local_50 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_4c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x37;
-  strstreambuf_tidy();
+  strstreambuf_tidy(local_354);
   ppppuVar5 = local_4c;
   if (7 < local_38) {
     ppppuVar5 = (undefined4 ****)local_4c[0];
   }
-  strstreambuf_init(ppppuVar5,local_3c,local_318);
+  strstreambuf_init(local_354,ppppuVar5,local_3c,local_318);
   local_8._0_1_ = 3;
   if (7 < local_38) {
-    iVar12 = local_38 + 1;
+    iVar4 = local_38 + 1;
     ppppuVar5 = (undefined4 ****)local_4c[0];
     identity_getter_thunk(&local_2b9);
-    std_wstring_operator_delete_wrapper(ppppuVar5,iVar12);
+    std_wstring_operator_delete_wrapper(ppppuVar5,iVar4);
   }
   local_38 = 7;
-  u16string_setEos(0);
+  u16string_setEos(local_4c,0);
   wostream_insertWide(local_35c,L"CRIT");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_84,L"resource1.dat");
   local_8._0_1_ = 0x38;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
   local_8._0_1_ = 0x39;
-  piVar6 = (int *)arrayElem_stride4(1);
-  local_2a8 = (int *)arrayElem_stride4(0);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = arrayElem_stride4(&local_54,1);
+  piVar6 = (int *)uVar15;
+  uVar15 = arrayElem_stride4(&local_54,0);
+  local_2a8 = (int *)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  ppvVar18 = local_84;
+  fVar14 = (float)*local_2a8;
+  ppvVar16 = local_84;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(ppvVar18,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9,uVar8,uVar7,
-               uVar24,uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(ppvVar18,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,ppvVar16,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_84);
+  u16string_assignCStr(local_6c,L"resource1.dat");
   local_8._0_1_ = 0x3a;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x3b;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
+  fVar14 = (float)*local_2a8;
   ppppuVar5 = local_6c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(ppppuVar5,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(ppppuVar5,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,ppppuVar5,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25
+               ,uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_6c);
+  u16string_assignCStr(local_244,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x3c;
-  strstreambuf_initWrap(local_244);
+  strstreambuf_initWrap(local_36c,local_244);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  GameController_get_field_0x8006d0(&DAT_006fd728);
-  fVar15 = (float)Creature_compute_scale_factor();
-  local_2ac = (float)fVar15;
-  fVar15 = (float)math_round_to_tenth(local_2ac * 100.0f);
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15)
-  ;
-  wostream_insertWide(pbVar10);
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_244);
+  puVar30 = &DAT_006fd728;
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  fVar12 = Creature_compute_scale_factor((void *)uVar15);
+  local_2ac = (float)fVar12;
+  fVar12 = (float)math_round_to_tenth(local_2ac * 100.0f,puVar30);
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                     ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  wostream_insertWide(pbVar8);
+  u16string_assignCStr(local_274,L"resource1.dat");
   local_8._0_1_ = 0x3d;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x3e;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_274;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_274;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9,uVar8,uVar7,
-               uVar24,uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_274);
+  u16string_assignCStr(local_184,L"resource1.dat");
   local_8._0_1_ = 0x3f;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x40;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3e99999a,0x3f19999a,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3e99999a,0x3f19999a,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_184;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_184;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,uVar9,uVar8,uVar7,uVar24,uVar25
-               ,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_184);
   *piVar6 = *piVar6 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_1b4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x41;
-  strstreambuf_initWrap(local_1b4);
+  strstreambuf_initWrap(local_36c,local_1b4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_1b4);
   wostream_insertWide(local_35c,L"TEMPO");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_154,L"resource1.dat");
   local_8._0_1_ = 0x42;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x43;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_154;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_154;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_154);
+  u16string_assignCStr(local_1cc,L"resource1.dat");
   local_8._0_1_ = 0x44;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x45;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_1cc;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_1cc;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,uVar9);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_1cc);
+  u16string_assignCStr(local_1e4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x46;
-  strstreambuf_initWrap(local_1e4);
+  strstreambuf_initWrap(local_36c,local_1e4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  GameController_get_field_0x8006d0(&DAT_006fd728);
-  fVar15 = (float)combat_getEffectiveHaste();
-  local_2ac = (float)fVar15;
-  fVar15 = (float)math_round_to_tenth(local_2ac * 100.0f);
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15)
-  ;
-  wostream_insertWide(pbVar10);
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_1e4);
+  puVar30 = &DAT_006fd728;
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  fVar12 = combat_getEffectiveHaste((void *)uVar15);
+  local_2ac = (float)fVar12;
+  fVar12 = (float)math_round_to_tenth(local_2ac * 100.0f);
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                     ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  wostream_insertWide(pbVar8,puVar30);
+  u16string_assignCStr(local_22c,L"resource1.dat");
   local_8._0_1_ = 0x47;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x48;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_22c;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_22c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_22c);
+  u16string_assignCStr(local_214,L"resource1.dat");
   local_8._0_1_ = 0x49;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x4a;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3e99999a,0x3f19999a,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3e99999a,0x3f19999a,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_214;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_214;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_214);
   *piVar6 = *piVar6 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_25c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x4b;
-  strstreambuf_initWrap(local_25c);
+  strstreambuf_initWrap(local_36c,local_25c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_25c);
   wostream_insertWide(local_35c,&DAT_006fd738);
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_28c,L"resource1.dat");
   local_8._0_1_ = 0x4c;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x4d;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_28c;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_28c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_28c);
+  u16string_assignCStr(local_2a4,L"resource1.dat");
   local_8._0_1_ = 0x4e;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x4f;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_2a4;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_2a4;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_2a4);
+  u16string_assignCStr(local_16c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x50;
-  strstreambuf_initWrap(local_16c);
+  strstreambuf_initWrap(local_36c,local_16c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  GameController_get_field_0x8006d0(&DAT_006fd728);
-  fVar15 = (float)Equipment_sum_slot_values();
-  local_2ac = (float)fVar15 * 10.0f;
-  iVar12 = GameController_get_field_0x8006d0();
-  fVar15 = (float)powf_f(0x40000000,(float)(*(int *)(iVar12 + 400) + -1) * 0.25f);
-  local_2b0 = (float)fVar15;
-  fVar15 = (float)math_round_to_tenth(local_2ac / local_2b0 + 100.0f);
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar15)
-  ;
-  wostream_insertWide(pbVar10);
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_16c);
+  puVar30 = &DAT_006fd728;
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  fVar12 = Equipment_sum_slot_values((void *)uVar15);
+  local_2ac = (float)fVar12 * 10.0f;
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  fVar12 = (float)powf_f(0x40000000,(float)(*(int *)((int)uVar15 + 400) + -1) * 0.25f,puVar30
+                                );
+  local_2b0 = (float)fVar12;
+  fVar12 = (float)math_round_to_tenth(local_2ac / local_2b0 + 100.0f);
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                     ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,(float)fVar12);
+  wostream_insertWide(pbVar8);
+  u16string_assignCStr(local_19c,L"resource1.dat");
   local_8._0_1_ = 0x51;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x52;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_19c;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_19c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_19c);
+  u16string_assignCStr(local_1fc,L"resource1.dat");
   local_8._0_1_ = 0x53;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x54;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3e99999a,0x3f19999a,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3e99999a,0x3f19999a,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_1fc;
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar17 = local_1fc;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,uVar9,uVar8,uVar7,uVar24,uVar25
-               ,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_1fc);
+  u16string_assignCStr(local_13c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x55;
-  strstreambuf_initWrap(local_13c);
+  strstreambuf_initWrap(local_36c,local_13c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  GameController_get_field_0x8006d0(&DAT_006fd740);
-  fVar15 = (float)Equipment_sum_slot_values();
-  fVar15 = (float)math_round_to_tenth((float)fVar15);
-  fVar16 = (float)fVar15;
-  pbVar4 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)
+  std_string_FreeMember(local_13c);
+  puVar30 = &DAT_006fd740;
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  fVar12 = Equipment_sum_slot_values((void *)uVar15);
+  fVar12 = (float)math_round_to_tenth((float)fVar12,puVar30);
+  fVar13 = (float)fVar12;
+  pbVar3 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)
            wostream_insertWide(local_35c,&DAT_006fd744);
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(pbVar4,fVar16);
-  wostream_insertWide(pbVar10);
-  u16string_assignCStr(L"resource1.dat");
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(pbVar3,fVar13);
+  wostream_insertWide(pbVar8);
+  u16string_assignCStr(local_10c,L"resource1.dat");
   local_8._0_1_ = 0x56;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x57;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 200);
-  puVar19 = local_10c;
+  fVar14 = (float)(*local_2a8 + 200);
+  puVar17 = local_10c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9,uVar8,uVar7,
-               uVar24,uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_10c);
+  u16string_assignCStr(local_124,L"resource1.dat");
   local_8._0_1_ = 0x58;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x59;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3e99999a,0x3f19999a,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3e99999a,0x3f19999a,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 200);
-  puVar19 = local_124;
+  fVar14 = (float)(*local_2a8 + 200);
+  puVar18 = local_124;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar18,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_124);
   *piVar6 = *piVar6 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_c4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x5a;
-  strstreambuf_initWrap(local_c4);
+  strstreambuf_initWrap(local_36c,local_c4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_c4);
   wostream_insertWide(local_35c,L"Weapon Rating");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_f4,L"resource1.dat");
   local_8._0_1_ = 0x5b;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
   local_8._0_1_ = 0x5c;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_f4;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_f4;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_f4);
+  u16string_assignCStr(local_dc,L"resource1.dat");
   local_8._0_1_ = 0x5d;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x5e;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_dc;
+  fVar14 = (float)*local_2a8;
+  puVar18 = local_dc;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar18,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8 = CONCAT31(local_8._1_3_,3);
-  std_string_FreeMember();
+  std_string_FreeMember(local_dc);
+  pvVar7 = *(void **)(this + 0x160);
   local_2ac = 0.0f;
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0x990) == '\x03') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0x99c));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0x9a0));
-    local_2b0 = (float)fVar15;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2ac = local_2b0 / (float)fVar15 + 0.0f;
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  if (*(char *)((int)uVar15 + 0x990) == '\x03') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0x99c);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0x9a0),uVar9);
+    local_2b0 = (float)extraout_ST0;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    local_2ac = local_2b0 / (float)extraout_ST0_00 + 0.0f;
   }
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0xaa8) == '\x03') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0xab4));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0xab8));
-    local_2b0 = (float)fVar15;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2b4 = (float)fVar15;
+  pvVar7 = *(void **)(this + 0x160);
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  if (*(char *)((int)uVar15 + 0xaa8) == '\x03') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0xab4);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0xab8),uVar9);
+    local_2b0 = (float)extraout_ST0_01;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    local_2b4 = (float)extraout_ST0_02;
     local_2ac = local_2b0 / local_2b4 + local_2ac;
   }
-  GameController_get_field_0x8006d0();
-  cVar2 = weapon_isSpecialRune();
-  if (cVar2 == '\0') {
+  uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+  cVar1 = weapon_isSpecialRune((void *)uVar15);
+  if (cVar1 == '\0') {
     local_2ac = local_2ac * 0.5f;
   }
-  setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar15 = setVec4(edxArg,local_ac,0x3f800000,0x3f800000,0x3f800000,0x3f800000);
   if (0.8f <= local_2ac) {
     if (1.1f <= local_2ac) {
       if (1.2f <= local_2ac) {
         if (1.5f <= local_2ac) {
           if (1.8f <= local_2ac) {
-            uVar3 = 0;
+            uVar2 = 0;
             goto LAB_00438527;
           }
-          uVar3 = 0x3f800000;
-          uVar8 = 0;
-          uVar7 = 0x3f000000;
+          uVar2 = 0x3f800000;
+          uVar27 = 0;
+          uVar25 = 0x3f000000;
         }
         else {
-          uVar3 = 0x3f800000;
-          uVar8 = 0x3e800000;
-          uVar7 = 0x3e800000;
+          uVar2 = 0x3f800000;
+          uVar27 = 0x3e800000;
+          uVar25 = 0x3e800000;
         }
       }
       else {
-        uVar3 = 0;
-        uVar8 = 0x3f800000;
-        uVar7 = 0;
+        uVar2 = 0;
+        uVar27 = 0x3f800000;
+        uVar25 = 0;
       }
     }
     else {
-      uVar3 = 0x3f800000;
+      uVar2 = 0x3f800000;
 LAB_00438527:
-      uVar8 = 0x3f800000;
-      uVar7 = 0x3f800000;
+      uVar27 = 0x3f800000;
+      uVar25 = 0x3f800000;
     }
   }
   else {
-    uVar3 = 0x3f333333;
-    uVar8 = 0x3f333333;
-    uVar7 = 0x3f333333;
+    uVar2 = 0x3f333333;
+    uVar27 = 0x3f333333;
+    uVar25 = 0x3f333333;
   }
-  ppVar11 = (pair<unsigned___int64,unsigned___int64> *)setVec4(uVar7,uVar8,uVar3,0x3f800000);
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,uVar25,uVar27,uVar2,0x3f800000);
   pair<unsigned___int64,unsigned___int64>::operator=<std::pair<unsigned___int64,unsigned___int64>,0>
-            (local_ac,ppVar11);
-  u16string_assignCStr(&PTR_006fccac);
+            (local_ac,(pair<unsigned___int64,unsigned___int64> *)uVar15);
+  u16string_assignCStr(local_dc,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x5f;
-  strstreambuf_initWrap(local_dc);
+  strstreambuf_initWrap(local_36c,local_dc);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  puVar27 = &DAT_006fd728;
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,
-                       (int)(local_2ac * 100.0f + 0.5f));
-  wostream_insertWide(pbVar10,puVar27);
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_dc);
+  puVar30 = &DAT_006fd728;
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                     ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,
+                      (int)(local_2ac * 100.0f + 0.5f));
+  wostream_insertWide(pbVar8,puVar30);
+  u16string_assignCStr(local_f4,L"resource1.dat");
   local_8._0_1_ = 0x60;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x61;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
+  fVar14 = (float)(*local_2a8 + 0x96);
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  puVar19 = local_f4;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9,uVar8,uVar7,
-               uVar24,uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  puVar17 = local_f4;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_f4);
+  u16string_assignCStr(local_c4,L"resource1.dat");
   local_8._0_1_ = 0x62;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar25 = 1;
-  uVar24 = 0xbf800000;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar28 = 1;
+  uVar26 = 0xbf800000;
   uVar23 = 0;
   local_8._0_1_ = 99;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  fVar16 = (float)*piVar6;
-  ppVar11 = local_ac;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
+  ppVar24 = local_ac;
   uVar22 = 0;
   uVar21 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_c4;
-  uVar20 = 0x40000000;
-  uVar9 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,ppVar11,uVar8,uVar7,uVar23,
-               uVar24,uVar25);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar9,uVar20,fVar17,fVar16,uVar21,uVar22,ppVar11,uVar8,uVar7,uVar23,
-               uVar24,uVar25);
-  std_string_FreeMember();
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar18 = local_c4;
+  uVar19 = 0x40000000;
+  uVar20 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar18,uVar2,uVar20,uVar19,fVar14,fVar13,uVar21,uVar22,ppVar24,uVar27,uVar25,
+               uVar23,uVar26,uVar28);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_c4);
   *piVar6 = *piVar6 + 0x10;
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(local_124,(short *)&PTR_006fccac);
   local_8._0_1_ = 100;
-  strstreambuf_initWrap(local_124);
+  strstreambuf_initWrap(local_36c,local_124);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_124);
   wostream_insertWide(local_35c,L"Armor Rating");
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(local_10c,L"resource1.dat");
   local_8._0_1_ = 0x65;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x66;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_10c;
+  fVar14 = (float)*local_2a8;
+  puVar17 = local_10c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_10c);
+  u16string_assignCStr(local_13c,L"resource1.dat");
   local_8._0_1_ = 0x67;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x68;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0;
   uVar22 = 0x41200000;
-  fVar17 = (float)*local_2a8;
-  puVar19 = local_13c;
+  fVar14 = (float)*local_2a8;
+  puVar18 = local_13c;
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar18,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8 = CONCAT31(local_8._1_3_,3);
-  std_string_FreeMember();
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0x878) == '\a') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0x884));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0x888));
-    local_2b4 = (float)fVar15;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2b0 = (float)fVar15;
+  std_string_FreeMember(local_13c);
+  pvVar7 = *(void **)(this + 0x160);
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  if (*(char *)((int)uVar15 + 0x878) == '\a') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0x884);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0x888),uVar9);
+    local_2b4 = (float)extraout_ST0_03;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    local_2b0 = (float)extraout_ST0_04;
     local_2b8 = local_2b4 / local_2b0 + 0.0f;
   }
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0x530) == '\x04') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0x53c));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0x540));
-    local_2b4 = (float)fVar15 * 2.0f;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2b0 = (float)fVar15;
+  pvVar7 = *(void **)(this + 0x160);
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  if (*(char *)((int)uVar15 + 0x530) == '\x04') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0x53c);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0x540),uVar9);
+    local_2b4 = (float)extraout_ST0_05 * 2.0f;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    local_2b0 = (float)extraout_ST0_06;
     local_2b8 = local_2b4 / local_2b0 + local_2b8;
   }
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0x760) == '\x05') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0x76c));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0x770));
-    local_2b4 = (float)fVar15;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2b0 = (float)fVar15;
+  pvVar7 = *(void **)(this + 0x160);
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  if (*(char *)((int)uVar15 + 0x760) == '\x05') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0x76c);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0x770),uVar9);
+    local_2b4 = (float)extraout_ST0_07;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    local_2b0 = (float)extraout_ST0_08;
     local_2b8 = local_2b4 / local_2b0 + local_2b8;
   }
-  iVar12 = GameController_get_field_0x8006d0();
-  if (*(char *)(iVar12 + 0x648) == '\x06') {
-    iVar12 = GameController_get_field_0x8006d0();
-    iVar12 = GameController_get_field_0x8006d0(*(undefined1 *)(iVar12 + 0x654));
-    fVar15 = (float)math_pow2Mul((float)(int)*(short *)(iVar12 + 0x658));
-    local_2b4 = (float)fVar15;
-    iVar12 = GameController_get_field_0x8006d0(0);
-    fVar15 = (float)math_pow2Mul((float)*(int *)(iVar12 + 400));
-    local_2b0 = (float)fVar15;
+  pvVar7 = *(void **)(this + 0x160);
+  uVar15 = GameController_get_field_0x8006d0(pvVar7);
+  uVar2 = (undefined4)((ulonglong)uVar15 >> 0x20);
+  if (*(char *)((int)uVar15 + 0x648) == '\x06') {
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    uVar9 = (uint)*(byte *)((int)uVar15 + 0x654);
+    uVar15 = GameController_get_field_0x8006d0(pvVar7);
+    math_pow2Mul((float)(int)*(short *)((int)uVar15 + 0x658),uVar9);
+    local_2b4 = (float)extraout_ST0_09;
+    iVar4 = 0;
+    uVar15 = GameController_get_field_0x8006d0(*(void **)(this + 0x160));
+    uVar15 = math_pow2Mul((float)*(int *)((int)uVar15 + 400),iVar4);
+    uVar2 = (undefined4)((ulonglong)uVar15 >> 0x20);
+    local_2b0 = (float)extraout_ST0_10;
     local_2b8 = local_2b4 / local_2b0 + local_2b8;
   }
   local_2b8 = local_2b8 / 5.0f;
   if (local_2b8 < 0.8f) {
-    uVar8 = 0x3f333333;
-    uVar7 = 0x3f333333;
-    uVar3 = 0x3f333333;
+    uVar20 = 0x3f333333;
+    uVar27 = 0x3f333333;
+    uVar25 = 0x3f333333;
     goto LAB_00438e0d;
   }
   if (1.1f <= local_2b8) {
     if (local_2b8 < 1.2f) {
-      uVar8 = 0;
-      uVar7 = 0x3f800000;
-      uVar3 = 0;
+      uVar20 = 0;
+      uVar27 = 0x3f800000;
+      uVar25 = 0;
       goto LAB_00438e0d;
     }
     if (local_2b8 < 1.5f) {
-      uVar8 = 0x3f800000;
-      uVar7 = 0x3e800000;
-      uVar3 = 0x3e800000;
+      uVar20 = 0x3f800000;
+      uVar27 = 0x3e800000;
+      uVar25 = 0x3e800000;
       goto LAB_00438e0d;
     }
     if (local_2b8 < 1.8f) {
-      uVar8 = 0x3f800000;
-      uVar7 = 0;
-      uVar3 = 0x3f000000;
+      uVar20 = 0x3f800000;
+      uVar27 = 0;
+      uVar25 = 0x3f000000;
       goto LAB_00438e0d;
     }
-    uVar8 = 0;
+    uVar20 = 0;
   }
   else {
-    uVar8 = 0x3f800000;
+    uVar20 = 0x3f800000;
   }
-  uVar7 = 0x3f800000;
-  uVar3 = 0x3f800000;
+  uVar27 = 0x3f800000;
+  uVar25 = 0x3f800000;
 LAB_00438e0d:
-  ppVar11 = (pair<unsigned___int64,unsigned___int64> *)setVec4(uVar3,uVar7,uVar8,0x3f800000);
+  uVar15 = setVec4(uVar2,&local_44,uVar25,uVar27,uVar20,0x3f800000);
   pair<unsigned___int64,unsigned___int64>::operator=<std::pair<unsigned___int64,unsigned___int64>,0>
-            (local_ac,ppVar11);
-  u16string_assignCStr(&PTR_006fccac);
+            (local_ac,(pair<unsigned___int64,unsigned___int64> *)uVar15);
+  u16string_assignCStr(local_dc,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x69;
-  strstreambuf_initWrap(local_dc);
+  strstreambuf_initWrap(local_36c,local_dc);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  puVar27 = &DAT_006fd728;
-  pbVar10 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,
-                       (int)(local_2b8 * 100.0f + 0.5f));
-  wostream_insertWide(pbVar10,puVar27);
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_dc);
+  puVar30 = &DAT_006fd728;
+  pbVar8 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                     ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_35c,
+                      (int)(local_2b8 * 100.0f + 0.5f));
+  wostream_insertWide(pbVar8,puVar30);
+  u16string_assignCStr(local_f4,L"resource1.dat");
   local_8._0_1_ = 0x6a;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar26 = 1;
-  uVar25 = 0xbf800000;
-  uVar24 = 0;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar29 = 1;
+  uVar28 = 0xbf800000;
+  uVar26 = 0;
   local_8._0_1_ = 0x6b;
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0x3f800000);
-  uVar9 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  fVar16 = (float)*piVar6;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0x3f800000);
+  uVar27 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_34,0x3f800000,0x3f800000,0x3f800000,
+                        0x3f800000);
+  uVar20 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
   uVar23 = 0x40400000;
   uVar22 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
+  fVar14 = (float)(*local_2a8 + 0x96);
   uVar21 = 0x40000000;
-  uVar20 = 0;
-  puVar19 = local_f4;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0x40400000,uVar9,uVar8,uVar7,
-               uVar24,uVar25,uVar26);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar20,uVar21,fVar17,fVar16,uVar22,uVar23,uVar9,uVar8,uVar7,uVar24,
-               uVar25,uVar26);
-  std_string_FreeMember();
+  uVar19 = 0;
+  puVar17 = local_f4;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar17,uVar2,uVar19,uVar21,fVar14,fVar13,uVar22,uVar23,uVar20,uVar27,uVar25,
+               uVar26,uVar28,uVar29);
+  std_string_FreeMember(local_9c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_f4);
+  u16string_assignCStr(local_c4,L"resource1.dat");
   local_8._0_1_ = 0x6c;
-  uVar3 = u16_ostrstream_str_wrap(local_9c);
-  uVar25 = 1;
-  uVar24 = 0xbf800000;
+  uVar15 = u16_ostrstream_str_wrap(local_36c,local_9c);
+  uVar2 = (undefined4)uVar15;
+  uVar28 = 1;
+  uVar26 = 0xbf800000;
   uVar23 = 0;
   local_8 = CONCAT31(local_8._1_3_,0x6d);
-  uVar7 = setVec4(0,0,0,0);
-  uVar8 = setVec4(0,0,0,0);
-  fVar16 = (float)*piVar6;
-  ppVar11 = local_ac;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_44,0,0,0,0);
+  uVar25 = (undefined4)uVar15;
+  uVar15 = setVec4((int)((ulonglong)uVar15 >> 0x20),&local_24,0,0,0,0);
+  uVar27 = (undefined4)uVar15;
+  fVar13 = (float)*piVar6;
+  ppVar24 = local_ac;
   uVar22 = 0;
   uVar21 = 0x41200000;
-  fVar17 = (float)(*local_2a8 + 0x96);
-  puVar19 = local_c4;
-  uVar20 = 0x40000000;
-  uVar9 = 0;
-  getField_0x34(puVar19,uVar3,0,0x40000000,fVar17,fVar16,0x41200000,0,ppVar11,uVar8,uVar7,uVar23,
-               uVar24,uVar25);
-  AdaptionWidget_draw_text_locked(puVar19,uVar3,uVar9,uVar20,fVar17,fVar16,uVar21,uVar22,ppVar11,uVar8,uVar7,uVar23,
-               uVar24,uVar25);
-  std_string_FreeMember();
-  std_string_FreeMember();
-  ctor_18();
+  fVar14 = (float)(*local_2a8 + 0x96);
+  puVar18 = local_c4;
+  uVar19 = 0x40000000;
+  uVar20 = 0;
+  pvVar7 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar7,puVar18,uVar2,uVar20,uVar19,fVar14,fVar13,uVar21,uVar22,ppVar24,uVar27,uVar25,
+               uVar23,uVar26,uVar28);
+  std_string_FreeMember(local_9c);
+  std_string_FreeMember(local_c4);
+  ctor_18((basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)local_36c);
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar15 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return uVar15;
 }
 
 
@@ -2785,10 +2957,9 @@ LAB_00438e0d:
  */
 /* Global::stat_calcArmor @ 0043cff0 */
 
-float stat_calcArmor(void)
+float __thiscall stat_calcArmor(void *this)
 
 {
-  int self;
   float fVar1;
   double dVar2;
   double dVar3;
@@ -2797,33 +2968,33 @@ float stat_calcArmor(void)
   undefined4 damage;
   
   dVar2 = libm_sse2_pow_precise
-                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)(self + 400) - 1.0) * 0.05 + 1.0))
-                                 * 3.0));
-  dVar3 = libm_sse2_pow_precise(2.0,(double)((float)*(byte *)(self + 0x1a8) * 0.25));
+                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)((int)this + 400) - 1.0) * 0.05 +
+                                               1.0)) * 3.0));
+  dVar3 = libm_sse2_pow_precise(2.0,(double)((float)*(byte *)((int)this + 0x1a8) * 0.25));
   weaponBase = (float)dVar3 * (float)dVar2;
-  damage = *(float *)(self + 0x184) * weaponBase;
-  if (*(char *)(self + 0x60) == '\0') {
+  damage = *(float *)((int)this + 0x184) * weaponBase;
+  if (*(char *)((int)this + 0x60) == '\0') {
     dVar3 = libm_sse2_pow_precise(2.0,1.0);
-    damage = (float)dVar3 * (float)dVar2 * *(float *)(self + 0x184);
+    damage = (float)dVar3 * (float)dVar2 * *(float *)((int)this + 0x184);
   }
-  if ((*(byte *)(self + 0x7e) & 0x20) != 0) {
+  if ((*(byte *)((int)this + 0x7e) & 0x20) != 0) {
     damage = damage + weaponBase;
   }
-  if (*(char *)(self + 0x530) == '\x04') {
-    fVar1 = (float)item_computeBlockValue();
+  if (*(char *)((int)this + 0x530) == '\x04') {
+    fVar1 = item_computeBlockValue((void *)((int)this + 0x530));
     damage = (float)fVar1 + damage;
   }
-  if (*(char *)(self + 0x648) == '\x06') {
-    fVar1 = (float)item_computeBlockValue();
+  if (*(char *)((int)this + 0x648) == '\x06') {
+    fVar1 = item_computeBlockValue((void *)((int)this + 0x648));
     damage = (float)fVar1 + damage;
   }
-  if (*(char *)(self + 0x760) == '\x05') {
-    fVar1 = (float)item_computeBlockValue();
+  if (*(char *)((int)this + 0x760) == '\x05') {
+    fVar1 = item_computeBlockValue((void *)((int)this + 0x760));
     damage = (float)fVar1 + damage;
   }
   totalDamage = damage;
-  if (*(char *)(self + 0x878) == '\a') {
-    fVar1 = (float)item_computeBlockValue();
+  if (*(char *)((int)this + 0x878) == '\a') {
+    fVar1 = item_computeBlockValue((void *)((int)this + 0x878));
     totalDamage = (float)fVar1 + damage;
   }
   return (float)totalDamage;
@@ -2838,19 +3009,18 @@ float stat_calcArmor(void)
  */
 /* Global::Creature_compute_scale_factor @ 0043e9e0 */
 
-float Creature_compute_scale_factor(void)
+float __thiscall Creature_compute_scale_factor(void *this)
 
 {
   undefined4 *puVar1;
-  int in_ECX;
   float fVar2;
   
-  puVar1 = (undefined4 *)**(undefined4 **)(in_ECX + 0x1178);
+  puVar1 = (undefined4 *)**(undefined4 **)((int)this + 0x1178);
   do {
-    if (puVar1 == *(undefined4 **)(in_ECX + 0x1178)) {
+    if (puVar1 == *(undefined4 **)((int)this + 0x1178)) {
 LAB_0043e9ff:
-      fVar2 = (float)stat_calcManaRegen();
-      return (float)((float)fVar2 + *(float *)(in_ECX + 0x1190) * 0.15f);
+      fVar2 = stat_calcManaRegen(this);
+      return (float)((float)fVar2 + *(float *)((int)this + 0x1190) * 0.15f);
     }
     if (*(char *)(puVar1 + 2) == '\v') {
       if (puVar1 != (undefined4 *)0xfffffff8) {
@@ -2871,10 +3041,9 @@ LAB_0043e9ff:
  */
 /* Global::stat_calcManaRegen @ 0043ea40 */
 
-float stat_calcManaRegen(void)
+float __thiscall stat_calcManaRegen(void *this)
 
 {
-  int self;
   float fVar1;
   double dVar2;
   double dVar3;
@@ -2883,46 +3052,46 @@ float stat_calcManaRegen(void)
   undefined4 value;
   
   dVar2 = libm_sse2_pow_precise
-                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)(self + 400) - 1.0) * 0.05 + 1.0))
-                                 * 3.0));
+                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)((int)this + 400) - 1.0) * 0.05 +
+                                               1.0)) * 3.0));
   dVar3 = libm_sse2_pow_precise(2.0,0.0);
   dVar4 = libm_sse2_pow_precise(2.0,3.0);
   value = (((float)dVar2 * (float)dVar3) / (float)dVar4) * 0.1;
-  if (*(char *)(self + 0x990) == '\x03') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x990) == '\x03') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x990));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0xaa8) == '\x03') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0xaa8) == '\x03') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0xaa8));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x530) == '\x04') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x530) == '\x04') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x530));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x648) == '\x06') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x648) == '\x06') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x648));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x760) == '\x05') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x760) == '\x05') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x760));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x878) == '\a') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x878) == '\a') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x878));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x418) == '\b') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0x418) == '\b') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0x418));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0xbc0) == '\t') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0xbc0) == '\t') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0xbc0));
     value = (float)fVar1 + value;
   }
   result = value;
-  if (*(char *)(self + 0xcd8) == '\t') {
-    fVar1 = (float)item_computeStat_regen();
+  if (*(char *)((int)this + 0xcd8) == '\t') {
+    fVar1 = item_computeStat_regen((void *)((int)this + 0xcd8));
     result = (float)fVar1 + value;
   }
   return (float)result;
@@ -2937,50 +3106,49 @@ float stat_calcManaRegen(void)
  */
 /* Global::Equipment_sum_slot_values @ 00446150 */
 
-float Equipment_sum_slot_values(void)
+float __thiscall Equipment_sum_slot_values(void *this)
 
 {
-  int in_ECX;
   float fVar1;
   undefined4 local_c;
   undefined4 local_8;
   
   local_8 = 0.0f;
-  if (*(char *)(in_ECX + 0x990) == '\x03') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x990) == '\x03') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x990));
     local_8 = (float)fVar1 + 0.0f;
   }
-  if (*(char *)(in_ECX + 0xaa8) == '\x03') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0xaa8) == '\x03') {
+    fVar1 = Item_compute_value((void *)((int)this + 0xaa8));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0x530) == '\x04') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x530) == '\x04') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x530));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0x648) == '\x06') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x648) == '\x06') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x648));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0x760) == '\x05') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x760) == '\x05') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x760));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0x878) == '\a') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x878) == '\a') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x878));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0x418) == '\b') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0x418) == '\b') {
+    fVar1 = Item_compute_value((void *)((int)this + 0x418));
     local_8 = (float)fVar1 + local_8;
   }
-  if (*(char *)(in_ECX + 0xbc0) == '\t') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0xbc0) == '\t') {
+    fVar1 = Item_compute_value((void *)((int)this + 0xbc0));
     local_8 = (float)fVar1 + local_8;
   }
   local_c = local_8;
-  if (*(char *)(in_ECX + 0xcd8) == '\t') {
-    fVar1 = (float)Item_compute_value();
+  if (*(char *)((int)this + 0xcd8) == '\t') {
+    fVar1 = Item_compute_value((void *)((int)this + 0xcd8));
     local_c = (float)fVar1 + local_8;
   }
   return (float)local_c;
@@ -2995,10 +3163,9 @@ float Equipment_sum_slot_values(void)
  */
 /* Global::stat_calcSpirit @ 004467a0 */
 
-float stat_calcSpirit(void)
+float __thiscall stat_calcSpirit(void *this)
 
 {
-  int self;
   float fVar1;
   double dVar2;
   double dVar3;
@@ -3007,33 +3174,33 @@ float stat_calcSpirit(void)
   undefined4 value;
   
   dVar2 = libm_sse2_pow_precise
-                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)(self + 400) - 1.0) * 0.05 + 1.0))
-                                 * 3.0));
-  dVar3 = libm_sse2_pow_precise(2.0,(double)((float)*(byte *)(self + 0x1a8) * 0.25));
+                    (2.0,(double)((1.0 - 1.0 / (((float)*(int *)((int)this + 400) - 1.0) * 0.05 +
+                                               1.0)) * 3.0));
+  dVar3 = libm_sse2_pow_precise(2.0,(double)((float)*(byte *)((int)this + 0x1a8) * 0.25));
   base = (float)dVar3 * (float)dVar2;
-  value = *(float *)(self + 0x188) * base;
-  if (*(char *)(self + 0x60) == '\0') {
+  value = *(float *)((int)this + 0x188) * base;
+  if (*(char *)((int)this + 0x60) == '\0') {
     dVar3 = libm_sse2_pow_precise(2.0,1.0);
-    value = (float)dVar3 * (float)dVar2 * *(float *)(self + 0x188);
+    value = (float)dVar3 * (float)dVar2 * *(float *)((int)this + 0x188);
   }
-  if ((*(byte *)(self + 0x7e) & 0x20) != 0) {
+  if ((*(byte *)((int)this + 0x7e) & 0x20) != 0) {
     value = value + base;
   }
-  if (*(char *)(self + 0x530) == '\x04') {
-    fVar1 = (float)item_computeStat_variant2();
+  if (*(char *)((int)this + 0x530) == '\x04') {
+    fVar1 = item_computeStat_variant2((void *)((int)this + 0x530));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x648) == '\x06') {
-    fVar1 = (float)item_computeStat_variant2();
+  if (*(char *)((int)this + 0x648) == '\x06') {
+    fVar1 = item_computeStat_variant2((void *)((int)this + 0x648));
     value = (float)fVar1 + value;
   }
-  if (*(char *)(self + 0x760) == '\x05') {
-    fVar1 = (float)item_computeStat_variant2();
+  if (*(char *)((int)this + 0x760) == '\x05') {
+    fVar1 = item_computeStat_variant2((void *)((int)this + 0x760));
     value = (float)fVar1 + value;
   }
   totalValue = value;
-  if (*(char *)(self + 0x878) == '\a') {
-    fVar1 = (float)item_computeStat_variant2();
+  if (*(char *)((int)this + 0x878) == '\a') {
+    fVar1 = item_computeStat_variant2((void *)((int)this + 0x878));
     totalValue = (float)fVar1 + value;
   }
   return (float)totalValue;
@@ -3047,32 +3214,58 @@ float stat_calcSpirit(void)
  * GameController_getHoveredTilePtr + GameController_item_icon_id + drawBillboardModelRotated for the item; price calc FUN_004c76e0 (GameController); strings 'Identification'/'Identify'/'COST:'/'Goodbye!' via AdaptionWidget (62b510). Merchant/identify shop render, not a stringbuf ctor.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-void cube::Interface::drawMerchantDialog(void)
+void __thiscall
+cube::Interface::drawMerchantDialog
+          (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this)
 
 {
-  float fVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  char cVar5;
-  int iVar6;
-  int iVar7;
+  int iVar1;
+  void *pvVar2;
+  void *this_00;
+  char cVar3;
+  float *__return_storage_ptr__;
+  char *pcVar4;
+  undefined8 *puVar5;
+  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar6;
+  undefined4 *puVar7;
   undefined8 *puVar8;
-  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar9;
-  undefined4 *puVar10;
-  undefined4 *in_ECX;
-  undefined8 *puVar11;
-  float fVar12;
-  float fVar13;
-  undefined4 uVar14;
-  undefined4 *puVar15;
+  int iVar9;
+  int extraout_EDX;
+  int extraout_EDX_00;
+  int extraout_EDX_01;
+  int extraout_EDX_02;
+  int extraout_EDX_03;
+  int extraout_EDX_04;
+  int iVar10;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float extraout_ST0_03;
+  float extraout_ST0_04;
+  float extraout_ST0_05;
+  float extraout_ST0_06;
+  float extraout_ST0_07;
+  float extraout_ST0_08;
+  float extraout_ST0_09;
+  float extraout_ST0_10;
+  float extraout_ST0_11;
+  float extraout_ST0_12;
+  float extraout_ST0_13;
+  float *__return_storage_ptr___00;
+  undefined8 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 *puVar14;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *pbVar15;
   undefined4 *puVar16;
-  undefined4 uVar17;
-  undefined4 uVar18;
+  float *pfVar17;
+  float fVar18;
   undefined4 uVar19;
   undefined4 uVar20;
-  undefined4 uVar21;
-  undefined *puVar22;
+  float fVar21;
+  undefined4 uVar22;
+  undefined *puVar23;
   int iStack_33c;
   undefined **local_338 [4];
   undefined *local_328 [2];
@@ -3081,10 +3274,10 @@ void cube::Interface::drawMerchantDialog(void)
   undefined4 local_2e8;
   uint local_2e4;
   basic_ios<wchar_t,std::char_traits<wchar_t>_> local_2d0 [72];
-  float local_288;
-  int local_284;
+  float *local_288;
+  char *local_284;
   float local_280;
-  undefined4 *local_27c;
+  basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *local_27c;
   float *local_278;
   void *local_274 [5];
   uint local_260;
@@ -3094,8 +3287,7 @@ void cube::Interface::drawMerchantDialog(void)
   float local_250;
   undefined4 local_24c;
   undefined4 uStack_248;
-  undefined4 local_244;
-  undefined4 uStack_240;
+  float local_244 [2];
   void *local_23c [4];
   undefined4 local_22c;
   uint local_228;
@@ -3110,16 +3302,15 @@ void cube::Interface::drawMerchantDialog(void)
   undefined4 local_200;
   undefined4 local_1fc;
   undefined4 local_1f8;
-  undefined4 uStack_1f4;
-  undefined4 local_1f0;
+  float afStack_1f4 [2];
   undefined4 local_1ec;
   undefined4 local_1e4;
   undefined4 local_1e0;
-  undefined4 local_1dc;
+  uint local_1dc;
   uint local_1d8;
   undefined8 local_1d4 [32];
   undefined8 local_d4 [24];
-  uint local_14;
+  float *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -3127,73 +3318,80 @@ void cube::Interface::drawMerchantDialog(void)
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e30dc;
   local_10 = ExceptionList;
-  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  __return_storage_ptr__ = (float *)(DAT_0076aa78 ^ (uint)&stack0xfffffffc);
   ExceptionList = &local_10;
   local_278 = (float *)0x0;
-  local_27c = in_ECX;
-  iVar6 = GameController_getHoveredTilePtr(local_14);
-  local_284 = iVar6;
-  if (iVar6 != 0) {
-    iVar7 = *(int *)((int)in_ECX + 0x148);
-    iVar2 = *(int *)(*(int *)(iVar7 + 0x38) + 0x170);
-    iVar3 = *(int *)(*(int *)(iVar7 + 0x38) + 0x19c);
-    fVar13 = *(float *)(iVar3 + 4 + iVar2 * 8);
-    fVar1 = *(float *)(iVar3 + iVar2 * 8);
-    local_280 = 1.0f / (*(float *)(iVar7 + 0x54) * fVar1 + *(float *)(iVar7 + 100) * fVar13 +
-                      *(float *)(iVar7 + 0x84));
-    local_250 = (*(float *)(iVar7 + 0x48) * fVar1 + *(float *)(iVar7 + 0x58) * fVar13 +
-                *(float *)(iVar7 + 0x78)) * local_280;
-    local_280 = (*(float *)(iVar7 + 0x4c) * fVar1 + *(float *)(iVar7 + 0x5c) * fVar13 +
-                *(float *)(iVar7 + 0x7c)) * local_280;
-    iVar7 = GameController_item_icon_id(iVar6);
-    if (iVar7 != 0) {
-      piVar4 = *(int **)(*(int *)((int)in_ECX + 0x16c) + 0x134);
-      (**(code **)(*piVar4 + 0xe4))(piVar4,7,1);
+  local_27c = this;
+  local_14 = __return_storage_ptr__;
+  pcVar4 = GameController_getHoveredTilePtr(this);
+  local_284 = pcVar4;
+  if (pcVar4 != (char *)0x0) {
+    iVar9 = *(int *)(this + 0x148);
+    iVar10 = *(int *)(*(int *)(iVar9 + 0x38) + 0x170);
+    iVar1 = *(int *)(*(int *)(iVar9 + 0x38) + 0x19c);
+    fVar18 = *(float *)(iVar1 + 4 + iVar10 * 8);
+    fVar21 = *(float *)(iVar1 + iVar10 * 8);
+    local_280 = 1.0f / (*(float *)(iVar9 + 0x54) * fVar21 + *(float *)(iVar9 + 100) * fVar18 +
+                      *(float *)(iVar9 + 0x84));
+    local_250 = (*(float *)(iVar9 + 0x48) * fVar21 + *(float *)(iVar9 + 0x58) * fVar18 +
+                *(float *)(iVar9 + 0x78)) * local_280;
+    local_280 = (*(float *)(iVar9 + 0x4c) * fVar21 + *(float *)(iVar9 + 0x5c) * fVar18 +
+                *(float *)(iVar9 + 0x7c)) * local_280;
+    uVar11 = GameController_item_icon_id((void *)(*(int *)(this + 0x16c) + 0x300),pcVar4);
+    if ((int)uVar11 != 0) {
+      (**(code **)(**(int **)(*(int *)(this + 0x16c) + 0x134) + 0xe4))
+                (*(int **)(*(int *)(this + 0x16c) + 0x134),7,1);
       local_24c = 0;
       uStack_248 = 0;
-      local_244 = 0;
-      uStack_240 = 0;
+      local_244[0] = 0.0f;
+      local_244[1] = 0.0f;
       local_1f8 = 0;
-      uStack_1f4 = 0;
-      local_1f0 = 0;
-      puVar8 = local_d4;
-      puVar11 = local_1d4;
-      iVar6 = 0x10;
+      afStack_1f4[0] = 0.0f;
+      afStack_1f4[1] = 0.0f;
+      puVar5 = local_d4;
+      puVar8 = local_1d4;
+      iVar9 = 0x10;
       do {
-        *puVar11 = 0;
         *puVar8 = 0;
-        puVar11[1] = 0;
-        *(undefined4 *)(puVar8 + 1) = 0;
-        puVar11 = puVar11 + 2;
-        puVar8 = (undefined8 *)((int)puVar8 + 0xc);
-        iVar6 = iVar6 + -1;
-      } while (iVar6 != 0);
-      render_bindNodeTransformA();
-      render_uploadBoneMatrices(local_1d4,local_d4);
+        *puVar5 = 0;
+        puVar8[1] = 0;
+        *(undefined4 *)(puVar5 + 1) = 0;
+        puVar8 = puVar8 + 2;
+        puVar5 = (undefined8 *)((int)puVar5 + 0xc);
+        iVar9 = iVar9 + -1;
+      } while (iVar9 != 0);
+      render_bindNodeTransformA(*(void **)(*(int *)(this + 0x16c) + 0x800580));
+      render_uploadBoneMatrices(*(void **)(*(int *)(this + 0x16c) + 0x800580),local_1d4,(int)local_d4);
       local_1fc = 0x3f800000;
       local_1f8 = 0x3f800000;
-      uStack_1f4 = 0x3f800000;
-      local_1f0 = 0x3f800000;
-      render_setUniform30(&local_1fc);
-      local_288 = (float)(*(int *)((int)in_ECX + 0x16c) + 0x800a1c);
-      iVar6 = AdaptionWidget_getContentSize(&local_244);
-      local_278 = (float *)AdaptionWidget_getContentSize(&uStack_1f4);
-      uVar20 = 0;
-      uVar17 = 0x3d75c28f;
-      iVar7 = local_284;
-      fVar12 = (float)Widget_measure(local_288,0x3d75c28f,local_284,0);
-      fVar13 = (float)fVar12 * 0.5f + *(float *)(iVar6 + 4) + local_280;
-      iVar6 = (int)local_288;
-      local_288 = (float)fVar12;
-      fVar12 = (float)Widget_measureGuarded(fVar13);
-      local_280 = (float)fVar12;
-      drawBillboardModelRotated(local_280 * 0.5f + local_250 + *local_278,fVar13,iVar6,uVar17,iVar7,uVar20);
-      in_ECX = local_27c;
-      iVar6 = local_284;
+      afStack_1f4[0] = 1.0f;
+      afStack_1f4[1] = 1.0f;
+      render_setUniform30(*(void **)(*(int *)(this + 0x16c) + 0x800580),&local_1fc);
+      local_288 = (float *)(*(int *)(this + 0x16c) + 0x800a1c);
+      iVar9 = AdaptionWidget_getContentSize(*(void **)(*(int *)(this + 0x170) + 0x40),local_244);
+      pbVar15 = local_27c;
+      pvVar2 = *(void **)(*(int *)(local_27c + 0x170) + 0x40);
+      local_278 = (float *)AdaptionWidget_getContentSize(pvVar2,afStack_1f4);
+      this_00 = *(void **)(*(int *)(pbVar15 + 0x170) + 0x40);
+      fVar21 = 0.0f;
+      fVar18 = 0.06f;
+      pcVar4 = local_284;
+      Widget_measure(pvVar2,local_288);
+      __return_storage_ptr___00 =
+           (float *)((float)extraout_ST0 * 0.5f + *(float *)(iVar9 + 4) + local_280);
+      pfVar17 = local_288;
+      local_288 = (float *)(float)extraout_ST0;
+      Widget_measureGuarded(this_00,__return_storage_ptr___00);
+      this = local_27c;
+      local_280 = (float)extraout_ST0_00;
+      drawBillboardModelRotated(*(void **)(local_27c + 0x16c),local_280 * 0.5f + local_250 + *local_278,
+                   (float)__return_storage_ptr___00,(float *)pfVar17,fVar18,pcVar4,fVar21);
+      pcVar4 = local_284;
     }
-    piVar4 = *(int **)(*(int *)((int)in_ECX + 0x16c) + 0x134);
-    (**(code **)(*piVar4 + 0xe4))(piVar4,7,0);
-    ctor_0(iVar6,0xf,0xb4,0x3f800000,300,1,0,0);
+    (**(code **)(**(int **)(*(int *)(this + 0x16c) + 0x134) + 0xe4))
+              (*(int **)(*(int *)(this + 0x16c) + 0x134),7,0);
+    ctor_0(*(basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> **)
+            (this + 0x16c),pcVar4,0xf,0xb4,0x3f800000,300,1,0,0);
   }
   local_338[0] = &PTR_006fcd00;
   local_328[0] = &DAT_006fcd08;
@@ -3220,24 +3418,24 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec._2_2_ << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 4;
-  uVar17 = u16_ostrstream_str_wrap(local_224);
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_224);
   local_8._0_1_ = 5;
   local_1fc = 0;
   local_1f8 = 0;
-  uStack_1f4 = 0;
-  local_1f0 = 0;
+  afStack_1f4[0] = 0.0f;
+  afStack_1f4[1] = 0.0f;
   local_24c = 0;
   uStack_248 = 0;
-  local_244 = 0;
-  uStack_240 = 0x3f800000;
+  local_244[0] = 0.0f;
+  local_244[1] = 1.0f;
   local_25c = 0x3f800000;
   local_258 = 0x3f800000;
   local_254 = 1.0f;
   local_250 = 1.0f;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x41700000,0x41c80000,0x41400000,0x40400000,&local_25c,
-               &local_24c,&local_1fc,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x41700000,
+               0x41c80000,0x41400000,0x40400000,&local_25c,&local_24c,&local_1fc,0,0xbf800000,1);
   if (7 < local_210) {
     operator_delete(local_224[0]);
   }
@@ -3251,24 +3449,24 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 6;
-  uVar17 = u16_ostrstream_str_wrap(local_224);
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_224);
   local_1fc = 0;
   local_1f8 = 0;
-  uStack_1f4 = 0;
-  local_1f0 = 0;
+  afStack_1f4[0] = 0.0f;
+  afStack_1f4[1] = 0.0f;
   local_24c = 0;
   uStack_248 = 0;
-  local_244 = 0;
-  uStack_240 = 0;
+  local_244[0] = 0.0f;
+  local_244[1] = 0.0f;
   local_25c = 0x3f800000;
   local_258 = 0x3f800000;
   local_254 = 1.0f;
   local_250 = 1.0f;
   local_8._0_1_ = 7;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x41700000,0x41c80000,0x41400000,0,&local_25c,&local_24c,
-               &local_1fc,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x41700000,
+               0x41c80000,0x41400000,0,&local_25c,&local_24c,&local_1fc,0,0xbf800000,1);
   if (7 < local_210) {
     operator_delete(local_224[0]);
   }
@@ -3282,7 +3480,7 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(&local_1ec,&PTR_006fccac,0);
   local_8._0_1_ = 8;
   if ((local_2e4 & 1) != 0) {
     operator_delete((void *)*local_314);
@@ -3294,12 +3492,12 @@ void cube::Interface::drawMerchantDialog(void)
             ((basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)local_320,(wchar_t *)0x0,
              (wchar_t *)0x0);
   local_2e4 = local_2e4 & 0xfffffffe;
-  puVar10 = &local_1ec;
+  puVar7 = &local_1ec;
   if (7 < local_1d8) {
-    puVar10 = local_1ec;
+    puVar7 = local_1ec;
   }
   local_2e8 = 0;
-  strstreambuf_init(puVar10,local_1dc,local_2e4);
+  strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
   local_8._0_1_ = 3;
   if (7 < local_1d8) {
     operator_delete(local_1ec);
@@ -3308,37 +3506,38 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 9;
-  uVar17 = u16_ostrstream_str_wrap(local_224);
-  uVar21 = 1;
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_224);
+  uVar22 = 1;
   local_1fc = 0;
-  uVar19 = 0xbf800000;
-  uVar18 = 1;
+  uVar20 = 0xbf800000;
+  uVar19 = 1;
   local_1f8 = 0;
-  uStack_1f4 = 0;
-  local_1f0 = 0;
+  afStack_1f4[0] = 0.0f;
+  afStack_1f4[1] = 0.0f;
   local_24c = 0;
   uStack_248 = 0;
-  local_244 = 0;
-  uStack_240 = 0x3f800000;
+  local_244[0] = 0.0f;
+  local_244[1] = 1.0f;
   local_25c = 0x3f800000;
   local_258 = 0x3f800000;
   local_254 = 1.0f;
   local_250 = 1.0f;
-  puVar10 = &local_1fc;
+  pvVar2 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar7 = &local_1fc;
   puVar16 = &local_24c;
-  puVar15 = &local_25c;
-  uVar14 = 0x40400000;
+  puVar14 = &local_25c;
+  uVar13 = 0x40400000;
   local_8._0_1_ = 10;
-  uVar20 = 0x41400000;
-  fVar12 = (float)security_cookie_guard_a(0x41400000,0x40400000,puVar15,puVar16,puVar10,1,0xbf800000,1);
-  local_278 = (float *)(float)fVar12;
-  fVar13 = (float)local_278 - 20.0f;
-  fVar12 = (float)security_cookie_guard_b(fVar13);
-  local_278 = (float *)(float)fVar12;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,(float)local_278 / 3.0f,fVar13,uVar20,uVar14,puVar15,puVar16,
-               puVar10,uVar18,uVar19,uVar21);
+  uVar12 = 0x41400000;
+  lib_fn_627ce0((float *)0x41400000);
+  local_278 = (float *)(float)extraout_ST0_01;
+  fVar18 = (float)local_278 - 20.0f;
+  lib_fn_627d50((float *)this,extraout_EDX,fVar18);
+  local_278 = (float *)(float)extraout_ST0_02;
+  AdaptionWidget_draw_text_locked(pvVar2,&local_1ec,(int)uVar11,0,0,(float)local_278 / 3.0f,fVar18,uVar12,uVar13,puVar14
+               ,puVar16,puVar7,uVar19,uVar20,uVar22);
   if (7 < local_210) {
     operator_delete(local_224[0]);
   }
@@ -3349,38 +3548,40 @@ void cube::Interface::drawMerchantDialog(void)
   if (7 < local_1d8) {
     operator_delete(local_1ec);
   }
-  if (local_284 == 0) {
+  if (local_284 == (char *)0x0) {
     local_1fc = 0x3f333333;
     local_1f8 = 0x3f333333;
-    uStack_1f4 = 0x3f333333;
-    local_1f0 = 0x3f800000;
-    local_27c = &local_1fc;
+    afStack_1f4[0] = 0.7f;
+    afStack_1f4[1] = 1.0f;
+    local_27c = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)
+                &local_1fc;
   }
   else {
-    cVar5 = GameController_isNearTargetTile();
+    cVar3 = GameController_isNearTargetTile(this);
     uStack_248 = 0x3f800000;
-    local_244 = 0x3f800000;
-    uStack_240 = 0x3f800000;
+    local_244[0] = 1.0f;
+    local_244[1] = 1.0f;
     local_24c = 0;
-    if (cVar5 == '\0') {
+    if (cVar3 == '\0') {
       local_24c = 0x3f800000;
     }
     local_25c = local_24c;
     local_258 = 0x3f800000;
     local_254 = 1.0f;
     local_250 = 1.0f;
-    local_27c = &local_25c;
+    local_27c = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)
+                &local_25c;
   }
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 0xb;
-  uVar17 = u16_ostrstream_str_wrap(local_23c);
-  uVar21 = 1;
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
+  uVar22 = 1;
   local_20c = 0;
-  uVar19 = 0xbf800000;
-  uVar18 = 1;
+  uVar20 = 0xbf800000;
+  uVar19 = 1;
   local_208 = 0;
   local_204 = 0;
   local_200 = 0;
@@ -3388,19 +3589,20 @@ void cube::Interface::drawMerchantDialog(void)
   local_218 = 0;
   local_214 = 0;
   local_210 = 0;
-  puVar10 = &local_20c;
+  pvVar2 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar7 = &local_20c;
   puVar16 = &local_21c;
   local_8._0_1_ = 0xc;
-  uVar14 = 0;
-  uVar20 = 0x41400000;
-  puVar15 = local_27c;
-  fVar12 = (float)security_cookie_guard_a(0x41400000,0,local_27c,puVar16,puVar10,1,0xbf800000,1);
-  local_278 = (float *)(float)fVar12;
-  fVar13 = (float)local_278 - 20.0f;
-  fVar12 = (float)security_cookie_guard_b(fVar13);
-  local_278 = (float *)(float)fVar12;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,(float)local_278 / 3.0f,fVar13,uVar20,uVar14,puVar15,puVar16,
-               puVar10,uVar18,uVar19,uVar21);
+  uVar13 = 0;
+  uVar12 = 0x41400000;
+  pbVar15 = local_27c;
+  lib_fn_627ce0((float *)0x41400000);
+  local_278 = (float *)(float)extraout_ST0_03;
+  fVar18 = (float)local_278 - 20.0f;
+  lib_fn_627d50((float *)this,extraout_EDX_00,fVar18);
+  local_278 = (float *)(float)extraout_ST0_04;
+  AdaptionWidget_draw_text_locked(pvVar2,&local_1ec,(int)uVar11,0,0,(float)local_278 / 3.0f,fVar18,uVar12,uVar13,pbVar15
+               ,puVar16,puVar7,uVar19,uVar20,uVar22);
   if (7 < local_228) {
     operator_delete(local_23c[0]);
   }
@@ -3414,7 +3616,7 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(&local_1ec,&PTR_006fccac,0);
   local_8._0_1_ = 0xd;
   if ((local_2e4 & 1) != 0) {
     operator_delete((void *)*local_314);
@@ -3426,12 +3628,12 @@ void cube::Interface::drawMerchantDialog(void)
             ((basic_streambuf<wchar_t,std::char_traits<wchar_t>_> *)local_320,(wchar_t *)0x0,
              (wchar_t *)0x0);
   local_2e4 = local_2e4 & 0xfffffffe;
-  puVar10 = &local_1ec;
+  puVar7 = &local_1ec;
   if (7 < local_1d8) {
-    puVar10 = local_1ec;
+    puVar7 = local_1ec;
   }
   local_2e8 = 0;
-  strstreambuf_init(puVar10,local_1dc,local_2e4);
+  strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
   local_8._0_1_ = 3;
   if (7 < local_1d8) {
     operator_delete(local_1ec);
@@ -3440,13 +3642,13 @@ void cube::Interface::drawMerchantDialog(void)
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 0xe;
-  uVar17 = u16_ostrstream_str_wrap(local_23c);
-  uVar21 = 1;
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
+  uVar22 = 1;
   local_21c = 0;
-  uVar19 = 0xbf800000;
-  uVar18 = 1;
+  uVar20 = 0xbf800000;
+  uVar19 = 1;
   local_218 = 0;
   local_214 = 0;
   local_210 = 0;
@@ -3456,21 +3658,22 @@ void cube::Interface::drawMerchantDialog(void)
   local_200 = 0x3f800000;
   local_1fc = 0x3f800000;
   local_1f8 = 0x3f800000;
-  uStack_1f4 = 0x3f800000;
-  local_1f0 = 0x3f800000;
-  puVar10 = &local_21c;
+  afStack_1f4[0] = 1.0f;
+  afStack_1f4[1] = 1.0f;
+  pvVar2 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar7 = &local_21c;
   puVar16 = &local_20c;
-  puVar15 = &local_1fc;
-  uVar14 = 0x40400000;
+  puVar14 = &local_1fc;
+  uVar13 = 0x40400000;
   local_8._0_1_ = 0xf;
-  uVar20 = 0x41400000;
-  fVar12 = (float)security_cookie_guard_a(0x41400000,0x40400000,puVar15,puVar16,puVar10,1,0xbf800000,1);
-  local_278 = (float *)(float)fVar12;
-  fVar13 = (float)local_278 - 20.0f;
-  fVar12 = (float)security_cookie_guard_b(fVar13);
-  local_278 = (float *)(float)fVar12;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,((float)local_278 * 2.0f) / 3.0f,fVar13,uVar20,uVar14,puVar15,
-               puVar16,puVar10,uVar18,uVar19,uVar21);
+  uVar12 = 0x41400000;
+  lib_fn_627ce0((float *)0x41400000);
+  local_278 = (float *)(float)extraout_ST0_05;
+  fVar18 = (float)local_278 - 20.0f;
+  lib_fn_627d50((float *)this,extraout_EDX_01,fVar18);
+  local_278 = (float *)(float)extraout_ST0_06;
+  AdaptionWidget_draw_text_locked(pvVar2,&local_1ec,(int)uVar11,0,0,((float)local_278 * 2.0f) / 3.0f,fVar18,uVar12,uVar13
+               ,puVar14,puVar16,puVar7,uVar19,uVar20,uVar22);
   if (7 < local_228) {
     operator_delete(local_23c[0]);
   }
@@ -3481,24 +3684,25 @@ void cube::Interface::drawMerchantDialog(void)
   if (7 < local_1d8) {
     operator_delete(local_1ec);
   }
-  Widget_computeBoundsFloat(&local_254);
-  fVar12 = (float)security_cookie_guard_a();
-  local_278 = (float *)(float)fVar12;
+  Widget_computeBoundsFloat(this,&local_254);
+  lib_fn_627ce0(__return_storage_ptr__);
+  local_278 = (float *)(float)extraout_ST0_07;
   if ((float)local_278 - 30.0f < local_250) {
-    fVar12 = (float)security_cookie_guard_a();
-    local_278 = (float *)(float)fVar12;
+    lib_fn_627ce0(__return_storage_ptr__);
+    local_278 = (float *)(float)extraout_ST0_08;
     if (local_250 < (float)local_278) {
-      fVar12 = (float)security_cookie_guard_b();
-      local_278 = (float *)(float)fVar12;
+      lib_fn_627d50((float *)this,extraout_EDX_02,__return_storage_ptr__);
+      local_278 = (float *)(float)extraout_ST0_09;
       if ((float)local_278 * 0.5f < local_254) {
-        fVar12 = (float)security_cookie_guard_b();
-        local_278 = (float *)(float)fVar12;
+        lib_fn_627d50((float *)this,extraout_EDX_03,__return_storage_ptr__);
+        local_278 = (float *)(float)extraout_ST0_10;
         if (local_254 < (float)local_278) {
           local_21c = 0;
           local_218 = 0x3f800000;
           local_214 = 0x3f800000;
           local_210 = 0x3f800000;
-          local_27c = &local_21c;
+          local_27c = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *
+                      )&local_21c;
           goto LAB_0044f99d;
         }
       }
@@ -3508,38 +3712,40 @@ void cube::Interface::drawMerchantDialog(void)
   local_208 = 0x3f800000;
   local_204 = 0x3f800000;
   local_200 = 0x3f800000;
-  local_27c = &local_20c;
+  local_27c = (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)
+              &local_20c;
 LAB_0044f99d:
   local_1d8 = 7;
   local_1dc = 0;
   local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
   local_8._0_1_ = 0x10;
-  uVar17 = u16_ostrstream_str_wrap(local_23c);
-  uVar21 = 1;
+  uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
+  uVar22 = 1;
   local_1fc = 0;
-  uVar19 = 0xbf800000;
-  uVar18 = 1;
+  uVar20 = 0xbf800000;
+  uVar19 = 1;
   local_1f8 = 0;
-  uStack_1f4 = 0;
-  local_1f0 = 0;
+  afStack_1f4[0] = 0.0f;
+  afStack_1f4[1] = 0.0f;
   local_24c = 0;
   uStack_248 = 0;
-  local_244 = 0;
-  uStack_240 = 0;
-  puVar10 = &local_1fc;
+  local_244[0] = 0.0f;
+  local_244[1] = 0.0f;
+  pvVar2 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar7 = &local_1fc;
   puVar16 = &local_24c;
   local_8._0_1_ = 0x11;
-  uVar14 = 0;
-  uVar20 = 0x41400000;
-  puVar15 = local_27c;
-  fVar12 = (float)security_cookie_guard_a(0x41400000,0,local_27c,puVar16,puVar10,1,0xbf800000,1);
-  local_278 = (float *)(float)fVar12;
-  fVar13 = (float)local_278 - 20.0f;
-  fVar12 = (float)security_cookie_guard_b(fVar13);
-  local_278 = (float *)(float)fVar12;
-  AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,((float)local_278 * 2.0f) / 3.0f,fVar13,uVar20,uVar14,puVar15,
-               puVar16,puVar10,uVar18,uVar19,uVar21);
+  uVar13 = 0;
+  uVar12 = 0x41400000;
+  pbVar15 = local_27c;
+  lib_fn_627ce0((float *)0x41400000);
+  local_278 = (float *)(float)extraout_ST0_11;
+  fVar18 = (float)local_278 - 20.0f;
+  lib_fn_627d50((float *)this,extraout_EDX_04,fVar18);
+  local_278 = (float *)(float)extraout_ST0_12;
+  AdaptionWidget_draw_text_locked(pvVar2,&local_1ec,(int)uVar11,0,0,((float)local_278 * 2.0f) / 3.0f,fVar18,uVar12,uVar13
+               ,pbVar15,puVar16,puVar7,uVar19,uVar20,uVar22);
   if (7 < local_228) {
     operator_delete(local_23c[0]);
   }
@@ -3550,49 +3756,49 @@ LAB_0044f99d:
   if (7 < local_1d8) {
     operator_delete(local_1ec);
   }
-  if (local_284 != 0) {
-    iVar7 = GameController_getHoveredTilePtr();
-    iVar6 = 0;
-    if (iVar7 != 0) {
-      iVar6 = item_valueByType();
-      if (iVar6 / 2 < 1) {
-        iVar6 = 1;
+  if (local_284 != (char *)0x0) {
+    pcVar4 = GameController_getHoveredTilePtr(this);
+    iVar9 = 0;
+    if (pcVar4 != (char *)0x0) {
+      iVar9 = item_valueByType(pcVar4);
+      if (iVar9 / 2 < 1) {
+        iVar9 = 1;
       }
       else {
-        iVar6 = item_valueByType();
-        iVar6 = iVar6 / 2;
+        iVar9 = item_valueByType(pcVar4);
+        iVar9 = iVar9 / 2;
       }
     }
-    local_280 = (float)((iVar6 / 100) / 100);
-    local_250 = (float)((iVar6 / 100) % 100);
-    fVar12 = (float)security_cookie_guard_a();
-    local_278 = (float *)(float)fVar12;
-    iVar7 = (int)((float)local_278 - 50.0f);
+    local_280 = (float)((iVar9 / 100) / 100);
+    local_250 = (float)((iVar9 / 100) % 100);
+    lib_fn_627ce0(__return_storage_ptr__);
+    local_278 = (float *)(float)extraout_ST0_13;
+    iVar10 = (int)((float)local_278 - 50.0f);
     local_1d8 = 7;
     local_1dc = 0;
     local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-    u16string_assignPtrLen(&PTR_006fccac,0);
+    u16string_assignPtrLen(&local_1ec,&PTR_006fccac,0);
     local_8._0_1_ = 0x12;
-    strstreambuf_tidy();
-    puVar10 = &local_1ec;
+    strstreambuf_tidy(local_320);
+    puVar7 = &local_1ec;
     if (7 < local_1d8) {
-      puVar10 = local_1ec;
+      puVar7 = local_1ec;
     }
-    strstreambuf_init(puVar10,local_1dc,local_2e4);
+    strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
     local_8._0_1_ = 3;
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    puVar22 = &DAT_006ffd80;
-    pbVar9 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-                       ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_328,iVar6 % 100);
-    wostream_insertNarrow(pbVar9,puVar22);
+    puVar23 = &DAT_006ffd80;
+    pbVar6 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+                       ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_328,iVar9 % 100);
+    wostream_insertNarrow(pbVar6,puVar23);
     local_1d8 = 7;
     local_1dc = 0;
     local_1ec = (undefined4 *)((uint)local_1ec & 0xffff0000);
-    u16string_assignPtrLen(L"resource1.dat",0xd);
+    u16string_assignPtrLen(&local_1ec,L"resource1.dat",0xd);
     local_8._0_1_ = 0x13;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3603,11 +3809,12 @@ LAB_0044f99d:
     local_200 = 0x3f800000;
     local_1fc = 0x3f800000;
     local_1f8 = 0x3f800000;
-    uStack_1f4 = 0x3f800000;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 1.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x14;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x435c0000,(float)iVar7,0x41200000,0x40000000,&local_1fc,
-                 &local_20c,&local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x435c0000,
+                 (float)iVar10,0x41200000,0x40000000,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1
+                );
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3618,9 +3825,9 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(L"resource1.dat");
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x15;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3631,11 +3838,11 @@ LAB_0044f99d:
     local_200 = 0;
     local_1fc = 0x3f4ccccd;
     local_1f8 = 0x3f000000;
-    uStack_1f4 = 0;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 0.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x16;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x435c0000,(float)iVar7,0x41200000,0,&local_1fc,&local_20c,
-                 &local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x435c0000,
+                 (float)iVar10,0x41200000,0,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1);
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3646,26 +3853,26 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(&PTR_006fccac);
+    u16string_assignCStr(&local_1ec,(short *)&PTR_006fccac);
     local_8._0_1_ = 0x17;
-    strstreambuf_tidy();
-    puVar10 = &local_1ec;
+    strstreambuf_tidy(local_320);
+    puVar7 = &local_1ec;
     if (7 < local_1d8) {
-      puVar10 = local_1ec;
+      puVar7 = local_1ec;
     }
-    strstreambuf_init(puVar10,local_1dc,local_2e4);
+    strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
     local_8._0_1_ = 3;
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    puVar22 = &DAT_006ffd84;
-    pbVar9 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+    puVar23 = &DAT_006ffd84;
+    pbVar6 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                        ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_328,
                         (int)local_250);
-    wostream_insertNarrow(pbVar9,puVar22);
-    u16string_assignCStr(L"resource1.dat");
+    wostream_insertNarrow(pbVar6,puVar23);
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x18;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3676,11 +3883,12 @@ LAB_0044f99d:
     local_200 = 0x3f800000;
     local_1fc = 0x3f800000;
     local_1f8 = 0x3f800000;
-    uStack_1f4 = 0x3f800000;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 1.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x19;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x43340000,(float)iVar7,0x41200000,0x40000000,&local_1fc,
-                 &local_20c,&local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x43340000,
+                 (float)iVar10,0x41200000,0x40000000,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1
+                );
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3691,9 +3899,9 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(L"resource1.dat");
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x1a;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3704,11 +3912,11 @@ LAB_0044f99d:
     local_200 = 0;
     local_1fc = 0x3f333333;
     local_1f8 = 0x3f333333;
-    uStack_1f4 = 0x3f333333;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 0.7f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x1b;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x43340000,(float)iVar7,0x41200000,0,&local_1fc,&local_20c,
-                 &local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x43340000,
+                 (float)iVar10,0x41200000,0,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1);
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3719,26 +3927,26 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(&PTR_006fccac);
+    u16string_assignCStr(&local_1ec,(short *)&PTR_006fccac);
     local_8._0_1_ = 0x1c;
-    strstreambuf_tidy();
-    puVar10 = &local_1ec;
+    strstreambuf_tidy(local_320);
+    puVar7 = &local_1ec;
     if (7 < local_1d8) {
-      puVar10 = local_1ec;
+      puVar7 = local_1ec;
     }
-    strstreambuf_init(puVar10,local_1dc,local_2e4);
+    strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
     local_8._0_1_ = 3;
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    puVar22 = &DAT_006ffd88;
-    pbVar9 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+    puVar23 = &DAT_006ffd88;
+    pbVar6 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                        ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_328,
                         (int)local_280);
-    wostream_insertNarrow(pbVar9,puVar22);
-    u16string_assignCStr(L"resource1.dat");
+    wostream_insertNarrow(pbVar6,puVar23);
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x1d;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3749,11 +3957,12 @@ LAB_0044f99d:
     local_200 = 0x3f800000;
     local_1fc = 0x3f800000;
     local_1f8 = 0x3f800000;
-    uStack_1f4 = 0x3f800000;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 1.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x1e;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x430c0000,(float)iVar7,0x41200000,0x40000000,&local_1fc,
-                 &local_20c,&local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x430c0000,
+                 (float)iVar10,0x41200000,0x40000000,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1
+                );
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3764,9 +3973,9 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(L"resource1.dat");
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x1f;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3777,11 +3986,11 @@ LAB_0044f99d:
     local_200 = 0;
     local_1fc = 0x3f800000;
     local_1f8 = 0x3f666666;
-    uStack_1f4 = 0;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 0.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x20;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x430c0000,(float)iVar7,0x41200000,0,&local_1fc,&local_20c,
-                 &local_21c,2,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x430c0000,
+                 (float)iVar10,0x41200000,0,&local_1fc,&local_20c,&local_21c,2,0xbf800000,1);
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3792,22 +4001,22 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(&PTR_006fccac);
+    u16string_assignCStr(&local_1ec,(short *)&PTR_006fccac);
     local_8._0_1_ = 0x21;
-    strstreambuf_tidy();
-    puVar10 = &local_1ec;
+    strstreambuf_tidy(local_320);
+    puVar7 = &local_1ec;
     if (7 < local_1d8) {
-      puVar10 = local_1ec;
+      puVar7 = local_1ec;
     }
-    strstreambuf_init(puVar10,local_1dc,local_2e4);
+    strstreambuf_init(local_320,puVar7,local_1dc,local_2e4);
     local_8._0_1_ = 3;
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
     wostream_insertNarrow(local_328,"COST:");
-    u16string_assignCStr(L"resource1.dat");
+    u16string_assignCStr(&local_1ec,L"resource1.dat");
     local_8._0_1_ = 0x22;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3818,11 +4027,12 @@ LAB_0044f99d:
     local_200 = 0x3f800000;
     local_1fc = 0x3f800000;
     local_1f8 = 0x3f800000;
-    uStack_1f4 = 0x3f800000;
-    local_1f0 = 0x3f800000;
+    afStack_1f4[0] = 1.0f;
+    afStack_1f4[1] = 1.0f;
     local_8._0_1_ = 0x23;
-    AdaptionWidget_draw_text_locked(&local_1ec,uVar17,0,0,0x41700000,(float)iVar7,0x41200000,0x40000000,&local_1fc,
-                 &local_20c,&local_21c,0,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_1ec,(int)uVar11,0,0,0x41700000,
+                 (float)iVar10,0x41200000,0x40000000,&local_1fc,&local_20c,&local_21c,0,0xbf800000,1
+                );
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3833,9 +4043,9 @@ LAB_0044f99d:
     if (7 < local_1d8) {
       operator_delete(local_1ec);
     }
-    u16string_assignCStr(L"resource1.dat");
+    u16string_assignCStr(local_274,L"resource1.dat");
     local_8._0_1_ = 0x24;
-    uVar17 = u16_ostrstream_str_wrap(local_23c);
+    uVar11 = u16_ostrstream_str_wrap(local_338,local_23c);
     local_21c = 0;
     local_218 = 0;
     local_214 = 0;
@@ -3849,8 +4059,8 @@ LAB_0044f99d:
     local_1dc = 0x3f800000;
     local_1d8 = 0x3f800000;
     local_8 = CONCAT31(local_8._1_3_,0x25);
-    AdaptionWidget_draw_text_locked(local_274,uVar17,0,0,0x41700000,(float)iVar7,0x41200000,0,&local_1e4,&local_20c,
-                 &local_21c,0,0xbf800000,1);
+    AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),local_274,(int)uVar11,0,0,0x41700000,
+                 (float)iVar10,0x41200000,0,&local_1e4,&local_20c,&local_21c,0,0xbf800000,1);
     if (7 < local_228) {
       operator_delete(local_23c[0]);
     }
@@ -3863,9 +4073,9 @@ LAB_0044f99d:
   }
   local_228 = 7;
   local_22c = 0;
-  ctor_18();
+  ctor_18((basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)local_338);
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  __security_check_cookie((uint)local_14 ^ (uint)&stack0xfffffffc);
   return;
 }
 
@@ -3877,20 +4087,43 @@ LAB_0044f99d:
  * if(*(this+0x1d4)==0) L"Windowed" else L"Fullscreen"; reads GC via this+0x160; string xrefs Mode/Resolution/Anti-aliasing/Render Distance/Sound FX+Music Volume/Camera Speed/Camera Smoothness/Invert Y Axis/FPS Limit/Language, all drawn via AdaptionWidget_draw_text_locked. Options menu render, not a stringbuf ctor.
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
-void cube::Interface::drawOptionsMenu(void)
+undefined8 __thiscall
+cube::Interface::drawOptionsMenu
+          (basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *this)
 
 {
-  int iVar1;
-  uint uVar2;
-  char cVar3;
-  undefined4 uVar4;
-  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar5;
-  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *this;
-  undefined4 *puVar6;
-  int in_ECX;
-  float fVar7;
-  float fVar8;
-  undefined1 *puVar9;
+  uint uVar1;
+  basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *pbVar2;
+  basic_ostream<wchar_t,std::char_traits<wchar_t>_> *this_00;
+  void *pvVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float extraout_ST0_03;
+  float extraout_ST0_04;
+  float extraout_ST0_05;
+  float extraout_ST0_06;
+  float extraout_ST0_07;
+  float extraout_ST0_08;
+  float extraout_ST0_09;
+  float extraout_ST0_10;
+  float extraout_ST0_11;
+  float extraout_ST0_12;
+  float extraout_ST0_13;
+  float extraout_ST0_14;
+  float extraout_ST0_15;
+  float extraout_ST0_16;
+  float extraout_ST0_17;
+  float extraout_ST0_18;
+  float extraout_ST0_19;
+  float extraout_ST0_20;
+  float fVar6;
+  undefined8 uVar7;
+  undefined1 *puVar8;
+  undefined4 uVar9;
   undefined4 uVar10;
   undefined4 uVar11;
   undefined4 uVar12;
@@ -3925,14 +4158,15 @@ void cube::Interface::drawOptionsMenu(void)
   undefined1 local_164 [24];
   undefined1 local_14c [24];
   undefined1 local_134 [24];
-  undefined1 local_11c [24];
+  undefined4 local_11c [6];
   undefined1 local_104 [24];
   undefined1 local_ec [24];
-  undefined1 local_d4 [24];
+  undefined4 local_d4 [6];
   undefined1 local_bc [24];
-  undefined1 local_a4 [24];
+  undefined4 local_a4 [6];
   undefined1 local_8c [24];
   undefined4 local_74;
+  undefined1 local_6c [8];
   undefined4 local_64;
   uint local_60;
   undefined4 local_5c;
@@ -3940,7 +4174,8 @@ void cube::Interface::drawOptionsMenu(void)
   undefined4 local_54;
   undefined4 local_50;
   undefined4 local_4c;
-  undefined4 local_3c;
+  undefined1 local_44 [8];
+  uint local_3c;
   uint local_38;
   undefined4 local_34;
   undefined4 local_30;
@@ -3982,7 +4217,7 @@ void cube::Interface::drawOptionsMenu(void)
   local_258 = 0;
   local_254 = 0;
   local_8 = 3;
-  if (*(int *)(in_ECX + 0x1d4) == 0) {
+  if (*(int *)(this + 0x1d4) == 0) {
     pwVar22 = L"Windowed";
   }
   else {
@@ -3992,12 +4227,12 @@ void cube::Interface::drawOptionsMenu(void)
   local_60 = 7;
   local_64 = 0;
   local_74 = (void *)((uint)local_74._2_2_ << 0x10);
-  u16string_assignPtrLen(L"Mode",4);
+  u16string_assignPtrLen(&local_74,L"Mode",4);
   local_8._0_1_ = 4;
   local_38 = 7;
   local_3c = 0;
   local_4c = (undefined4 *)((uint)local_4c._2_2_ << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_4c,L"resource1.dat",0xd);
   local_5c = 0;
   local_58 = 0;
   local_54 = 0;
@@ -4011,8 +4246,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_1c = 0x3f800000;
   local_18 = 0x3f800000;
   local_8._0_1_ = 5;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x41d80000,0x41400000,0x40400000,&local_24,
-               &local_34,&local_5c,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x41d80000,
+               0x41400000,0x40400000,&local_24,&local_34,&local_5c,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4026,12 +4261,12 @@ void cube::Interface::drawOptionsMenu(void)
   local_60 = 7;
   local_64 = 0;
   local_74 = (void *)((uint)local_74 & 0xffff0000);
-  u16string_assignPtrLen(L"Mode",4);
+  u16string_assignPtrLen(&local_74,L"Mode",4);
   local_8._0_1_ = 6;
   local_38 = 7;
   local_3c = 0;
   local_4c = (undefined4 *)((uint)local_4c & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_4c,L"resource1.dat",0xd);
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4045,25 +4280,25 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 7;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x41d80000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x41d80000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
   local_38 = 7;
   local_3c = 0;
-  uVar2 = (uint)local_4c >> 0x10;
-  local_4c = (undefined4 *)(uVar2 << 0x10);
+  uVar1 = (uint)local_4c >> 0x10;
+  local_4c = (undefined4 *)(uVar1 << 0x10);
   local_8._0_1_ = 3;
   if (7 < local_60) {
     operator_delete(local_74);
   }
   local_38 = 7;
   local_3c = 0;
-  local_4c = (undefined4 *)(uVar2 << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  local_4c = (undefined4 *)(uVar1 << 0x10);
+  u16string_assignPtrLen(&local_4c,L"resource1.dat",0xd);
   local_8._0_1_ = 8;
-  uVar4 = u16_ostrstream_str_wrap(&local_74);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_74);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4079,18 +4314,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 9;
-  uVar10 = 0x41d80000;
-  fVar7 = (float)security_cookie_guard_b(0x41d80000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_4c,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x41d80000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x41d80000);
+  local_1f8 = (float)extraout_ST0;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_4c,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_60) {
     operator_delete(local_74);
   }
@@ -4104,9 +4339,9 @@ void cube::Interface::drawOptionsMenu(void)
   local_38 = 7;
   local_3c = 0;
   local_4c = (undefined4 *)((uint)local_4c & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_4c,L"resource1.dat",0xd);
   local_8._0_1_ = 10;
-  uVar4 = u16_ostrstream_str_wrap(&local_74);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_74);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4122,17 +4357,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0xb;
-  uVar10 = 0x41d80000;
-  fVar7 = (float)security_cookie_guard_b(0x41d80000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_4c,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x41d80000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x41d80000);
+  local_1f8 = (float)extraout_ST0_00;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_4c,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_60) {
     operator_delete(local_74);
   }
@@ -4146,37 +4382,37 @@ void cube::Interface::drawOptionsMenu(void)
   local_38 = 7;
   local_3c = 0;
   local_4c = (undefined4 *)((uint)local_4c & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(&local_4c,&PTR_006fccac,0);
   local_8._0_1_ = 0xc;
-  strstreambuf_tidy();
-  puVar6 = &local_4c;
+  strstreambuf_tidy(local_290);
+  puVar4 = &local_4c;
   if (7 < local_38) {
-    puVar6 = local_4c;
+    puVar4 = local_4c;
   }
-  strstreambuf_init(puVar6,local_3c,local_254);
+  strstreambuf_init(local_290,puVar4,local_3c,local_254);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c);
   }
-  iVar1 = *(int *)(in_ECX + 0x160);
-  if (iVar1 != *(int *)(in_ECX + 0x164)) {
-    iVar24 = *(int *)(iVar1 + 4 + *(int *)(in_ECX + 0x204) * 8);
+  iVar5 = *(int *)(this + 0x160);
+  if (iVar5 != *(int *)(this + 0x164)) {
+    iVar24 = *(int *)(iVar5 + 4 + *(int *)(this + 0x204) * 8);
     puVar20 = &DAT_00703420;
-    pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+    pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                        ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                        *(int *)(iVar1 + *(int *)(in_ECX + 0x204) * 8));
-    this = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(pbVar5,puVar20);
-    std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(this,iVar24);
+                        *(int *)(iVar5 + *(int *)(this + 0x204) * 8));
+    this_00 = (basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)wostream_insertWide(pbVar2,puVar20);
+    std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<(this_00,iVar24);
   }
   local_60 = 7;
   local_64 = 0;
   local_74 = (void *)((uint)local_74 & 0xffff0000);
-  u16string_assignPtrLen(L"Resolution",10);
+  u16string_assignPtrLen(&local_74,L"Resolution",10);
   local_8._0_1_ = 0xd;
   local_38 = 7;
   local_3c = 0;
   local_4c = (undefined4 *)((uint)local_4c & 0xffff0000);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&local_4c,L"resource1.dat",0xd);
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4190,8 +4426,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0xe;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42640000,0x41400000,0x40400000,&local_5c,
-               &local_34,&local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42640000,
+               0x41400000,0x40400000,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4205,9 +4441,9 @@ void cube::Interface::drawOptionsMenu(void)
   local_60 = 7;
   local_64 = 0;
   local_74 = (void *)((uint)local_74 & 0xffff0000);
-  u16string_assignPtrLen(L"Resolution",10);
+  u16string_assignPtrLen(&local_74,L"Resolution",10);
   local_8._0_1_ = 0xf;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4221,8 +4457,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x10;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42640000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42640000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4233,9 +4469,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x11;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4251,18 +4487,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x12;
-  uVar10 = 0x42640000;
-  fVar7 = (float)security_cookie_guard_b(0x42640000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42640000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42640000);
+  local_1f8 = (float)extraout_ST0_01;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4273,9 +4509,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x13;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4291,17 +4527,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x14;
-  uVar10 = 0x42640000;
-  fVar7 = (float)security_cookie_guard_b(0x42640000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42640000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42640000);
+  local_1f8 = (float)extraout_ST0_02;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4312,32 +4549,32 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(&local_4c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x15;
-  strstreambuf_tidy();
-  puVar6 = &local_4c;
+  strstreambuf_tidy(local_290);
+  puVar4 = &local_4c;
   if (7 < local_38) {
-    puVar6 = local_4c;
+    puVar4 = local_4c;
   }
-  strstreambuf_init(puVar6,local_3c,local_254);
+  strstreambuf_init(local_290,puVar4,local_3c,local_254);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c);
   }
-  if (*(int *)(in_ECX + 0x1e0) < 1) {
+  if (*(int *)(this + 0x1e0) < 1) {
     pwVar22 = L"Disabled";
-    pbVar5 = (basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *)local_298;
+    pbVar2 = (basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *)local_298;
   }
   else {
     pwVar22 = L"x";
-    pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+    pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                        ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                        *(int *)(in_ECX + 0x1e0) * 2);
+                        *(int *)(this + 0x1e0) * 2);
   }
-  wostream_insertWide(pbVar5,pwVar22);
-  u16string_assignCStr(L"Anti-aliasing");
+  wostream_insertWide(pbVar2,pwVar22);
+  u16string_assignCStr(&local_74,L"Anti-aliasing");
   local_8._0_1_ = 0x16;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4351,8 +4588,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x17;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42ae0000,0x41400000,0x40400000,&local_5c,
-               &local_34,&local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42ae0000,
+               0x41400000,0x40400000,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4363,9 +4600,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"Anti-aliasing");
+  u16string_assignCStr(&local_74,L"Anti-aliasing");
   local_8._0_1_ = 0x18;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4379,8 +4616,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x19;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42ae0000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42ae0000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4391,9 +4628,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x1a;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4409,18 +4646,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x1b;
-  uVar10 = 0x42ae0000;
-  fVar7 = (float)security_cookie_guard_b(0x42ae0000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42ae0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42ae0000);
+  local_1f8 = (float)extraout_ST0_03;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4431,9 +4668,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x1c;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4449,17 +4686,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x1d;
-  uVar10 = 0x42ae0000;
-  fVar7 = (float)security_cookie_guard_b(0x42ae0000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42ae0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42ae0000);
+  local_1f8 = (float)extraout_ST0_04;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4470,26 +4708,26 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(&local_4c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x1e;
-  strstreambuf_tidy();
-  puVar6 = &local_4c;
+  strstreambuf_tidy(local_290);
+  puVar4 = &local_4c;
   if (7 < local_38) {
-    puVar6 = local_4c;
+    puVar4 = local_4c;
   }
-  strstreambuf_init(puVar6,local_3c,local_254);
+  strstreambuf_init(local_290,puVar4,local_3c,local_254);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c);
   }
   puVar20 = &DAT_006fd728;
-  pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+  pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                      *(int *)(in_ECX + 0x1e4));
-  wostream_insertWide(pbVar5,puVar20);
-  u16string_assignCStr(L"Render Distance");
+                      *(int *)(this + 0x1e4));
+  wostream_insertWide(pbVar2,puVar20);
+  u16string_assignCStr(&local_74,L"Render Distance");
   local_8._0_1_ = 0x1f;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4503,8 +4741,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x20;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42ea0000,0x41400000,0x40400000,&local_5c,
-               &local_34,&local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42ea0000,
+               0x41400000,0x40400000,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4515,9 +4753,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"Render Distance");
+  u16string_assignCStr(&local_74,L"Render Distance");
   local_8._0_1_ = 0x21;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4531,8 +4769,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x22;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x42ea0000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x42ea0000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4543,9 +4781,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x23;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4561,18 +4799,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x24;
-  uVar10 = 0x42ea0000;
-  fVar7 = (float)security_cookie_guard_b(0x42ea0000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42ea0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42ea0000);
+  local_1f8 = (float)extraout_ST0_05;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4583,9 +4821,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x25;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4601,17 +4839,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x26;
-  uVar10 = 0x42ea0000;
-  fVar7 = (float)security_cookie_guard_b(0x42ea0000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x42ea0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x42ea0000);
+  local_1f8 = (float)extraout_ST0_06;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4622,26 +4861,26 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(&local_4c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x27;
-  strstreambuf_tidy();
-  puVar6 = &local_4c;
+  strstreambuf_tidy(local_290);
+  puVar4 = &local_4c;
   if (7 < local_38) {
-    puVar6 = local_4c;
+    puVar4 = local_4c;
   }
-  strstreambuf_init(puVar6,local_3c,local_254);
+  strstreambuf_init(local_290,puVar4,local_3c,local_254);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c);
   }
   puVar20 = &DAT_006fd728;
-  pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+  pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                      *(int *)(in_ECX + 0x1e8));
-  wostream_insertWide(pbVar5,puVar20);
-  u16string_assignCStr(L"Sound FX Volume");
+                      *(int *)(this + 0x1e8));
+  wostream_insertWide(pbVar2,puVar20);
+  u16string_assignCStr(&local_74,L"Sound FX Volume");
   local_8._0_1_ = 0x28;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4655,8 +4894,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x29;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x43130000,0x41400000,0x40400000,&local_5c,
-               &local_34,&local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x43130000,
+               0x41400000,0x40400000,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4667,9 +4906,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"Sound FX Volume");
+  u16string_assignCStr(&local_74,L"Sound FX Volume");
   local_8._0_1_ = 0x2a;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4683,8 +4922,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x2b;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x43130000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x43130000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4695,9 +4934,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x2c;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4713,18 +4952,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x2d;
-  uVar10 = 0x43130000;
-  fVar7 = (float)security_cookie_guard_b(0x43130000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x43130000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43130000);
+  local_1f8 = (float)extraout_ST0_07;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4735,9 +4974,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x2e;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4753,17 +4992,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x2f;
-  uVar10 = 0x43130000;
-  fVar7 = (float)security_cookie_guard_b(0x43130000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x43130000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43130000);
+  local_1f8 = (float)extraout_ST0_08;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4774,26 +5014,26 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(&PTR_006fccac);
+  u16string_assignCStr(&local_4c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x30;
-  strstreambuf_tidy();
-  puVar6 = &local_4c;
+  strstreambuf_tidy(local_290);
+  puVar4 = &local_4c;
   if (7 < local_38) {
-    puVar6 = local_4c;
+    puVar4 = local_4c;
   }
-  strstreambuf_init(puVar6,local_3c,local_254);
+  strstreambuf_init(local_290,puVar4,local_3c,local_254);
   local_8._0_1_ = 3;
   if (7 < local_38) {
     operator_delete(local_4c);
   }
   puVar20 = &DAT_006fd728;
-  pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+  pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                      *(int *)(in_ECX + 0x1ec));
-  wostream_insertWide(pbVar5,puVar20);
-  u16string_assignCStr(L"Music Volume");
+                      *(int *)(this + 0x1ec));
+  wostream_insertWide(pbVar2,puVar20);
+  u16string_assignCStr(&local_74,L"Music Volume");
   local_8._0_1_ = 0x31;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4807,8 +5047,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x32;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x43310000,0x41400000,0x40400000,&local_5c,
-               &local_34,&local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x43310000,
+               0x41400000,0x40400000,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4819,9 +5059,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"Music Volume");
+  u16string_assignCStr(&local_74,L"Music Volume");
   local_8._0_1_ = 0x33;
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_24 = 0;
   local_20 = 0;
   local_1c = 0;
@@ -4835,8 +5075,8 @@ void cube::Interface::drawOptionsMenu(void)
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
   local_8._0_1_ = 0x34;
-  AdaptionWidget_draw_text_locked(&local_4c,&local_74,0,0,0x41700000,0x43310000,0x41400000,0,&local_5c,&local_34,
-               &local_24,0,0xbf800000,1);
+  AdaptionWidget_draw_text_locked(*(void **)(*(int *)(this + 4) + 0x34),&local_4c,&local_74,0,0,0x41700000,0x43310000,
+               0x41400000,0,&local_5c,&local_34,&local_24,0,0xbf800000,1);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4847,9 +5087,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_74,L"resource1.dat");
   local_8._0_1_ = 0x35;
-  uVar4 = u16_ostrstream_str_wrap(&local_4c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,&local_4c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4865,18 +5105,18 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0x40400000;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x36;
-  uVar10 = 0x43310000;
-  fVar7 = (float)security_cookie_guard_b(0x43310000,0x41400000,0x40400000,puVar15,puVar16,puVar6,1,0xbf800000
-                                ,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_74,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
+  uVar9 = 0x43310000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43310000);
+  local_1f8 = (float)extraout_ST0_09;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_74,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
   if (7 < local_38) {
     operator_delete(local_4c);
   }
@@ -4887,9 +5127,9 @@ void cube::Interface::drawOptionsMenu(void)
   if (7 < local_60) {
     operator_delete(local_74);
   }
-  u16string_assignCStr(L"resource1.dat");
+  u16string_assignCStr(&local_4c,L"resource1.dat");
   local_8._0_1_ = 0x37;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
   uVar23 = 1;
   local_24 = 0;
   uVar19 = 0xbf800000;
@@ -4905,822 +5145,988 @@ void cube::Interface::drawOptionsMenu(void)
   local_58 = 0x3f800000;
   local_54 = 0x3f800000;
   local_50 = 0x3f800000;
-  puVar6 = &local_24;
+  pvVar3 = *(void **)(*(int *)(this + 4) + 0x34);
+  puVar4 = &local_24;
   puVar16 = &local_34;
   puVar15 = &local_5c;
   uVar13 = 0;
   uVar11 = 0x41400000;
   local_8._0_1_ = 0x38;
-  uVar10 = 0x43310000;
-  fVar7 = (float)security_cookie_guard_b(0x43310000,0x41400000,0,puVar15,puVar16,puVar6,1,0xbf800000,1);
-  local_1f8 = (float)fVar7;
-  AdaptionWidget_draw_text_locked(&local_4c,uVar4,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar10,uVar11,uVar13,puVar15,
-               puVar16,puVar6,uVar17,uVar19,uVar23);
-  std_wstring_Tidy(1,0);
+  uVar9 = 0x43310000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43310000);
+  local_1f8 = (float)extraout_ST0_10;
+  AdaptionWidget_draw_text_locked(pvVar3,&local_4c,(int)uVar7,0,0,(local_1f8 - 250.0f) * 0.5f + 240.0f,uVar9,uVar11,uVar13
+               ,puVar15,puVar16,puVar4,uVar17,uVar19,uVar23);
+  std_wstring_Tidy(local_8c,'\x01',0);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(&local_4c);
+  u16string_assignCStr(&local_74,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x39;
-  strstreambuf_initWrap(&local_74);
+  strstreambuf_initWrap(local_2a8,&local_74);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(&local_74);
   puVar20 = &DAT_006fd728;
-  pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+  pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                      *(int *)(in_ECX + 0x1f0));
-  wostream_insertWide(pbVar5,puVar20);
-  u16string_assignCStr(L"Camera Speed");
+                      *(int *)(this + 0x1f0));
+  wostream_insertWide(pbVar2,puVar20);
+  u16string_assignCStr(local_164,L"Camera Speed");
   local_8._0_1_ = 0x3a;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(&local_4c,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x3b;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0x3f800000);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_164;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x434f0000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x434f0000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar6 = &local_4c;
-  getField_0x34(puVar6,puVar26,0,0,0x41700000,0x434f0000,0x41400000,0x40400000,uVar11,uVar10,uVar4,
+  puVar4 = &local_4c;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
                uVar18,uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar6,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  std_string_FreeMember(&local_4c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"Camera Speed");
+  std_string_FreeMember(local_164);
+  u16string_assignCStr(local_1dc,L"Camera Speed");
   local_8._0_1_ = 0x3c;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_164,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x3d;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_1dc;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x434f0000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x434f0000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_164;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  puVar8 = local_164;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar8,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_164);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_1dc);
+  u16string_assignCStr(local_1c4,L"resource1.dat");
   local_8._0_1_ = 0x3e;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x3f;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0x3f800000);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x434f0000;
-  fVar7 = (float)security_cookie_guard_b(0x434f0000,0x41400000,0x40400000,uVar13,uVar11,uVar10);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x434f0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x434f0000);
+  local_1f8 = (float)extraout_ST0_11;
   puVar26 = local_1c4;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_1c4);
+  u16string_assignCStr(local_1f4,L"resource1.dat");
   local_8._0_1_ = 0x40;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x41;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x434f0000;
-  fVar7 = (float)security_cookie_guard_b(0x434f0000,0x41400000,0,uVar13,uVar11,uVar10,uVar18,uVar21,uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x434f0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x434f0000);
+  local_1f8 = (float)extraout_ST0_12;
   puVar26 = local_1f4;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_1f4);
+  u16string_assignCStr(local_11c,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x42;
-  strstreambuf_initWrap(local_11c);
+  strstreambuf_initWrap(local_2a8,local_11c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_11c);
   puVar20 = &DAT_006fd728;
-  pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+  pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                      ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                      *(int *)(in_ECX + 500));
-  wostream_insertWide(pbVar5,puVar20);
-  u16string_assignCStr(L"Camera Smoothness");
+                      *(int *)(this + 500));
+  wostream_insertWide(pbVar2,puVar20);
+  u16string_assignCStr(local_bc,L"Camera Smoothness");
   local_8._0_1_ = 0x43;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_11c,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x44;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0x3f800000);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_bc;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x436d0000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x436d0000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_11c;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x436d0000,0x41400000,0x40400000,uVar11,uVar10,uVar4,
+  puVar4 = local_11c;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
                uVar18,uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  std_string_FreeMember(local_11c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"Camera Smoothness");
+  std_string_FreeMember(local_bc);
+  u16string_assignCStr(local_134,L"Camera Smoothness");
   local_8._0_1_ = 0x45;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_bc,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x46;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_134;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x436d0000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x436d0000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_bc;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x436d0000,0x41400000,0,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  puVar8 = local_bc;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar8,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_bc);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_134);
+  u16string_assignCStr(local_194,L"resource1.dat");
   local_8._0_1_ = 0x47;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   local_8._0_1_ = 0x48;
   uVar21 = 0xbf800000;
   uVar18 = 1;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0x3f800000);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x436d0000;
-  fVar7 = (float)security_cookie_guard_b();
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x436d0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x436d0000);
+  local_1f8 = (float)extraout_ST0_13;
   puVar26 = local_194;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_194);
+  u16string_assignCStr(local_104,L"resource1.dat");
   local_8._0_1_ = 0x49;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x4a;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x436d0000;
-  fVar7 = (float)security_cookie_guard_b();
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x436d0000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x436d0000);
+  local_1f8 = (float)extraout_ST0_14;
   puVar26 = local_104;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_104);
+  u16string_assignCStr(local_d4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x4b;
-  strstreambuf_initWrap(local_d4);
+  strstreambuf_initWrap(local_2a8,local_d4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_d4);
   puVar20 = &DAT_0070350c;
-  if (*(int *)(in_ECX + 0x1f8) == 0) {
+  if (*(int *)(this + 0x1f8) == 0) {
     puVar20 = &DAT_00703510;
   }
   wostream_insertNarrow(local_298,puVar20);
-  u16string_assignCStr(L"Invert Y Axis");
+  u16string_assignCStr(local_ec,L"Invert Y Axis");
   local_8._0_1_ = 0x4c;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_d4,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x4d;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0x3f800000);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_ec;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43858000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43858000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_d4;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43858000,0x41400000,0x40400000,uVar11,uVar10,uVar4,
+  puVar4 = local_d4;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
                uVar18,uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  std_string_FreeMember(local_d4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"Invert Y Axis");
+  std_string_FreeMember(local_ec);
+  u16string_assignCStr(local_14c,L"Invert Y Axis");
   local_8._0_1_ = 0x4e;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_ec,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x4f;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_14c;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43858000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43858000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_ec;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43858000,0x41400000,0,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  puVar8 = local_ec;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar8,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_ec);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_14c);
+  u16string_assignCStr(local_17c,L"resource1.dat");
   local_8._0_1_ = 0x50;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x51;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0x3f800000);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43858000;
-  fVar7 = (float)security_cookie_guard_b(0x43858000,0x41400000,0x40400000,uVar13,uVar11,uVar10,uVar18,uVar21,
-                                uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43858000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43858000);
+  local_1f8 = (float)extraout_ST0_15;
   puVar26 = local_17c;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_17c);
+  u16string_assignCStr(local_1ac,L"resource1.dat");
   local_8._0_1_ = 0x52;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x53;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43858000;
-  fVar7 = (float)security_cookie_guard_b(0x43858000,0x41400000,0,uVar13,uVar11,uVar10,uVar18,uVar21,uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43858000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43858000);
+  local_1f8 = (float)extraout_ST0_16;
   puVar26 = local_1ac;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_1ac);
+  u16string_assignCStr(local_a4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x54;
-  strstreambuf_initWrap(local_a4);
+  strstreambuf_initWrap(local_2a8,local_a4);
   local_8 = CONCAT31(local_8._1_3_,3);
-  std_string_FreeMember();
-  if (*(int *)(in_ECX + 0x200) < 1) {
+  std_string_FreeMember(local_a4);
+  if (*(int *)(this + 0x200) < 1) {
     puVar26 = &DAT_00703530;
-    pbVar5 = (basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *)local_298;
+    pbVar2 = (basic_ostream<wchar_t,struct_std::char_traits<wchar_t>_> *)local_298;
   }
   else {
     puVar26 = &DAT_00703538;
-    pbVar5 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
+    pbVar2 = std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
                        ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,
-                        (int)(1000 / (longlong)*(int *)(in_ECX + 0x200)));
+                        (int)(1000 / (longlong)*(int *)(this + 0x200)));
   }
-  wostream_insertNarrow(pbVar5,puVar26);
-  u16string_assignCStr(L"FPS Limit");
+  wostream_insertNarrow(pbVar2,puVar26);
+  u16string_assignCStr(local_1ac,L"FPS Limit");
   local_8._0_1_ = 0x55;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_a4,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x56;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0x3f800000);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_1ac;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43948000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43948000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_a4;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43948000,0x41400000,0x40400000,uVar11,uVar10,uVar4,
+  puVar4 = local_a4;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
                uVar18,uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  std_string_FreeMember(local_a4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"FPS Limit");
+  std_string_FreeMember(local_1ac);
+  u16string_assignCStr(local_17c,L"FPS Limit");
   local_8._0_1_ = 0x57;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_a4,L"resource1.dat");
   uVar25 = 1;
   local_8._0_1_ = 0x58;
   uVar21 = 0xbf800000;
   uVar18 = 0;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_17c;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43948000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43948000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_a4;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43948000,0x41400000,0,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  puVar4 = local_a4;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_a4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_17c);
+  u16string_assignCStr(local_14c,L"resource1.dat");
   local_8._0_1_ = 0x59;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x5a;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0x3f800000);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43948000;
-  fVar7 = (float)security_cookie_guard_b(0x43948000,0x41400000,0x40400000,uVar13,uVar11,uVar10,uVar18,uVar21,
-                                uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43948000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43948000);
+  local_1f8 = (float)extraout_ST0_17;
   puVar26 = local_14c;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_14c);
+  u16string_assignCStr(local_ec,L"resource1.dat");
   local_8._0_1_ = 0x5b;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x5c;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43948000;
-  fVar7 = (float)security_cookie_guard_b();
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43948000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43948000);
+  local_1f8 = (float)extraout_ST0_18;
   puVar26 = local_ec;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34();
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(&PTR_006fccac);
+  std_string_FreeMember(local_ec);
+  u16string_assignCStr(local_d4,(short *)&PTR_006fccac);
   local_8._0_1_ = 0x5d;
-  strstreambuf_initWrap(local_d4);
+  strstreambuf_initWrap(local_2a8,local_d4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
+  std_string_FreeMember(local_d4);
   std::basic_ostream<wchar_t,std::char_traits<wchar_t>_>::operator<<
-            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,*(int *)(in_ECX + 0x1fc)
-            );
-  u16string_assignCStr(L"Language");
+            ((basic_ostream<wchar_t,std::char_traits<wchar_t>_> *)local_298,*(int *)(this + 0x1fc));
+  u16string_assignCStr(local_104,L"Language");
   local_8._0_1_ = 0x5e;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_a4,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x5f;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0x3f800000);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_104;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43a38000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43a38000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_a4;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43a38000,0x41400000,0x40400000,uVar11,uVar10,uVar4,
+  puVar4 = local_a4;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
                uVar18,uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  std_string_FreeMember(local_a4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"Language");
+  std_string_FreeMember(local_104);
+  u16string_assignCStr(local_194,L"Language");
   local_8._0_1_ = 0x60;
-  u16string_assignCStr(L"resource1.dat");
+  uVar7 = u16string_assignCStr(local_a4,L"resource1.dat");
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 0;
   local_8._0_1_ = 0x61;
-  uVar4 = setVec4(0,0,0,0);
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar9 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar13 = (undefined4)uVar7;
   puVar26 = local_194;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43a38000;
-  uVar19 = 0x41700000;
+  uVar10 = 0x43a38000;
+  uVar23 = 0x41700000;
+  uVar19 = 0;
   uVar17 = 0;
-  uVar13 = 0;
-  puVar9 = local_a4;
-  getField_0x34(puVar9,puVar26,0,0,0x41700000,0x43a38000,0x41400000,0,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  AdaptionWidget_draw_text_locked(puVar9,puVar26,uVar13,uVar17,uVar19,uVar23,uVar12,uVar14,uVar11,uVar10,uVar4,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  puVar4 = local_a4;
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar4,puVar26,uVar17,uVar19,uVar23,uVar10,uVar12,uVar14,uVar13,uVar11,uVar9,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_a4);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_194);
+  u16string_assignCStr(local_134,L"resource1.dat");
   local_8._0_1_ = 0x62;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   local_8._0_1_ = 99;
   uVar21 = 0xbf800000;
   uVar18 = 1;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0x3f800000);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0x3f800000);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0x40400000;
   uVar12 = 0x41400000;
-  uVar23 = 0x43a38000;
-  fVar7 = (float)security_cookie_guard_b(0x43a38000,0x41400000,0x40400000,uVar13,uVar11,uVar10,uVar18,uVar21,
-                                uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43a38000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43a38000);
+  local_1f8 = (float)extraout_ST0_19;
   puVar26 = local_134;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8._0_1_ = 3;
-  std_string_FreeMember();
-  u16string_assignCStr(L"resource1.dat");
+  std_string_FreeMember(local_134);
+  u16string_assignCStr(local_bc,L"resource1.dat");
   local_8._0_1_ = 100;
-  uVar4 = u16_ostrstream_str_wrap(local_8c);
+  uVar7 = u16_ostrstream_str_wrap(local_2a8,local_8c);
+  uVar9 = (undefined4)uVar7;
   uVar25 = 1;
   uVar21 = 0xbf800000;
   uVar18 = 1;
   local_8._0_1_ = 0x65;
-  uVar10 = setVec4(0,0,0,0);
-  uVar11 = setVec4(0,0,0,0);
-  uVar13 = setVec4(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_24,0,0,0,0);
+  uVar11 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_34,0,0,0,0);
+  uVar13 = (undefined4)uVar7;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),&local_5c,0x3f800000,0x3f800000,0x3f800000,
+                       0x3f800000);
+  uVar17 = (undefined4)uVar7;
   uVar14 = 0;
   uVar12 = 0x41400000;
-  uVar23 = 0x43a38000;
-  fVar7 = (float)security_cookie_guard_b(0x43a38000,0x41400000,0,uVar13,uVar11,uVar10,uVar18,uVar21,uVar25);
-  local_1f8 = (float)fVar7;
+  uVar10 = 0x43a38000;
+  lib_fn_627d50((float *)this,(int)((ulonglong)uVar7 >> 0x20),0x43a38000);
+  local_1f8 = (float)extraout_ST0_20;
   puVar26 = local_bc;
-  fVar8 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  fVar6 = (local_1f8 - 250.0f) * 0.5f + 240.0f;
+  uVar23 = 0;
   uVar19 = 0;
-  uVar17 = 0;
-  getField_0x34(puVar26,uVar4,0,0,fVar8);
-  AdaptionWidget_draw_text_locked(puVar26,uVar4,uVar17,uVar19,fVar8,uVar23,uVar12,uVar14,uVar13,uVar11,uVar10,uVar18,
-               uVar21,uVar25);
-  std_string_FreeMember();
+  pvVar3 = (void *)getField_0x34(*(void **)(this + 4));
+  AdaptionWidget_draw_text_locked(pvVar3,puVar26,uVar9,uVar19,uVar23,fVar6,uVar10,uVar12,uVar14,uVar17,uVar13,uVar11,
+               uVar18,uVar21,uVar25);
+  std_string_FreeMember(local_8c);
   local_8 = CONCAT31(local_8._1_3_,3);
-  std_string_FreeMember();
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  std_string_FreeMember(local_bc);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x170));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_44;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_6c;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x170));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x174));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x174));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x178));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_44;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x178));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x17c));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x17c));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x180));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_44;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x180));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x184));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x184));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x188));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_44;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x188));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x18c));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x18c));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 400));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_44;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 400));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x194));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
-  }
-  else {
-    uVar4 = 0;
-  }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x194));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x198));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar26 = local_44;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  getField_0x40();
-  cVar3 = GameController_updateWidgetLayout();
-  if (cVar3 == '\0') {
-    uVar4 = 0x3f800000;
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x198));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x19c));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
   }
   else {
-    uVar4 = 0;
+    uVar9 = 0;
+    puVar4 = &local_24;
   }
-  uVar4 = setVec4(uVar4,0x3f800000,0x3f800000,0x3f800000);
-  getField_0x3c(uVar4);
-  storeVec4At(uVar4);
-  ctor_18();
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x19c));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1a0));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
+  }
+  else {
+    uVar9 = 0;
+    puVar26 = local_44;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1a0));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1a4));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
+  }
+  else {
+    uVar9 = 0;
+    puVar4 = &local_24;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1a4));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1a8));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
+  }
+  else {
+    uVar9 = 0;
+    puVar26 = local_44;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1a8));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1ac));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
+  }
+  else {
+    uVar9 = 0;
+    puVar4 = &local_24;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1ac));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1b0));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
+  }
+  else {
+    uVar9 = 0;
+    puVar26 = local_44;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1b0));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1b4));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
+  }
+  else {
+    uVar9 = 0;
+    puVar4 = &local_24;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1b4));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1b8));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
+  }
+  else {
+    uVar9 = 0;
+    puVar26 = local_44;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1b8));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1bc));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
+  }
+  else {
+    uVar9 = 0;
+    puVar4 = &local_24;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1bc));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1c0));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar26 = local_6c;
+  }
+  else {
+    uVar9 = 0;
+    puVar26 = local_44;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar26,uVar9,0x3f800000,0x3f800000,
+                       0x3f800000);
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1c0));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  pvVar3 = (void *)getField_0x40(*(void **)(this + 0x1c4));
+  uVar7 = GameController_updateWidgetLayout(pvVar3);
+  if ((char)uVar7 == '\0') {
+    uVar9 = 0x3f800000;
+    puVar4 = &local_34;
+  }
+  else {
+    uVar9 = 0;
+    puVar4 = &local_24;
+  }
+  uVar7 = setVec4((int)((ulonglong)uVar7 >> 0x20),puVar4,uVar9,0x3f800000,0x3f800000,0x3f800000
+                      );
+  puVar4 = (undefined4 *)uVar7;
+  iVar5 = getField_0x3c(*(void **)(this + 0x1c4));
+  storeVec4At((void *)(iVar5 + 0xf8),puVar4);
+  ctor_18((basic_stringbuf<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)local_2a8);
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar7 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return uVar7;
 }
 
 

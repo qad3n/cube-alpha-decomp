@@ -3,10 +3,11 @@
 
 /* cube::CharacterWidget::ctor_0 @ 00434d90 */
 
-void cube::CharacterWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+CharacterWidget * __thiscall
+cube::CharacterWidget::ctor_0
+          (CharacterWidget *this,undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  undefined4 *self;
   void *nameBuf [4];
   undefined4 nameLen;
   uint nameCap;
@@ -21,17 +22,17 @@ void cube::CharacterWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefin
   nameCap = 7;
   nameLen = 0;
   nameBuf[0] = (void *)((uint)nameBuf[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(nameBuf,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,nameBuf);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,nameBuf);
   if (7 < nameCap) {
     operator_delete(nameBuf[0]);
   }
-  self[0x58] = param_3;
-  *self = vftable;
-  self[9] = vftable;
+  *(undefined4 *)(this + 0x160) = param_3;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 

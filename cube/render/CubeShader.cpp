@@ -3,21 +3,19 @@
 
 /* cube::CubeShader::ctor_1 @ 00447c20 */
 
-void cube::CubeShader::ctor_1(undefined4 device)
+CubeShader * __thiscall cube::CubeShader::ctor_1(CubeShader *this,undefined4 device)
 
 {
-  undefined4 *self;
-  
-  self[7] = device;
-  *self = vftable;
-  self[1] = 0;
-  self[2] = 0;
-  self[3] = 0;
-  self[4] = 0;
-  self[5] = 0;
-  self[6] = 0;
-  self[8] = 0;
-  return;
+  *(undefined4 *)(this + 0x1c) = device;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  return this;
 }
 
 
@@ -25,38 +23,37 @@ void cube::CubeShader::ctor_1(undefined4 device)
 
 /* cube::CubeShader::ctor_0 @ 00447c70 */
 
-void cube::CubeShader::ctor_0(void)
+void __thiscall cube::CubeShader::ctor_0(CubeShader *this)
 
 {
   int *resource;
-  undefined4 *self;
   
-  resource = (int *)self[1];
-  *self = vftable;
+  resource = *(int **)(this + 4);
+  *(undefined ***)this = vftable;
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[2];
+  resource = *(int **)(this + 8);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[5];
+  resource = *(int **)(this + 0x14);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[3];
+  resource = *(int **)(this + 0xc);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[4];
+  resource = *(int **)(this + 0x10);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[6];
+  resource = *(int **)(this + 0x18);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
-  resource = (int *)self[8];
+  resource = *(int **)(this + 0x20);
   if (resource != (int *)0x0) {
     (**(code **)(*resource + 8))(resource);
   }
@@ -68,16 +65,14 @@ void cube::CubeShader::ctor_0(void)
 
 /* cube::CubeShader::vfunc_0 @ 00447ce0 */
 
-void cube::CubeShader::vfunc_0(byte deleteFlag)
+CubeShader * __thiscall cube::CubeShader::vfunc_0(CubeShader *this,byte deleteFlag)
 
 {
-  void *self;
-  
-  ctor_0();
+  ctor_0(this);
   if ((deleteFlag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

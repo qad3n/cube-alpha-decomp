@@ -7,24 +7,22 @@
  */
 /* Global::OptionsWidget_initDefaults @ 004ce660 */
 
-void OptionsWidget_initDefaults(void)
+void * __thiscall OptionsWidget_initDefaults(void *this)
 
 {
-  undefined4 *self;
-  
-  *self = 0;
-  self[1] = 0;
-  self[2] = 0;
-  self[3] = 0;
-  self[4] = 0x32;
-  self[5] = 100;
-  self[6] = 100;
-  self[7] = 0x32;
-  self[8] = 0x50;
-  self[9] = 0;
-  self[10] = 0;
-  self[0xb] = 9;
-  return;
+  *(undefined4 *)this = 0;
+  *(undefined4 *)((int)this + 4) = 0;
+  *(undefined4 *)((int)this + 8) = 0;
+  *(undefined4 *)((int)this + 0xc) = 0;
+  *(undefined4 *)((int)this + 0x10) = 0x32;
+  *(undefined4 *)((int)this + 0x14) = 100;
+  *(undefined4 *)((int)this + 0x18) = 100;
+  *(undefined4 *)((int)this + 0x1c) = 0x32;
+  *(undefined4 *)((int)this + 0x20) = 0x50;
+  *(undefined4 *)((int)this + 0x24) = 0;
+  *(undefined4 *)((int)this + 0x28) = 0;
+  *(undefined4 *)((int)this + 0x2c) = 9;
+  return this;
 }
 
 
@@ -36,32 +34,36 @@ void OptionsWidget_initDefaults(void)
  */
 /* Global::OptionsWidget_dispatchEvent @ 004cf220 */
 
-void OptionsWidget_dispatchEvent(undefined4 *name,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void __thiscall
+OptionsWidget_dispatchEvent(void *this,ushort *param_1,int param_2,undefined4 param_3,undefined4 param_4,
+            undefined4 param_5,undefined4 param_6)
 
 {
-  undefined4 *namePtr;
   int cmp;
-  int in_ECX;
+  ushort *puVar2;
   int *child;
+  undefined8 uVar4;
   
-  if (*(int *)(in_ECX + 0x40) != 0) {
-    namePtr = name;
-    if (7 < (uint)name[5]) {
-      namePtr = (undefined4 *)*name;
+  cmp = *(int *)((int)this + 0x40);
+  if (cmp != 0) {
+    puVar2 = param_1;
+    if (7 < *(uint *)(param_1 + 10)) {
+      puVar2 = *(ushort **)param_1;
     }
-    cmp = u16string_compare(0,*(undefined4 *)(*(int *)(in_ECX + 0x40) + 0x1c),namePtr,name[4]);
-    if (cmp == 0) {
+    uVar4 = u16string_compare((void *)(cmp + 0xc),0,*(uint *)(cmp + 0x1c),puVar2,
+                         *(uint *)(param_1 + 8));
+    if ((int)uVar4 == 0) {
       plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
-                (param_2,param_3,param_4,param_5,param_6,1);
+                (*(MemberFunctionConnection<cube::OptionsWidget> **)((int)this + 0x40),param_2,
+                 param_3,param_4,param_5,param_6,1);
     }
   }
-  child = (int *)**(int **)(in_ECX + 0x2c);
-  if (child != *(int **)(in_ECX + 0x2c)) {
+  child = (int *)**(int **)((int)this + 0x2c);
+  if (child != *(int **)((int)this + 0x2c)) {
     do {
-      OptionsWidget_dispatchEvent(name,param_2,param_3,param_4,param_5,param_6);
+      OptionsWidget_dispatchEvent((void *)child[2],param_1,param_2,param_3,param_4,param_5,param_6);
       child = (int *)*child;
-    } while (child != (int *)*(int *)(in_ECX + 0x2c));
+    } while (child != (int *)*(int *)((int)this + 0x2c));
   }
   return;
 }
@@ -71,18 +73,19 @@ void OptionsWidget_dispatchEvent(undefined4 *name,undefined4 param_2,undefined4 
 
 /* plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0 @ 004cf2a0 */
 
-void plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6)
+void __thiscall
+plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
+          (MemberFunctionConnection<cube::OptionsWidget> *this,int param_1,undefined4 param_2,
+          undefined4 param_3,undefined4 param_4,undefined4 param_5,undefined4 param_6)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
-  undefined4 *slot;
-  undefined4 *connection;
   int *childNode;
+  undefined4 *puVar4;
   int *childList;
   undefined4 local_18;
+  MemberFunctionConnection<cube::OptionsWidget> *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -91,31 +94,33 @@ void plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
   puStack_c = &LAB_006e1e48;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  slot = (undefined4 *)rbtree_findOrInsert_intKey(&param_1);
-  if ((void *)*slot != (void *)0x0) {
-    operator_delete((void *)*slot);
+  local_14 = this;
+  childNode = rbtree_findOrInsert_intKey(this + 0x150,&param_1);
+  if ((void *)*childNode != (void *)0x0) {
+    operator_delete((void *)*childNode);
   }
-  connection = operator_new(0x18);
+  puVar4 = operator_new(0x18);
   uVar2 = param_5;
   uVar1 = param_2;
-  if (connection == (undefined4 *)0x0) {
-    connection = (undefined4 *)0x0;
+  if (puVar4 == (undefined4 *)0x0) {
+    puVar4 = (undefined4 *)0x0;
   }
   else {
-    *(char *)(connection + 1) = (char)param_6;
-    *connection = vftable;
-    connection[2] = param_2;
-    connection[4] = param_3;
-    connection[5] = param_4;
+    *(char *)(puVar4 + 1) = (char)param_6;
+    *puVar4 = vftable;
+    puVar4[2] = param_2;
+    puVar4[4] = param_3;
+    puVar4[5] = param_4;
   }
-  *slot = connection;
+  *childNode = (int)puVar4;
   if ((char)param_5 != '\0') {
-    tree_clear(&childList);
+    tree_clear(local_14,&childList);
     local_8 = 0;
     childNode = (int *)*childList;
     if (childNode != childList) {
       do {
-        ctor_0(param_1,uVar1,param_3,param_4,uVar2,param_6);
+        ctor_0((MemberFunctionConnection<cube::OptionsWidget> *)childNode[2],param_1,uVar1,param_3,
+               param_4,uVar2,param_6);
         childNode = (int *)*childNode;
       } while (childNode != childList);
     }
@@ -137,13 +142,16 @@ void plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
 
 /* cube::OptionsWidget::ctor_0 @ 004cf3c0 */
 
-void cube::OptionsWidget::ctor_0
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5)
+undefined4 __thiscall
+cube::OptionsWidget::ctor_0
+          (OptionsWidget *this,undefined4 param_1,uint param_2,undefined4 param_3,int param_4,
+          int param_5,void *param_6)
 
 {
   uint uVar1;
-  undefined4 widget;
-  undefined4 *self;
+  int iVar2;
+  void *pvVar3;
+  undefined8 uVar4;
   void *local_44 [5];
   uint local_30;
   void *local_2c [4];
@@ -163,394 +171,397 @@ void cube::OptionsWidget::ctor_0
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
   local_14 = uVar1;
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_2c,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,local_2c);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,local_2c);
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  *self = vftable;
-  self[9] = vftable;
-  self[0x58] = 0;
-  self[0x59] = 0;
-  self[0x5a] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = 0;
+  *(undefined4 *)(this + 0x168) = 0;
   local_8._0_1_ = 3;
-  self[0x5b] = param_3;
-  OptionsWidget_initDefaults(uVar1);
-  self[0x81] = 0;
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x5c] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  *(undefined4 *)(this + 0x16c) = param_3;
+  OptionsWidget_initDefaults(this + 0x1d4);
+  *(undefined4 *)(this + 0x204) = 0;
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x170) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))(uVar1);
+  Node_set_style_slot(*(void **)(this + 0x170),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x170),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 4;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4570,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x170),(ushort *)local_2c,2,this,&LAB_004d4570,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x5d] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x174) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x174),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x174),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 5;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d45b0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x174),(ushort *)local_2c,2,this,&LAB_004d45b0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x5e] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x178) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x178),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x178),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 6;
-  OptionsWidget_dispatchEvent(local_2c,2,self,UiCarousel_selectPrev,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x178),(ushort *)local_2c,2,this,UiCarousel_selectPrev,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x5f] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x17c) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x17c),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x17c),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 7;
-  OptionsWidget_dispatchEvent(local_2c,2,self,UiCarousel_selectNext,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x17c),(ushort *)local_2c,2,this,UiCarousel_selectNext,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x60] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x180) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x180),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x180),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 8;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4430,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x180),(ushort *)local_2c,2,this,&LAB_004d4430,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x61] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x184) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x184),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x184),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 9;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4450,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x184),(ushort *)local_2c,2,this,&LAB_004d4450,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x62] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x188) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x188),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x188),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 10;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4690,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x188),(ushort *)local_2c,2,this,&LAB_004d4690,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[99] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x18c) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x18c),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x18c),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 0xb;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d46b0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x18c),(ushort *)local_2c,2,this,&LAB_004d46b0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[100] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 400) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 400),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 400),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 0xc;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4da0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 400),(ushort *)local_2c,2,this,&LAB_004d4da0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x65] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x194) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x194),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x194),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 0xd;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4dc0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x194),(ushort *)local_2c,2,this,&LAB_004d4dc0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x66] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x198) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x198),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x198),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 0xe;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4610,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x198),(ushort *)local_2c,2,this,&LAB_004d4610,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x67] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x19c) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x19c),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x19c),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 0xf;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4630,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x19c),(ushort *)local_2c,2,this,&LAB_004d4630,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x68] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x1a0) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1a0),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1a0),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 0x10;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d44d0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1a0),(ushort *)local_2c,2,this,&LAB_004d44d0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x69] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x1a4) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1a4),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1a4),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 0x11;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d44f0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1a4),(ushort *)local_2c,2,this,&LAB_004d44f0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6a] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x1a8) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1a8),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1a8),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"leftbutton",10);
+  u16string_assignPtrLen(local_2c,L"leftbutton",10);
   local_8._0_1_ = 0x12;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4490,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1a8),(ushort *)local_2c,2,this,&LAB_004d4490,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6b] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x1ac) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1ac),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1ac),pvVar3);
   local_18 = 7;
   local_1c = 0;
   local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-  u16string_assignPtrLen(L"rightbutton",0xb);
+  u16string_assignPtrLen(local_2c,L"rightbutton",0xb);
   local_8._0_1_ = 0x13;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d44b0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1ac),(ushort *)local_2c,2,this,&LAB_004d44b0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6c] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"leftbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x1b0) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1b0),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1b0),pvVar3);
+  u16string_assignCStr(local_2c,L"leftbutton");
   local_8._0_1_ = 0x14;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d45d0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1b0),(ushort *)local_2c,2,this,&LAB_004d45d0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6d] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"rightbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x1b4) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1b4),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1b4),pvVar3);
+  u16string_assignCStr(local_2c,L"rightbutton");
   local_8._0_1_ = 0x15;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d45d0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1b4),(ushort *)local_2c,2,this,&LAB_004d45d0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6e] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"leftbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x1b8) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1b8),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1b8),pvVar3);
+  u16string_assignCStr(local_2c,L"leftbutton");
   local_8._0_1_ = 0x16;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4530,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1b8),(ushort *)local_2c,2,this,&LAB_004d4530,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x6f] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"rightbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x1bc) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1bc),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1bc),pvVar3);
+  u16string_assignCStr(local_2c,L"rightbutton");
   local_8._0_1_ = 0x17;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4550,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1bc),(ushort *)local_2c,2,this,&LAB_004d4550,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x70] = widget;
-  widget = (**(code **)(**(int **)(param_4 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_4 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"leftbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_4,param_2);
+  *(int *)(this + 0x1c0) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1c0),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_4 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1c0),pvVar3);
+  u16string_assignCStr(local_2c,L"leftbutton");
   local_8._0_1_ = 0x18;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d45f0,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1c0),(ushort *)local_2c,2,this,&LAB_004d45f0,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree_v2(param_2);
-  self[0x71] = widget;
-  widget = (**(code **)(**(int **)(param_5 + 0x38) + 8))();
-  Node_set_style_slot(widget);
-  widget = (**(code **)(**(int **)(param_5 + 0x3c) + 8))();
-  Node_set_font_slot(widget);
-  u16string_assignCStr(L"rightbutton");
+  iVar2 = Node_clone_subtree_v2((void *)param_5,param_2);
+  *(int *)(this + 0x1c4) = iVar2;
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x38) + 8))();
+  Node_set_style_slot(*(void **)(this + 0x1c4),pvVar3);
+  pvVar3 = (void *)(**(code **)(**(int **)(param_5 + 0x3c) + 8))();
+  Node_set_font_slot(*(void **)(this + 0x1c4),pvVar3);
+  u16string_assignCStr(local_2c,L"rightbutton");
   local_8._0_1_ = 0x19;
-  OptionsWidget_dispatchEvent(local_2c,2,self,&LAB_004d4600,0,1);
+  OptionsWidget_dispatchEvent(*(void **)(this + 0x1c4),(ushort *)local_2c,2,this,&LAB_004d4600,0,1);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  widget = Node_clone_subtree(param_2);
-  self[0x72] = widget;
-  widget = Node_clone_subtree(param_2);
-  self[0x73] = widget;
-  widget = Node_clone_subtree(param_2);
-  self[0x74] = widget;
-  Widget_measureContentEntry(0x42dc0000,0x41700000,1);
-  u16string_assignCStr(L"Apply");
+  iVar2 = Node_clone_subtree(param_6,param_2);
+  *(int *)(this + 0x1c8) = iVar2;
+  iVar2 = Node_clone_subtree(param_6,param_2);
+  *(int *)(this + 0x1cc) = iVar2;
+  iVar2 = Node_clone_subtree(param_6,param_2);
+  *(int *)(this + 0x1d0) = iVar2;
+  Widget_measureContentEntry(*(void **)(*(int *)(this + 0x1c8) + 0x40),0x42dc0000,0x41700000,1);
+  u16string_assignCStr(local_2c,L"Apply");
   local_8._0_1_ = 0x1a;
-  Node_select_glyph_by_name(local_2c);
+  Node_select_glyph_by_name(*(void **)(this + 0x1c8),(ushort *)local_2c);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  Widget_measureContentEntry(0x42dc0000,0x41700000,1);
-  u16string_assignCStr(&DAT_007033d0);
+  Widget_measureContentEntry(*(void **)(*(int *)(this + 0x1cc) + 0x40),0x42dc0000,0x41700000,1);
+  u16string_assignCStr(local_2c,(short *)&DAT_007033d0);
   local_8._0_1_ = 0x1b;
-  Node_select_glyph_by_name(local_2c);
+  Node_select_glyph_by_name(*(void **)(this + 0x1cc),(ushort *)local_2c);
   local_8._0_1_ = 3;
   if (7 < local_18) {
     operator_delete(local_2c[0]);
   }
-  Widget_measureContentEntry(0x42dc0000,0x41700000,1);
-  u16string_assignCStr(L"Cancel");
+  Widget_measureContentEntry(*(void **)(*(int *)(this + 0x1d0) + 0x40),0x42dc0000,0x41700000,1);
+  u16string_assignCStr(local_44,L"Cancel");
   local_8._0_1_ = 0x1c;
-  Node_select_glyph_by_name(local_44);
+  Node_select_glyph_by_name(*(void **)(this + 0x1d0),(ushort *)local_44);
   local_8 = CONCAT31(local_8._1_3_,3);
   if (7 < local_30) {
     operator_delete(local_44[0]);
   }
   plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
-            (2,self,&LAB_004d4470,0,1,1);
-  plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0(2,self,OptionsMenu_applyAndClearSelection,0,1,1)
-  ;
+            (*(MemberFunctionConnection<cube::OptionsWidget> **)(*(int *)(this + 0x1c8) + 0x40),2,
+             this,&LAB_004d4470,0,1,1);
   plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
-            (2,self,&LAB_004d4510,0,1,1);
+            (*(MemberFunctionConnection<cube::OptionsWidget> **)(*(int *)(this + 0x1cc) + 0x40),2,
+             this,OptionsMenu_applyAndClearSelection,0,1,1);
+  plasma::Widget::MemberFunctionConnection<cube::OptionsWidget>::ctor_0
+            (*(MemberFunctionConnection<cube::OptionsWidget> **)(*(int *)(this + 0x1d0) + 0x40),2,
+             this,&LAB_004d4510,0,1,1);
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar4 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return (int)uVar4;
 }
 
 
@@ -558,100 +569,148 @@ void cube::OptionsWidget::ctor_0
 
 /* cube::OptionsWidget::vfunc_10 @ 004d46d0 */
 
-void cube::OptionsWidget::vfunc_10(void)
+void __thiscall cube::OptionsWidget::vfunc_10(OptionsWidget *this)
 
 {
-  float itemWidth;
-  float labelWidth;
-  float fVar3;
-  float slotHeight;
-  undefined4 uVar5;
-  undefined4 uVar6;
+  void *pvVar1;
+  void *this_00;
+  float *unaff_EDI;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float extraout_ST0_03;
+  float extraout_ST0_04;
+  float extraout_ST0_05;
+  float extraout_ST0_06;
+  float extraout_ST0_07;
+  float extraout_ST0_08;
+  float extraout_ST0_09;
+  float extraout_ST0_10;
+  float extraout_ST0_11;
+  float extraout_ST0_12;
+  float extraout_ST0_13;
+  float extraout_ST0_14;
+  float extraout_ST0_15;
+  float extraout_ST0_16;
+  float extraout_ST0_17;
+  float extraout_ST0_18;
+  float extraout_ST0_19;
+  float extraout_ST0_20;
+  float extraout_ST0_21;
+  float extraout_ST0_22;
+  float extraout_ST0_23;
+  float extraout_ST0_24;
+  float extraout_ST0_25;
+  float extraout_ST0_26;
+  float extraout_ST0_27;
+  float extraout_ST0_28;
+  float extraout_ST0_29;
+  float extraout_ST0_30;
+  float *pfVar2;
+  undefined4 uVar3;
+  float *pfVar4;
   
-  Widget_setScroll(0x43700000,0x41400000,1);
-  uVar6 = 1;
-  uVar5 = 0x41400000;
-  itemWidth = (float)Widget_measureGuarded(0x41400000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x42280000,1);
-  uVar6 = 1;
-  uVar5 = 0x42280000;
-  itemWidth = (float)Widget_measureGuarded(0x42280000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x42900000,1);
-  uVar6 = 1;
-  uVar5 = 0x42900000;
-  itemWidth = (float)Widget_measureGuarded(0x42900000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x42cc0000,1);
-  uVar6 = 1;
-  uVar5 = 0x42cc0000;
-  itemWidth = (float)Widget_measureGuarded(0x42cc0000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x43040000,1);
-  uVar6 = 1;
-  uVar5 = 0x43040000;
-  itemWidth = (float)Widget_measureGuarded(0x43040000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x43220000,1);
-  uVar6 = 1;
-  uVar5 = 0x43220000;
-  itemWidth = (float)Widget_measureGuarded(0x43220000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x43400000,1);
-  uVar6 = 1;
-  uVar5 = 0x43400000;
-  itemWidth = (float)Widget_measureGuarded(0x43400000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x435e0000,1);
-  uVar6 = 1;
-  uVar5 = 0x435e0000;
-  itemWidth = (float)Widget_measureGuarded();
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x437c0000,1);
-  uVar6 = 1;
-  uVar5 = 0x437c0000;
-  itemWidth = (float)Widget_measureGuarded(0x437c0000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x438d0000,1);
-  uVar6 = 1;
-  uVar5 = 0x438d0000;
-  itemWidth = (float)Widget_measureGuarded();
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  Widget_setScroll(0x43700000,0x439c0000,1);
-  uVar6 = 1;
-  uVar5 = 0x439c0000;
-  itemWidth = (float)Widget_measureGuarded(0x439c0000,1);
-  labelWidth = (float)Widget_measureGuarded();
-  Widget_setScroll(((float)itemWidth - (float)labelWidth) - 15.0f,uVar5,uVar6);
-  uVar5 = 1;
-  itemWidth = (float)Widget_measure(1);
-  labelWidth = (float)Widget_measure();
-  Widget_setScroll(0x41a00000,((float)itemWidth - (float)labelWidth) - 20.0f,uVar5);
-  itemWidth = (float)Widget_measureGuarded();
-  uVar5 = 1;
-  labelWidth = (float)Widget_measure(1);
-  fVar3 = (float)Widget_measure();
-  slotHeight = ((float)labelWidth - (float)fVar3) - 20.0f;
-  labelWidth = (float)Widget_measureGuarded(slotHeight);
-  Widget_setScroll((((float)itemWidth - 40.0f) - (float)labelWidth) * 0.5f + 20.0f,slotHeight,uVar5);
-  itemWidth = (float)Widget_measureGuarded();
-  uVar5 = 1;
-  labelWidth = (float)Widget_measure(1);
-  fVar3 = (float)Widget_measure();
-  slotHeight = ((float)labelWidth - (float)fVar3) - 20.0f;
-  labelWidth = (float)Widget_measureGuarded(slotHeight);
-  Widget_setScroll(((float)itemWidth - 20.0f) - (float)labelWidth,slotHeight,uVar5);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x170) + 0x40),0x43700000,0x41400000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x174) + 0x40);
+  pfVar2 = (float *)0x41400000;
+  Widget_measureGuarded(this,(float *)0x41400000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0 - (float)extraout_ST0_00) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x178) + 0x40),0x43700000,0x42280000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x17c) + 0x40);
+  pfVar2 = (float *)0x42280000;
+  Widget_measureGuarded(this,(float *)0x42280000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_01 - (float)extraout_ST0_02) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x180) + 0x40),0x43700000,0x42900000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x184) + 0x40);
+  pfVar2 = (float *)0x42900000;
+  Widget_measureGuarded(this,(float *)0x42900000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_03 - (float)extraout_ST0_04) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x188) + 0x40),0x43700000,0x42cc0000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x18c) + 0x40);
+  pfVar2 = (float *)0x42cc0000;
+  Widget_measureGuarded(this,(float *)0x42cc0000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_05 - (float)extraout_ST0_06) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 400) + 0x40),0x43700000,0x43040000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x194) + 0x40);
+  pfVar2 = (float *)0x43040000;
+  Widget_measureGuarded(this,(float *)0x43040000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_07 - (float)extraout_ST0_08) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x198) + 0x40),0x43700000,0x43220000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x19c) + 0x40);
+  pfVar2 = (float *)0x43220000;
+  Widget_measureGuarded(this,(float *)0x43220000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_09 - (float)extraout_ST0_10) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x1a0) + 0x40),0x43700000,0x43400000,1);
+  pvVar1 = *(void **)(*(int *)(this + 0x1a4) + 0x40);
+  uVar3 = 1;
+  pfVar2 = (float *)0x43400000;
+  Widget_measureGuarded(this,(float *)0x43400000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_11 - (float)extraout_ST0_12) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x1a8) + 0x40),0x43700000,0x435e0000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x1ac) + 0x40);
+  pfVar2 = (float *)0x435e0000;
+  Widget_measureGuarded(this,(float *)0x435e0000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_13 - (float)extraout_ST0_14) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x1b0) + 0x40),0x43700000,0x437c0000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x1b4) + 0x40);
+  pfVar2 = (float *)0x437c0000;
+  Widget_measureGuarded(this,(float *)0x437c0000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_15 - (float)extraout_ST0_16) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x1b8) + 0x40),0x43700000,0x438d0000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x1bc) + 0x40);
+  pfVar2 = (float *)0x438d0000;
+  Widget_measureGuarded(this,(float *)0x438d0000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_17 - (float)extraout_ST0_18) - 15.0f,pfVar2,uVar3);
+  Widget_setScroll(*(void **)(*(int *)(this + 0x1c0) + 0x40),0x43700000,0x439c0000,1);
+  uVar3 = 1;
+  pvVar1 = *(void **)(*(int *)(this + 0x1c4) + 0x40);
+  pfVar2 = (float *)0x439c0000;
+  Widget_measureGuarded(this,(float *)0x439c0000);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,((float)extraout_ST0_19 - (float)extraout_ST0_20) - 15.0f,pfVar2,uVar3);
+  pfVar2 = (float *)0x1;
+  pvVar1 = *(void **)(*(int *)(this + 0x1c8) + 0x40);
+  Widget_measure(this,(float *)0x1);
+  Widget_measure(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,0x41a00000,((float)extraout_ST0_21 - (float)extraout_ST0_22) - 20.0f,pfVar2);
+  pvVar1 = *(void **)(*(int *)(this + 0x1cc) + 0x40);
+  Widget_measureGuarded(this,unaff_EDI);
+  pfVar4 = (float *)0x1;
+  Widget_measure(this,(float *)0x1);
+  Widget_measure(pvVar1,pfVar4);
+  pfVar2 = (float *)(((float)extraout_ST0_24 - (float)extraout_ST0_25) - 20.0f);
+  Widget_measureGuarded(pvVar1,pfVar2);
+  Widget_setScroll(pvVar1,(((float)extraout_ST0_23 - 40.0f) - (float)extraout_ST0_26) * 0.5f + 20.0f,pfVar2
+               ,pfVar4);
+  pvVar1 = *(void **)(*(int *)(this + 0x1cc) + 0x40);
+  this_00 = *(void **)(*(int *)(this + 0x1d0) + 0x40);
+  Widget_measureGuarded(this,unaff_EDI);
+  pfVar4 = (float *)0x1;
+  Widget_measure(this,(float *)0x1);
+  Widget_measure(pvVar1,pfVar4);
+  pfVar2 = (float *)(((float)extraout_ST0_28 - (float)extraout_ST0_29) - 20.0f);
+  Widget_measureGuarded(this_00,pfVar2);
+  Widget_setScroll(this_00,((float)extraout_ST0_27 - 20.0f) - (float)extraout_ST0_30,pfVar2,pfVar4);
   return;
 }
 

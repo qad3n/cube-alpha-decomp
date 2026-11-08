@@ -3,8 +3,8 @@
 #define CUBE_WORLD_REGION_H
 #include "../include/cube_types.h"
 
-void cube::Region::ctor_0(void);
-void cube::Region::ctor_1(void);
-void cube::Region::vfunc_0(byte param_1);
+Region * __thiscall cube::Region::ctor_0(Region *this);
+void __thiscall cube::Region::ctor_1(Region *this);
+Region * __thiscall cube::Region::vfunc_0(Region *this,byte param_1);
 
 #endif

@@ -3,15 +3,15 @@
 
 /* cube::SpeechWidget::ctor_0 @ 004e5c90 */
 
-void cube::SpeechWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 __thiscall
+cube::SpeechWidget::ctor_0(SpeechWidget *this,undefined4 param_1,int param_2,undefined4 param_3)
 
 {
-  uint cookie;
-  undefined4 *self;
+  undefined8 uVar1;
   void *local_8c [4];
   undefined4 local_7c;
   uint local_78;
-  undefined1 local_74 [64];
+  undefined4 local_74 [16];
   undefined4 local_34;
   undefined4 local_30;
   undefined4 local_2c;
@@ -28,37 +28,36 @@ void cube::SpeechWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e9e39;
   local_10 = ExceptionList;
-  cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
   local_78 = 7;
   local_7c = 0;
   local_8c[0] = (void *)((uint)local_8c[0] & 0xffff0000);
-  local_14 = cookie;
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_8c,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,local_8c);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,local_8c);
   if (7 < local_78) {
     operator_delete(local_8c[0]);
   }
-  *self = vftable;
-  self[9] = vftable;
-  self[0x58] = 0;
-  self[0x59] = 0;
-  self[0x5a] = 0;
-  self[0x5b] = 0;
-  self[0x5c] = 0;
-  self[0x5e] = 0;
-  self[0x5f] = 0;
-  self[0x60] = 0;
-  self[0x61] = 0;
-  self[0x62] = 0;
-  self[0x6f] = 7;
-  self[0x6e] = 0;
-  *(undefined2 *)(self + 0x6a) = 0;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = 0;
+  *(undefined4 *)(this + 0x168) = 0;
+  *(undefined4 *)(this + 0x16c) = 0;
+  *(undefined4 *)(this + 0x170) = 0;
+  *(undefined4 *)(this + 0x178) = 0;
+  *(undefined4 *)(this + 0x17c) = 0;
+  *(undefined4 *)(this + 0x180) = 0;
+  *(undefined4 *)(this + 0x184) = 0;
+  *(undefined4 *)(this + 0x188) = 0;
+  *(undefined4 *)(this + 0x1bc) = 7;
+  *(undefined4 *)(this + 0x1b8) = 0;
+  *(undefined2 *)(this + 0x1a8) = 0;
   local_8 = CONCAT31(local_8._1_3_,5);
-  self[0x75] = 0x28;
-  self[0x76] = param_3;
-  mat4_identity(cookie);
+  *(undefined4 *)(this + 0x1d4) = 0x28;
+  *(undefined4 *)(this + 0x1d8) = param_3;
+  mat4_identity(local_74);
   local_24 = 0x43660000;
   local_20 = 0x43340000;
   local_34 = 0x41200000;
@@ -67,13 +66,13 @@ void cube::SpeechWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4
   local_18 = 0x43480000;
   local_2c = 0;
   local_28 = 0;
-  SpeechWidget_setBounds(&local_2c,&local_1c,&local_34,&local_24,local_74);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
-  self[0x70] = 0xe;
-  self[0x71] = 3;
+  SpeechWidget_setBounds(this,&local_2c,&local_1c,&local_34,&local_24,local_74);
+  u16string_assignPtrLen(this + 0x1a8,L"resource1.dat",0xd);
+  *(undefined4 *)(this + 0x1c0) = 0xe;
+  *(undefined4 *)(this + 0x1c4) = 3;
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar1 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return (int)uVar1;
 }
 
 
@@ -85,24 +84,23 @@ void cube::SpeechWidget::ctor_0(undefined4 param_1,undefined4 param_2,undefined4
  */
 /* Global::SpeechWidget_dtor @ 004e5ec0 */
 
-void SpeechWidget_dtor(void)
+void __thiscall SpeechWidget_dtor(void *this)
 
 {
-  int self;
   undefined1 dummy;
   
-  if (7 < *(uint *)(self + 0x1bc)) {
-    operator_delete(*(void **)(self + 0x1a8));
+  if (7 < *(uint *)((int)this + 0x1bc)) {
+    operator_delete(*(void **)((int)this + 0x1a8));
   }
-  *(undefined4 *)(self + 0x1bc) = 7;
-  *(undefined4 *)(self + 0x1b8) = 0;
-  *(undefined2 *)(self + 0x1a8) = 0;
-  if (*(int *)(self + 0x178) != 0) {
-    dtor_stringRange_0x18(*(int *)(self + 0x178),*(undefined4 *)(self + 0x17c),&dummy);
-    operator_delete(*(void **)(self + 0x178));
+  *(undefined4 *)((int)this + 0x1bc) = 7;
+  *(undefined4 *)((int)this + 0x1b8) = 0;
+  *(undefined2 *)((int)this + 0x1a8) = 0;
+  if (*(int *)((int)this + 0x178) != 0) {
+    dtor_stringRange_0x18(*(int *)((int)this + 0x178),*(undefined4 *)((int)this + 0x17c),&dummy);
+    operator_delete(*(void **)((int)this + 0x178));
   }
-  vector_destroy_stringElems();
-  plasma::Widget::ctor_0();
+  vector_destroy_stringElems((void *)((int)this + 0x160));
+  plasma::Widget::ctor_0(this);
   return;
 }
 
@@ -111,16 +109,14 @@ void SpeechWidget_dtor(void)
 
 /* cube::SpeechWidget::vfunc_0 @ 004e5f60 */
 
-void cube::SpeechWidget::vfunc_0(byte param_1)
+SpeechWidget * __thiscall cube::SpeechWidget::vfunc_0(SpeechWidget *this,byte param_1)
 
 {
-  void *in_ECX;
-  
-  SpeechWidget_dtor();
+  SpeechWidget_dtor(this);
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -128,22 +124,23 @@ void cube::SpeechWidget::vfunc_0(byte param_1)
 
 /* cube::SpeechWidget::vfunc_1 @ 004e5f90 */
 
-void cube::SpeechWidget::vfunc_1(void)
+void __thiscall cube::SpeechWidget::vfunc_1(SpeechWidget *this)
 
 {
-  float fontSize;
+  float fVar1;
   char cVar2;
   int iVar3;
   int *lineNode;
-  int iVar5;
-  undefined4 *puVar6;
-  int in_ECX;
+  void *this_00;
+  undefined4 *puVar5;
+  int iVar6;
   int charIndex;
+  float extraout_ST0;
   float fVar8;
-  float posX;
-  float fVar10;
+  float fVar9;
+  float *__return_storage_ptr__;
   int cursorX;
-  undefined1 first;
+  char local_ed;
   undefined1 local_ec [64];
   float local_ac [2];
   float local_a4 [2];
@@ -188,64 +185,64 @@ void cube::SpeechWidget::vfunc_1(void)
   local_10 = ExceptionList;
   local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  if ((-1 < *(int *)(in_ECX + 0x170)) &&
-     (*(int *)(in_ECX + 0x170) < *(int *)(in_ECX + 0x164) - *(int *)(in_ECX + 0x160) >> 3)) {
-    *(undefined4 *)(in_ECX + 0x1c8) = 0;
-    *(undefined4 *)(in_ECX + 0x1cc) = 0;
-    *(undefined4 *)(in_ECX + 0x1d0) = 0;
-    (**(code **)(**(int **)(in_ECX + 4) + 0x40))(*(undefined4 *)(in_ECX + 0x148),local_14);
-    first = 1;
-    lineNode = (int *)**(int **)(*(int *)(in_ECX + 0x160) + *(int *)(in_ECX + 0x170) * 8);
-    if (lineNode != *(int **)(*(int *)(in_ECX + 0x160) + *(int *)(in_ECX + 0x170) * 8)) {
+  if ((-1 < *(int *)(this + 0x170)) &&
+     (*(int *)(this + 0x170) < *(int *)(this + 0x164) - *(int *)(this + 0x160) >> 3)) {
+    *(undefined4 *)(this + 0x1c8) = 0;
+    *(undefined4 *)(this + 0x1cc) = 0;
+    __return_storage_ptr__ = *(float **)(this + 0x148);
+    *(undefined4 *)(this + 0x1d0) = 0;
+    (**(code **)(**(int **)(this + 4) + 0x40))(__return_storage_ptr__,local_14);
+    local_ed = '\x01';
+    lineNode = (int *)**(int **)(*(int *)(this + 0x160) + *(int *)(this + 0x170) * 8);
+    if (lineNode != *(int **)(*(int *)(this + 0x160) + *(int *)(this + 0x170) * 8)) {
       do {
-        cVar2 = SpeechWidget_render_text(lineNode + 2,lineNode + 8,&first);
+        cVar2 = SpeechWidget_render_text(this,lineNode + 2,lineNode + 8,&local_ed);
         if (cVar2 == '\0') break;
         lineNode = (int *)*lineNode;
-      } while (lineNode != (int *)*(int *)(*(int *)(in_ECX + 0x160) + *(int *)(in_ECX + 0x170) * 8));
+      } while (lineNode != (int *)*(int *)(*(int *)(this + 0x160) + *(int *)(this + 0x170) * 8));
     }
-    if (*(int *)(in_ECX + 0x174) / 3 != *(int *)(in_ECX + 0x1d0) / 3) {
-      iVar5 = *(int *)(*(int *)(in_ECX + 0x1d8) + 0x8006d0);
+    if (*(int *)(this + 0x174) / 3 != *(int *)(this + 0x1d0) / 3) {
+      charIndex = *(int *)(*(int *)(this + 0x1d8) + 0x8006d0);
       iVar3 = rand();
-      playHitSoundAtPos(0x32,iVar5 + 0x10,0x3f800000,((float)iVar3 * 0.5f) / 32767.0f + 1.0f);
+      playHitSoundAtPos(*(void **)(this + 0x1d8),0x32,(uint *)(charIndex + 0x10),1.0f,
+                   ((float)iVar3 * 0.5f) / 32767.0f + 1.0f);
     }
-    iVar5 = *(int *)(in_ECX + 0x170);
-    *(undefined4 *)(in_ECX + 0x174) = *(undefined4 *)(in_ECX + 0x1d0);
-    if ((iVar5 < 0) ||
-       (iVar3 = *(int *)(in_ECX + 0x160), *(int *)(in_ECX + 0x164) - iVar3 >> 3 <= iVar5)) {
-      charIndex = 0;
+    charIndex = *(int *)(this + 0x170);
+    *(undefined4 *)(this + 0x174) = *(undefined4 *)(this + 0x1d0);
+    if ((charIndex < 0) ||
+       (iVar3 = *(int *)(this + 0x160), *(int *)(this + 0x164) - iVar3 >> 3 <= charIndex)) {
+      iVar6 = 0;
     }
     else {
-      charIndex = 0;
-      lineNode = (int *)**(int **)(iVar3 + iVar5 * 8);
-      if (lineNode != *(int **)(iVar3 + iVar5 * 8)) {
+      iVar6 = 0;
+      lineNode = (int *)**(int **)(iVar3 + charIndex * 8);
+      if (lineNode != *(int **)(iVar3 + charIndex * 8)) {
         do {
-          charIndex = charIndex + 1 + lineNode[6];
+          iVar6 = iVar6 + 1 + lineNode[6];
           lineNode = (int *)*lineNode;
-        } while (lineNode != (int *)*(int *)(iVar3 + iVar5 * 8));
+        } while (lineNode != (int *)*(int *)(iVar3 + charIndex * 8));
       }
-      charIndex = *(int *)(in_ECX + 0x1d4) * charIndex;
+      iVar6 = *(int *)(this + 0x1d4) * iVar6;
     }
-    if ((charIndex <= *(int *)(in_ECX + 0x16c)) &&
-       (*(int *)(in_ECX + 0x178) != *(int *)(in_ECX + 0x17c))) {
-      fVar8 = (float)security_cookie_guard_a();
+    if ((iVar6 <= *(int *)(this + 0x16c)) && (*(int *)(this + 0x178) != *(int *)(this + 0x17c))) {
+      lib_fn_627ce0(__return_storage_ptr__);
       cursorX = 0xf;
-      iVar5 = FontCache_find_or_create_scalable(in_ECX + 0x1a8);
-      if (iVar5 != 0) {
-        (**(code **)(**(int **)(in_ECX + 4) + 0x38))(local_ec);
-        iVar5 = *(int *)(*(int *)(in_ECX + 0x148) + 0x38);
-        iVar3 = *(int *)(iVar5 + 0x170);
-        iVar5 = *(int *)(iVar5 + 0x19c);
-        fontSize = *(float *)(iVar5 + iVar3 * 8);
-        charIndex = 0;
-        if (0 < (*(int *)(in_ECX + 0x17c) - *(int *)(in_ECX + 0x178)) / 0x18) {
-          posX = (float)(int)((float)fVar8 - 75.0f) + *(float *)(iVar5 + 4 + iVar3 * 8);
-          iVar5 = 0;
+      this_00 = (void *)FontCache_find_or_create_scalable(*(void **)(*(int *)(this + 4) + 0x34),this + 0x1a8);
+      if (this_00 != (void *)0x0) {
+        (**(code **)(**(int **)(this + 4) + 0x38))(local_ec);
+        charIndex = *(int *)(*(int *)(*(int *)(this + 0x148) + 0x38) + 0x170);
+        iVar3 = *(int *)(*(int *)(*(int *)(this + 0x148) + 0x38) + 0x19c);
+        fVar1 = *(float *)(iVar3 + charIndex * 8);
+        iVar6 = 0;
+        if (0 < (*(int *)(this + 0x17c) - *(int *)(this + 0x178)) / 0x18) {
+          fVar8 = (float)(int)((float)extraout_ST0 - 75.0f) + *(float *)(iVar3 + 4 + charIndex * 8);
+          charIndex = 0;
           do {
             local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
             local_18 = 7;
             local_1c = 0;
-            u16string_replaceRange(*(int *)(in_ECX + 0x178) + iVar5,0,0xffffffff);
-            fVar10 = (float)cursorX + fontSize;
+            u16string_replaceRange(local_2c,(undefined4 *)(*(int *)(this + 0x178) + charIndex),0,0xffffffff);
+            fVar9 = (float)cursorX + fVar1;
             local_8 = 0;
             local_3c = 0;
             local_38 = 0;
@@ -259,21 +256,21 @@ void cube::SpeechWidget::vfunc_1(void)
             local_78 = 0x3f800000;
             local_74 = 0x3f800000;
             local_70 = 0x3f800000;
-            Font_drawTextTransformed(local_2c,fVar10,posX,(float)*(int *)(in_ECX + 0x1c0),
-                         (float)*(int *)(in_ECX + 0x1c4),0,0,0,&local_7c,&local_4c,&local_3c,0,1);
-            if (charIndex == *(int *)(in_ECX + 0x184)) {
+            Font_drawTextTransformed(this_00,local_2c,fVar9,fVar8,(float)*(int *)(this + 0x1c0),
+                         (float)*(int *)(this + 0x1c4),0,0,0.0f,&local_7c,&local_4c,&local_3c,0,1);
+            if (iVar6 == *(int *)(this + 0x184)) {
               local_9c = 0;
               local_98 = 0x3f800000;
               local_94 = 0x3f800000;
               local_90 = 0x3f800000;
-              puVar6 = &local_9c;
+              puVar5 = &local_9c;
             }
             else {
               local_8c = 0x3f800000;
               local_88 = 0x3f800000;
               local_84 = 0x3f800000;
               local_80 = 0x3f800000;
-              puVar6 = &local_8c;
+              puVar5 = &local_8c;
             }
             local_6c = 0;
             local_68 = 0;
@@ -283,25 +280,25 @@ void cube::SpeechWidget::vfunc_1(void)
             local_58 = 0;
             local_54 = 0;
             local_50 = 0x3f800000;
-            Font_drawTextTransformed(local_2c,fVar10,posX,(float)*(int *)(in_ECX + 0x1c0),0,0,0,0,puVar6,
-                         &local_5c,&local_6c,0,1);
-            Font_measureTextScaled(local_2c,local_ec,(float)*(int *)(in_ECX + 0x1c0),0,0,0,0,local_a4,local_ac
-                         ,0,1,0xffffffff,0);
+            Font_drawTextTransformed(this_00,local_2c,fVar9,fVar8,(float)*(int *)(this + 0x1c0),0,0,0,0.0f,puVar5
+                         ,&local_5c,&local_6c,0,1);
+            Font_measureTextScaled(this_00,local_2c,local_ec,(float)*(int *)(this + 0x1c0),0,0,0,0.0f,local_a4,
+                         local_ac,0,1,0xffffffff,0);
             local_8 = 0xffffffff;
             cursorX = cursorX + 0x14 + (int)(local_ac[0] - local_a4[0]);
             if (7 < local_18) {
               operator_delete(local_2c[0]);
             }
             local_2c[0] = (void *)((uint)local_2c[0] & 0xffff0000);
-            charIndex = charIndex + 1;
-            iVar5 = iVar5 + 0x18;
+            iVar6 = iVar6 + 1;
+            charIndex = charIndex + 0x18;
             local_18 = 7;
             local_1c = 0;
-          } while (charIndex < (*(int *)(in_ECX + 0x17c) - *(int *)(in_ECX + 0x178)) / 0x18);
+          } while (iVar6 < (*(int *)(this + 0x17c) - *(int *)(this + 0x178)) / 0x18);
         }
       }
     }
-    (**(code **)(**(int **)(in_ECX + 4) + 0x44))(*(undefined4 *)(in_ECX + 0x148));
+    (**(code **)(**(int **)(this + 4) + 0x44))(*(undefined4 *)(this + 0x148));
   }
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
@@ -317,28 +314,28 @@ void cube::SpeechWidget::vfunc_1(void)
  */
 /* Global::SpeechWidget_render_text @ 004e65a0 */
 
-void SpeechWidget_render_text(int charSprite,undefined4 param_2,char *isSpace)
+undefined1 __thiscall SpeechWidget_render_text(void *this,undefined4 *param_1,undefined4 param_2,char *isSpace)
 
 {
-  float originX;
-  float originY;
+  float fVar1;
+  float fVar2;
   int iVar3;
   int iVar4;
   bool isPunct;
-  char matched;
-  uint uVar7;
+  uint uVar6;
   int maxChars;
+  void *this_00;
+  undefined4 *puVar8;
   int iVar9;
-  undefined4 uVar10;
-  int in_ECX;
-  float fVar11;
+  float extraout_ST0;
+  undefined8 uVar10;
   undefined1 local_a4 [64];
   float advance [2];
   float startX [2];
   undefined4 local_54;
   undefined4 local_44;
   uint local_40;
-  undefined1 local_3c [8];
+  undefined2 local_3c [4];
   undefined4 local_34;
   undefined4 local_30;
   undefined4 local_2c;
@@ -355,24 +352,28 @@ void SpeechWidget_render_text(int charSprite,undefined4 param_2,char *isSpace)
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e9ea8;
   local_10 = ExceptionList;
-  uVar7 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar6 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  local_14 = uVar7;
-  if (((*(int *)(charSprite + 0x10) == 0) ||
-      (maxChars = *(int *)(in_ECX + 0x16c) / *(int *)(in_ECX + 0x1d4), maxChars < *(int *)(in_ECX + 0x1d0)
-      )) || (iVar9 = FontCache_find_or_create_scalable(in_ECX + 0x1a8), iVar9 == 0)) goto LAB_004e69f8;
-  (**(code **)(**(int **)(in_ECX + 4) + 0x38))(local_a4,uVar7);
-  Font_measureTextScaled(charSprite,local_a4,(float)*(int *)(in_ECX + 0x1c0),0,0,0,0,startX,advance,0,1,
-               0xffffffff,0);
-  matched = wstring_equalsCI(charSprite,&DAT_007020b8);
-  if ((((matched == '\0') && (matched = wstring_equalsCI(charSprite,&DAT_007020bc), matched == '\0')) &&
-      ((matched = wstring_equalsCI(charSprite,&DAT_007020c0), matched == '\0' &&
-       ((matched = wstring_equalsCI(charSprite,&DAT_007020c4), matched == '\0' &&
-        (matched = wstring_equalsCI(charSprite,&DAT_007020c8), matched == '\0')))))) &&
-     (matched = wstring_equalsCI(charSprite,&DAT_007020cc), matched == '\0')) {
-    matched = wstring_equalsCI(charSprite,&DAT_00701ba8);
+  local_14 = uVar6;
+  if (((param_1[4] == 0) ||
+      (maxChars = *(int *)((int)this + 0x16c) / *(int *)((int)this + 0x1d4),
+      maxChars < *(int *)((int)this + 0x1d0))) ||
+     (this_00 = (void *)FontCache_find_or_create_scalable(*(void **)(*(int *)((int)this + 4) + 0x34),
+                                     (void *)((int)this + 0x1a8)), this_00 == (void *)0x0))
+  goto LAB_004e69f8;
+  (**(code **)(**(int **)((int)this + 4) + 0x38))(local_a4);
+  Font_measureTextScaled(this_00,param_1,local_a4,(float)*(int *)((int)this + 0x1c0),0,0,0,0.0f,startX,
+               advance,0,1,0xffffffff,0);
+  uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020b8);
+  if (((((char)uVar10 == '\0') &&
+       (uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020bc), (char)uVar10 == '\0')) &&
+      ((uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020c0), (char)uVar10 == '\0' &&
+       ((uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020c4), (char)uVar10 == '\0' &&
+        (uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020c8), (char)uVar10 == '\0')))))) &&
+     (uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020cc), (char)uVar10 == '\0')) {
+    uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_00701ba8);
     isPunct = false;
-    if (matched != '\0') goto LAB_004e6722;
+    if ((char)uVar10 != '\0') goto LAB_004e6722;
   }
   else {
 LAB_004e6722:
@@ -380,36 +381,36 @@ LAB_004e6722:
   }
   if (*isSpace == '\0') {
     if (isPunct) {
-      *(int *)(in_ECX + 0x1c8) = *(int *)(in_ECX + 0x1c8) + 3;
+      *(int *)((int)this + 0x1c8) = *(int *)((int)this + 0x1c8) + 3;
     }
     else {
-      *(int *)(in_ECX + 0x1c8) = *(int *)(in_ECX + 0x1c8) + 0xe;
+      *(int *)((int)this + 0x1c8) = *(int *)((int)this + 0x1c8) + 0xe;
     }
   }
-  matched = wstring_equalsCI(charSprite,&DAT_007020bc);
-  *isSpace = matched != '\0';
+  uVar10 = wstring_equalsCI(param_1,(ushort *)&DAT_007020bc);
+  *isSpace = (char)uVar10 != '\0';
   if ((!isPunct) &&
-     (iVar9 = *(int *)(in_ECX + 0x1c8), fVar11 = (float)security_cookie_guard_b(),
-     (float)fVar11 - 30.0f < (float)(iVar9 + (int)(advance[0] - startX[0])))) {
-    *(undefined4 *)(in_ECX + 0x1c8) = 0;
-    *(int *)(in_ECX + 0x1cc) = *(int *)(in_ECX + 0x1cc) + 0x12;
+     (iVar9 = *(int *)((int)this + 0x1c8), lib_fn_627d50(this,(int)((ulonglong)uVar10 >> 0x20),uVar6)
+     , (float)extraout_ST0 - 30.0f < (float)(iVar9 + (int)(advance[0] - startX[0])))) {
+    *(undefined4 *)((int)this + 0x1c8) = 0;
+    *(int *)((int)this + 0x1cc) = *(int *)((int)this + 0x1cc) + 0x12;
   }
-  iVar9 = *(int *)(charSprite + 0x10);
-  iVar3 = *(int *)(*(int *)(in_ECX + 0x148) + 0x38);
+  iVar9 = param_1[4];
+  iVar3 = *(int *)(*(int *)((int)this + 0x148) + 0x38);
   iVar4 = *(int *)(iVar3 + 0x170);
   iVar3 = *(int *)(iVar3 + 0x19c);
-  originX = *(float *)(iVar3 + iVar4 * 8);
-  originY = *(float *)(iVar3 + 4 + iVar4 * 8);
+  fVar1 = *(float *)(iVar3 + iVar4 * 8);
+  fVar2 = *(float *)(iVar3 + 4 + iVar4 * 8);
   local_40 = 7;
   local_44 = 0;
   local_54 = (void *)((uint)local_54._2_2_ << 0x10);
-  u16string_replaceRange(charSprite,0,0xffffffff);
+  u16string_replaceRange(&local_54,param_1,0,0xffffffff);
   local_8 = 0;
-  if (maxChars < *(int *)(in_ECX + 0x1d0) + iVar9) {
-    iVar9 = maxChars - *(int *)(in_ECX + 0x1d0);
-    uVar10 = wstring_ctorFromRange(local_3c,0,iVar9);
-    u16string_moveClear(uVar10);
-    std_string_FreeMember();
+  if (maxChars < *(int *)((int)this + 0x1d0) + iVar9) {
+    iVar9 = maxChars - *(int *)((int)this + 0x1d0);
+    puVar8 = (undefined4 *)wstring_ctorFromRange(param_1,local_3c,0,iVar9);
+    u16string_moveClear(&local_54,puVar8);
+    std_string_FreeMember(local_3c);
   }
   local_24 = 0;
   local_20 = 0;
@@ -419,9 +420,10 @@ LAB_004e6722:
   local_30 = 0;
   local_2c = 0;
   local_28 = 0x3f800000;
-  Font_drawTextTransformed(&local_54,(float)(*(int *)(in_ECX + 0x1c8) + 10) + originX,
-               (float)(*(int *)(in_ECX + 0x1cc) + 0x19) + originY,(float)*(int *)(in_ECX + 0x1c0),
-               (float)*(int *)(in_ECX + 0x1c4),0,0,0,param_2,&local_34,&local_24,0,1);
+  Font_drawTextTransformed(this_00,&local_54,(float)(*(int *)((int)this + 0x1c8) + 10) + fVar1,
+               (float)(*(int *)((int)this + 0x1cc) + 0x19) + fVar2,
+               (float)*(int *)((int)this + 0x1c0),(float)*(int *)((int)this + 0x1c4),0,0,0.0f,param_2
+               ,&local_34,&local_24,0,1);
   local_34 = 0;
   local_30 = 0;
   local_2c = 0;
@@ -430,18 +432,18 @@ LAB_004e6722:
   local_20 = 0;
   local_1c = 0;
   local_18 = 0;
-  Font_drawTextTransformed(&local_54,(float)(*(int *)(in_ECX + 0x1c8) + 10) + originX,
-               (float)(*(int *)(in_ECX + 0x1cc) + 0x19) + originY,(float)*(int *)(in_ECX + 0x1c0),0,0,
-               0,0,param_2,&local_24,&local_34,0,1);
-  *(int *)(in_ECX + 0x1c8) = *(int *)(in_ECX + 0x1c8) + (int)(advance[0] - startX[0]);
-  *(int *)(in_ECX + 0x1d0) = *(int *)(in_ECX + 0x1d0) + iVar9 + 1;
+  Font_drawTextTransformed(this_00,&local_54,(float)(*(int *)((int)this + 0x1c8) + 10) + fVar1,
+               (float)(*(int *)((int)this + 0x1cc) + 0x19) + fVar2,
+               (float)*(int *)((int)this + 0x1c0),0,0,0,0.0f,param_2,&local_24,&local_34,0,1);
+  *(int *)((int)this + 0x1c8) = *(int *)((int)this + 0x1c8) + (int)(advance[0] - startX[0]);
+  *(int *)((int)this + 0x1d0) = *(int *)((int)this + 0x1d0) + iVar9 + 1;
   if (7 < local_40) {
     operator_delete(local_54);
   }
 LAB_004e69f8:
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar10 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return (char)uVar10;
 }
 
 
@@ -453,43 +455,43 @@ LAB_004e69f8:
  */
 /* Global::SpeechWidget_setBounds @ 00627c00 */
 
-void SpeechWidget_setBounds(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
-                 undefined4 *matrix)
+void __thiscall
+SpeechWidget_setBounds(void *this,undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,
+            undefined4 *param_4,undefined4 *matrix)
 
 {
-  int self;
   int i;
   undefined4 *src;
   undefined4 *dst;
   
-  *(undefined4 *)(self + 0x48) = *param_3;
-  *(undefined4 *)(self + 0x4c) = param_3[1];
-  *(undefined4 *)(self + 0x50) = *param_4;
-  *(undefined4 *)(self + 0x54) = param_4[1];
-  *(undefined4 *)(self + 0x58) = *param_1;
-  *(undefined4 *)(self + 0x5c) = param_1[1];
-  *(undefined4 *)(self + 0x60) = *param_2;
-  *(undefined4 *)(self + 100) = param_2[1];
-  *(undefined4 *)(self + 0x68) = *param_1;
-  *(undefined4 *)(self + 0x6c) = param_1[1];
-  *(undefined4 *)(self + 0x70) = *param_2;
-  *(undefined4 *)(self + 0x74) = param_2[1];
-  *(float *)(self + 0x78) = *(float *)(self + 0x60) - *(float *)(self + 0x50);
-  *(float *)(self + 0x7c) = *(float *)(self + 100) - *(float *)(self + 0x54);
+  *(undefined4 *)((int)this + 0x48) = *param_3;
+  *(undefined4 *)((int)this + 0x4c) = param_3[1];
+  *(undefined4 *)((int)this + 0x50) = *param_4;
+  *(undefined4 *)((int)this + 0x54) = param_4[1];
+  *(undefined4 *)((int)this + 0x58) = *param_1;
+  *(undefined4 *)((int)this + 0x5c) = param_1[1];
+  *(undefined4 *)((int)this + 0x60) = *param_2;
+  *(undefined4 *)((int)this + 100) = param_2[1];
+  *(undefined4 *)((int)this + 0x68) = *param_1;
+  *(undefined4 *)((int)this + 0x6c) = param_1[1];
+  *(undefined4 *)((int)this + 0x70) = *param_2;
+  *(undefined4 *)((int)this + 0x74) = param_2[1];
+  *(float *)((int)this + 0x78) = *(float *)((int)this + 0x60) - *(float *)((int)this + 0x50);
+  *(float *)((int)this + 0x7c) = *(float *)((int)this + 100) - *(float *)((int)this + 0x54);
   src = matrix;
-  dst = (undefined4 *)(self + 0xa8);
+  dst = (undefined4 *)((int)this + 0xa8);
   for (i = 0x10; i != 0; i = i + -1) {
     *dst = *src;
     src = src + 1;
     dst = dst + 1;
   }
-  src = (undefined4 *)(self + 0xe8);
+  src = (undefined4 *)((int)this + 0xe8);
   for (i = 0x10; i != 0; i = i + -1) {
     *src = *matrix;
     matrix = matrix + 1;
     src = src + 1;
   }
-  Matrix4_Invert();
+  Matrix4_Invert((void *)((int)this + 0xe8));
   return;
 }
 

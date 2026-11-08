@@ -3239,8 +3239,8 @@ addr	old	new
 6278a0	FUN_006278a0	AdaptionWidget_clampScrollToContent
 627c00	FUN_00627c00	SpeechWidget_setBounds
 627cb0	FUN_00627cb0	lib_fn_627cb0
-627ce0	FUN_00627ce0	security_cookie_guard_a
-627d50	FUN_00627d50	security_cookie_guard_b
+627ce0	FUN_00627ce0	lib_fn_627ce0
+627d50	FUN_00627d50	lib_fn_627d50
 6290d0	FUN_006290d0	tree_eraseRecursive
 629140	FUN_00629140	tree_clear
 6291d0	FUN_006291d0	Widget_measure

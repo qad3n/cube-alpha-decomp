@@ -3,8 +3,8 @@
 #define CUBE_WORLD_CHUNK_H
 #include "../include/cube_types.h"
 
-void cube::Chunk::ctor_0(void);
-void cube::Chunk::ctor_1(void);
-void * cube::Chunk::vfunc_0(uint param_1);
+Chunk * __thiscall cube::Chunk::ctor_0(Chunk *this);
+void __thiscall cube::Chunk::ctor_1(Chunk *this);
+Chunk * __thiscall cube::Chunk::vfunc_0(Chunk *this,uint param_1);
 
 #endif

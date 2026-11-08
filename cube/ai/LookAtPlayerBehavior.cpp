@@ -3,13 +3,11 @@
 
 /* cube::LookAtPlayerBehavior::ctor_0 @ 004c8130 */
 
-void cube::LookAtPlayerBehavior::ctor_0(void)
+LookAtPlayerBehavior * __thiscall cube::LookAtPlayerBehavior::ctor_0(LookAtPlayerBehavior *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
@@ -17,26 +15,27 @@ void cube::LookAtPlayerBehavior::ctor_0(void)
 
 /* cube::LookAtPlayerBehavior::vfunc_0 @ 004c8140 */
 
-void cube::LookAtPlayerBehavior::vfunc_0(int self,int region)
+undefined8 cube::LookAtPlayerBehavior::vfunc_0(int self,int region)
 
 {
   char cVar1;
   undefined4 *node;
   int entity;
   undefined4 *nextNode;
-  uint oy;
+  uint uVar5;
   int oyHi;
-  uint oz;
+  uint uVar7;
   undefined4 *parentNode;
-  uint cookie;
+  uint uVar9;
   int nearestEntity;
   float distSq;
   float nearestDistSq;
+  undefined8 uVar13;
   undefined8 dx;
   undefined8 dy;
   undefined8 dz;
   
-  cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar9 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   nearestDistSq = 64.0f;
   node = (undefined4 *)**(undefined4 **)(region + 4);
   nearestEntity = 0;
@@ -94,30 +93,30 @@ void cube::LookAtPlayerBehavior::vfunc_0(int self,int region)
   if (((nearestEntity != 0) && (*(char *)(self + 0x68) != 'S')) && (*(char *)(self + 0x68) != 'T')) {
     *(ushort *)(self + 0x124) = *(ushort *)(self + 0x124) | 4;
     entity = *(int *)(nearestEntity + 0x24);
-    oy = *(uint *)(nearestEntity + 0x18);
+    uVar5 = *(uint *)(nearestEntity + 0x18);
     oyHi = *(int *)(nearestEntity + 0x1c);
-    oz = *(uint *)(nearestEntity + 0x20);
+    uVar7 = *(uint *)(nearestEntity + 0x20);
     *(float *)(self + 0x160) =
          (float)CONCAT44((*(int *)(nearestEntity + 0x14) - *(int *)(self + 0x14)) -
                          (uint)(*(uint *)(nearestEntity + 0x10) < *(uint *)(self + 0x10)),
                          *(uint *)(nearestEntity + 0x10) - *(uint *)(self + 0x10)) * 1.5258789e-05;
     *(float *)(self + 0x164) =
          (float)CONCAT44((oyHi - *(int *)(self + 0x1c)) -
-                         (uint)(oy < *(uint *)(self + 0x18)),oy - *(uint *)(self + 0x18)
+                         (uint)(uVar5 < *(uint *)(self + 0x18)),uVar5 - *(uint *)(self + 0x18)
                         ) * 1.5258789e-05f;
     *(float *)(self + 0x168) =
          (float)CONCAT44((entity - *(int *)(self + 0x24)) -
-                         (uint)(oz < *(uint *)(self + 0x20)),oz - *(uint *)(self + 0x20)
+                         (uint)(uVar7 < *(uint *)(self + 0x20)),uVar7 - *(uint *)(self + 0x20)
                         ) * 1.5258789e-05f;
     *(undefined4 *)(self + 0x40) = 0;
     *(undefined4 *)(self + 0x44) = 0;
     *(undefined4 *)(self + 0x48) = 0;
-    GameController_clearContainers();
-    __security_check_cookie(cookie ^ (uint)&stack0xfffffffc);
-    return;
+    GameController_clearContainers(self);
+    uVar13 = __security_check_cookie(uVar9 ^ (uint)&stack0xfffffffc);
+    return uVar13;
   }
-  __security_check_cookie(cookie ^ (uint)&stack0xfffffffc);
-  return;
+  uVar13 = __security_check_cookie(uVar9 ^ (uint)&stack0xfffffffc);
+  return uVar13;
 }
 
 

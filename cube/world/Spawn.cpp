@@ -7,60 +7,58 @@
  */
 /* Global::Spawn_initDefaults @ 00428750 */
 
-void Spawn_initDefaults(void)
+void * __thiscall Spawn_initDefaults(void *this)
 
 {
-  undefined4 *self;
-  
-  *self = 0xffff0000;
-  *(undefined1 *)(self + 1) = 0xff;
-  *(undefined2 *)((int)self + 6) = 0;
-  self[2] = 0x3f800000;
-  self[3] = 0x3f800000;
-  self[4] = 0x3f800000;
-  self[9] = 0x3f8147ae;
-  self[10] = 0x3f800000;
-  self[0xb] = 0x3f800000;
-  self[0xc] = 0x3f7ae148;
-  self[0xd] = 0x3f800000;
-  self[0xe] = 0x3f733333;
-  self[0xf] = 0x3f4ccccd;
-  self[0x10] = 0x3f800000;
-  self[0x11] = 0x3f800000;
-  self[0x12] = 0;
-  *(undefined2 *)(self + 5) = 0xffff;
-  *(undefined2 *)((int)self + 0x16) = 0xffff;
-  *(undefined2 *)(self + 6) = 0xffff;
-  *(undefined2 *)((int)self + 0x1a) = 0xffff;
-  *(undefined2 *)(self + 7) = 0xffff;
-  *(undefined2 *)((int)self + 0x1e) = 0xffff;
-  *(undefined2 *)(self + 8) = 0xffff;
-  *(undefined2 *)((int)self + 0x22) = 0xffff;
-  self[0x13] = 0;
-  self[0x14] = 0;
-  self[0x15] = 0;
-  self[0x16] = 0;
-  self[0x17] = 0;
-  self[0x18] = 0;
-  self[0x19] = 0;
-  self[0x1a] = 0;
-  self[0x1b] = 0xc0a00000;
-  self[0x1c] = 0;
-  self[0x1d] = 0x3f000000;
-  self[0x1e] = 0x40a00000;
-  self[0x1f] = 0x40c00000;
-  self[0x20] = 0;
-  self[0x21] = 0;
-  self[0x22] = 0x40400000;
-  self[0x23] = 0x3f800000;
-  self[0x24] = 0xc1280000;
-  self[0x25] = 0;
-  self[0x26] = 0xc1000000;
-  self[0x27] = 0x40000000;
-  self[0x28] = 0;
-  self[0x29] = 0;
-  self[0x2a] = 0;
-  return;
+  *(undefined4 *)this = 0xffff0000;
+  *(undefined1 *)((int)this + 4) = 0xff;
+  *(undefined2 *)((int)this + 6) = 0;
+  *(undefined4 *)((int)this + 8) = 0x3f800000;
+  *(undefined4 *)((int)this + 0xc) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x10) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x24) = 0x3f8147ae;
+  *(undefined4 *)((int)this + 0x28) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x2c) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x30) = 0x3f7ae148;
+  *(undefined4 *)((int)this + 0x34) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x38) = 0x3f733333;
+  *(undefined4 *)((int)this + 0x3c) = 0x3f4ccccd;
+  *(undefined4 *)((int)this + 0x40) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x44) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x48) = 0;
+  *(undefined2 *)((int)this + 0x14) = 0xffff;
+  *(undefined2 *)((int)this + 0x16) = 0xffff;
+  *(undefined2 *)((int)this + 0x18) = 0xffff;
+  *(undefined2 *)((int)this + 0x1a) = 0xffff;
+  *(undefined2 *)((int)this + 0x1c) = 0xffff;
+  *(undefined2 *)((int)this + 0x1e) = 0xffff;
+  *(undefined2 *)((int)this + 0x20) = 0xffff;
+  *(undefined2 *)((int)this + 0x22) = 0xffff;
+  *(undefined4 *)((int)this + 0x4c) = 0;
+  *(undefined4 *)((int)this + 0x50) = 0;
+  *(undefined4 *)((int)this + 0x54) = 0;
+  *(undefined4 *)((int)this + 0x58) = 0;
+  *(undefined4 *)((int)this + 0x5c) = 0;
+  *(undefined4 *)((int)this + 0x60) = 0;
+  *(undefined4 *)((int)this + 100) = 0;
+  *(undefined4 *)((int)this + 0x68) = 0;
+  *(undefined4 *)((int)this + 0x6c) = 0xc0a00000;
+  *(undefined4 *)((int)this + 0x70) = 0;
+  *(undefined4 *)((int)this + 0x74) = 0x3f000000;
+  *(undefined4 *)((int)this + 0x78) = 0x40a00000;
+  *(undefined4 *)((int)this + 0x7c) = 0x40c00000;
+  *(undefined4 *)((int)this + 0x80) = 0;
+  *(undefined4 *)((int)this + 0x84) = 0;
+  *(undefined4 *)((int)this + 0x88) = 0x40400000;
+  *(undefined4 *)((int)this + 0x8c) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x90) = 0xc1280000;
+  *(undefined4 *)((int)this + 0x94) = 0;
+  *(undefined4 *)((int)this + 0x98) = 0xc1000000;
+  *(undefined4 *)((int)this + 0x9c) = 0x40000000;
+  *(undefined4 *)((int)this + 0xa0) = 0;
+  *(undefined4 *)((int)this + 0xa4) = 0;
+  *(undefined4 *)((int)this + 0xa8) = 0;
+  return this;
 }
 
 
@@ -68,57 +66,55 @@ void Spawn_initDefaults(void)
 
 /* cube::Spawn::ctor_0 @ 005adb20 */
 
-void cube::Spawn::ctor_0(void)
+Spawn * __thiscall cube::Spawn::ctor_0(Spawn *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  in_ECX[2] = 0x43480000;
-  in_ECX[10] = 1;
-  in_ECX[0xb] = 4;
-  *(undefined2 *)(in_ECX + 0xc) = 0;
-  in_ECX[0xd] = 1;
-  in_ECX[0xe] = 0;
-  in_ECX[0xf] = 0;
-  in_ECX[0x10] = 0;
-  in_ECX[0x11] = 0;
-  in_ECX[0x12] = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  in_ECX[0x15] = 0;
-  *(undefined1 *)(in_ECX + 0x16) = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0xffffffff;
-  in_ECX[0x19] = 0xffffffff;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0xffffffff;
-  in_ECX[0x1c] = 0;
-  Spawn_initDefaults();
-  Spawn_initNameArrays();
-  in_ECX[0x3d6] = 0x42c80000;
-  in_ECX[0x3d7] = 0x3f800000;
-  in_ECX[0x3d8] = 0x3f800000;
-  in_ECX[0x3d9] = 0x3f800000;
-  in_ECX[0x3da] = 0x3f800000;
-  struct_initWithBuf();
-  in_ECX[0x427] = 0;
-  in_ECX[0x428] = 0;
-  in_ECX[0x429] = 0;
-  in_ECX[0x42a] = 0;
-  in_ECX[0x42b] = 0;
-  in_ECX[0x42c] = 0;
-  in_ECX[0x42d] = 0;
-  in_ECX[0x42e] = 0;
-  in_ECX[0x42f] = 0;
-  in_ECX[0x430] = 0;
-  in_ECX[0x431] = 0;
-  in_ECX[0x432] = 0xffffffff;
-  in_ECX[0x438] = 0;
-  in_ECX[0x439] = 0;
-  *(undefined1 *)(in_ECX + 0x43a) = 0;
-  *(undefined1 *)(in_ECX + 0x433) = 0;
-  return;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 8) = 0x43480000;
+  *(undefined4 *)(this + 0x28) = 1;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined2 *)(this + 0x30) = 0;
+  *(undefined4 *)(this + 0x34) = 1;
+  *(undefined4 *)(this + 0x38) = 0;
+  *(undefined4 *)(this + 0x3c) = 0;
+  *(undefined4 *)(this + 0x40) = 0;
+  *(undefined4 *)(this + 0x44) = 0;
+  *(undefined4 *)(this + 0x48) = 0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (Spawn)0x0;
+  *(undefined4 *)(this + 0x54) = 0;
+  this[0x58] = (Spawn)0x0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0xffffffff;
+  *(undefined4 *)(this + 100) = 0xffffffff;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0xffffffff;
+  *(undefined4 *)(this + 0x70) = 0;
+  Spawn_initDefaults(this + 0x74);
+  Spawn_initNameArrays(this + 0x120);
+  *(undefined4 *)(this + 0xf58) = 0x42c80000;
+  *(undefined4 *)(this + 0xf5c) = 0x3f800000;
+  *(undefined4 *)(this + 0xf60) = 0x3f800000;
+  *(undefined4 *)(this + 0xf64) = 0x3f800000;
+  *(undefined4 *)(this + 0xf68) = 0x3f800000;
+  struct_initWithBuf(this + 0xf6c);
+  *(undefined4 *)(this + 0x109c) = 0;
+  *(undefined4 *)(this + 0x10a0) = 0;
+  *(undefined4 *)(this + 0x10a4) = 0;
+  *(undefined4 *)(this + 0x10a8) = 0;
+  *(undefined4 *)(this + 0x10ac) = 0;
+  *(undefined4 *)(this + 0x10b0) = 0;
+  *(undefined4 *)(this + 0x10b4) = 0;
+  *(undefined4 *)(this + 0x10b8) = 0;
+  *(undefined4 *)(this + 0x10bc) = 0;
+  *(undefined4 *)(this + 0x10c0) = 0;
+  *(undefined4 *)(this + 0x10c4) = 0;
+  *(undefined4 *)(this + 0x10c8) = 0xffffffff;
+  *(undefined4 *)(this + 0x10e0) = 0;
+  *(undefined4 *)(this + 0x10e4) = 0;
+  this[0x10e8] = (Spawn)0x0;
+  this[0x10cc] = (Spawn)0x0;
+  return this;
 }
 
 
@@ -126,28 +122,27 @@ void cube::Spawn::ctor_0(void)
 
 /* cube::Spawn::ctor_1 @ 005adca0 */
 
-void cube::Spawn::ctor_1(void)
+void __thiscall cube::Spawn::ctor_1(Spawn *this)
 
 {
-  undefined4 *in_ECX;
   undefined1 local_5;
   
-  *in_ECX = vftable;
-  if ((void *)in_ECX[0x427] != (void *)0x0) {
-    operator_delete((void *)in_ECX[0x427]);
+  *(undefined ***)this = vftable;
+  if (*(void **)(this + 0x109c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x109c));
   }
-  if ((void *)in_ECX[0x42f] != (void *)0x0) {
-    operator_delete((void *)in_ECX[0x42f]);
+  if (*(void **)(this + 0x10bc) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x10bc));
   }
-  if ((void *)in_ECX[0x42b] != (void *)0x0) {
-    operator_delete((void *)in_ECX[0x42b]);
+  if (*(void **)(this + 0x10ac) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x10ac));
   }
-  if ((void *)in_ECX[0x428] != (void *)0x0) {
-    operator_delete((void *)in_ECX[0x428]);
+  if (*(void **)(this + 0x10a0) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x10a0));
   }
-  if (in_ECX[0x3db] != 0) {
-    std_vector_destroy_ptr_elems_stride3(in_ECX[0x3db],in_ECX[0x3dc],&local_5);
-    operator_delete((void *)in_ECX[0x3db]);
+  if (*(int *)(this + 0xf6c) != 0) {
+    std_vector_destroy_ptr_elems_stride3(*(int *)(this + 0xf6c),*(undefined4 *)(this + 0xf70),&local_5);
+    operator_delete(*(void **)(this + 0xf6c));
   }
   return;
 }
@@ -157,16 +152,14 @@ void cube::Spawn::ctor_1(void)
 
 /* cube::Spawn::vfunc_0 @ 005addb0 */
 
-void cube::Spawn::vfunc_0(byte flags)
+Spawn * __thiscall cube::Spawn::vfunc_0(Spawn *this,byte flags)
 
 {
-  void *self;
-  
-  ctor_1();
+  ctor_1(this);
   if ((flags & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

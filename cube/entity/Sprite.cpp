@@ -3,12 +3,11 @@
 
 /* cube::Sprite::ctor_0 @ 004e6a20 */
 
-void cube::Sprite::ctor_0(undefined4 world)
+Sprite * __thiscall cube::Sprite::ctor_0(Sprite *this,undefined4 world)
 
 {
   uint cookie;
   undefined4 list;
-  undefined4 *self;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -18,27 +17,27 @@ void cube::Sprite::ctor_0(undefined4 world)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  _eh_vector_constructor_iterator_(self + 1,0xc,3,std_vector_initEmpty,unwind_free_object);
+  *(undefined ***)this = vftable;
+  _eh_vector_constructor_iterator_(this + 4,0xc,3,std_vector_initEmpty,unwind_free_object);
   local_8 = 0;
-  self[10] = 0;
-  self[0xb] = 0;
+  *(undefined4 *)(this + 0x28) = 0;
+  *(undefined4 *)(this + 0x2c) = 0;
   list = rbtree_allocHeaderNode_1c(cookie);
-  self[10] = list;
-  self[0x16] = world;
-  self[0xc] = 0;
-  self[0xd] = 0;
-  self[0xe] = 0;
-  self[0x11] = 0;
-  self[0x12] = 0;
-  self[0x13] = 0;
-  self[0x14] = 0;
-  *(undefined2 *)(self + 0x15) = 0x100;
-  *(undefined2 *)(self + 0x17) = 0;
-  *(undefined1 *)((int)self + 0x5e) = 0;
-  *(undefined1 *)((int)self + 0x56) = 0;
+  *(undefined4 *)(this + 0x28) = list;
+  *(undefined4 *)(this + 0x58) = world;
+  *(undefined4 *)(this + 0x30) = 0;
+  *(undefined4 *)(this + 0x34) = 0;
+  *(undefined4 *)(this + 0x38) = 0;
+  *(undefined4 *)(this + 0x44) = 0;
+  *(undefined4 *)(this + 0x48) = 0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  *(undefined4 *)(this + 0x50) = 0;
+  *(undefined2 *)(this + 0x54) = 0x100;
+  *(undefined2 *)(this + 0x5c) = 0;
+  this[0x5e] = (Sprite)0x0;
+  this[0x56] = (Sprite)0x0;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -46,13 +45,13 @@ void cube::Sprite::ctor_0(undefined4 world)
 
 /* cube::Sprite::ctor_1 @ 004e6b20 */
 
-void cube::Sprite::ctor_1(void)
+void __thiscall cube::Sprite::ctor_1(Sprite *this)
 
 {
   int *child;
   uint cookie;
-  undefined4 *self;
-  undefined1 tmp [8];
+  undefined4 local_18;
+  Sprite *local_14;
   void *local_10;
   undefined1 *puStack_c;
   uint local_8;
@@ -61,22 +60,23 @@ void cube::Sprite::ctor_1(void)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  child = (int *)self[0xd];
+  *(undefined ***)this = vftable;
+  child = *(int **)(this + 0x34);
   local_8 = 1;
+  local_14 = this;
   if (child != (int *)0x0) {
     (**(code **)(*child + 8))(child,cookie);
   }
-  child = (int *)self[0xe];
+  child = *(int **)(this + 0x38);
   if (child != (int *)0x0) {
     (**(code **)(*child + 8))(child);
   }
-  if ((void *)self[0xc] != (void *)0x0) {
-    operator_delete__((void *)self[0xc]);
+  if (*(void **)(this + 0x30) != (void *)0x0) {
+    operator_delete__(*(void **)(this + 0x30));
   }
   local_8 = local_8 & 0xffffff00;
-  Sprite_map_erase_range(tmp,*(undefined4 *)self[10],(undefined4 *)self[10]);
-  operator_delete((void *)self[10]);
+  Sprite_map_erase_range(this + 0x28,&local_18,(int *)**(int **)(this + 0x28),*(int **)(this + 0x28));
+  operator_delete(*(void **)(this + 0x28));
 }
 
 
@@ -84,16 +84,14 @@ void cube::Sprite::ctor_1(void)
 
 /* cube::Sprite::vfunc_0 @ 004e6c30 */
 
-void cube::Sprite::vfunc_0(byte param_1)
+Sprite * __thiscall cube::Sprite::vfunc_0(Sprite *this,byte param_1)
 
 {
-  void *in_ECX;
-  
   ctor_1();
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -105,25 +103,25 @@ void cube::Sprite::vfunc_0(byte param_1)
  */
 /* Global::Sprite_map_erase_range @ 004e6e60 */
 
-undefined4 * Sprite_map_erase_range(undefined4 *param_1,int *first,int *last)
+undefined4 * __thiscall Sprite_map_erase_range(void *this,undefined4 *param_1,int *first,int *last)
 
 {
   char isLeaf;
   int *next;
   int *cur;
   int *parent;
-  int *in_ECX;
-  undefined1 local_8 [4];
+  void *local_8;
   
-  next = (int *)*in_ECX;
+  next = *(int **)this;
+  local_8 = this;
   cur = first;
   if ((first == (int *)*next) && (last == next)) {
     rbtree_destroy_recursive_list(next[1]);
-    *(int *)(*in_ECX + 4) = *in_ECX;
-    *(int *)*in_ECX = *in_ECX;
-    *(int *)(*in_ECX + 8) = *in_ECX;
-    in_ECX[1] = 0;
-    *param_1 = *(undefined4 *)*in_ECX;
+    *(int *)(*(int *)this + 4) = *(int *)this;
+    *(undefined4 *)*(undefined4 *)this = *(undefined4 *)this;
+    *(int *)(*(int *)this + 8) = *(int *)this;
+    *(undefined4 *)((int)this + 4) = 0;
+    *param_1 = **(undefined4 **)this;
     return param_1;
   }
   while (cur != last) {
@@ -150,7 +148,7 @@ undefined4 * Sprite_map_erase_range(undefined4 *param_1,int *first,int *last)
         }
       }
     }
-    Sprite_map_erase_node(local_8,cur);
+    Sprite_map_erase_node(this,&local_8,cur);
     cur = first;
   }
   *param_1 = cur;
@@ -166,133 +164,163 @@ undefined4 * Sprite_map_erase_range(undefined4 *param_1,int *first,int *last)
  */
 /* Global::Sprite_map_erase_node @ 004e6f20 */
 
-
-void Sprite_map_erase_node(undefined4 param_1,int *node)
+void __thiscall Sprite_map_erase_node(void *this,undefined4 param_2,int *node)
 
 {
   undefined4 *puVar1;
   int iVar2;
   void *firstChar;
-  int *sibling;
-  undefined4 uVar5;
-  int *in_ECX;
-  int *parentNode;
-  int *fixupNode;
+  int *piVar4;
+  int *piVar5;
+  undefined4 uVar6;
+  int *piVar7;
+  int *piVar8;
   
+  piVar4 = node;
   if (*(char *)((int)node + 0xd) != '\0') {
     std::_Xout_of_range("invalid map/set<T> iterator");
   }
-  rbtree_iterator_increment();
-  fixupNode = (int *)*node;
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    if (*(char *)(node[2] + 0xd) == '\0') {
-      fixupNode = (int *)node[2];
+  rbtree_iterator_increment(&node);
+  piVar7 = (int *)*piVar4;
+  if (*(char *)((int)piVar7 + 0xd) == '\0') {
+    piVar8 = piVar7;
+    if ((*(char *)(piVar4[2] + 0xd) == '\0') && (piVar8 = (int *)node[2], node != piVar4)) {
+      piVar7[1] = (int)node;
+      *node = *piVar4;
+      piVar7 = node;
+      if (node != (int *)piVar4[2]) {
+        piVar7 = (int *)node[1];
+        if (*(char *)((int)piVar8 + 0xd) == '\0') {
+          piVar8[1] = (int)piVar7;
+        }
+        *piVar7 = (int)piVar8;
+        node[2] = piVar4[2];
+        *(int **)(piVar4[2] + 4) = node;
+      }
+      if (*(int **)(*(int *)this + 4) == piVar4) {
+        *(int **)(*(int *)this + 4) = node;
+      }
+      else {
+        puVar1 = (undefined4 *)piVar4[1];
+        if ((int *)*puVar1 == piVar4) {
+          *puVar1 = node;
+        }
+        else {
+          puVar1[2] = node;
+        }
+      }
+      node[1] = piVar4[1];
+      iVar2 = node[3];
+      *(char *)(node + 3) = (char)piVar4[3];
+      *(char *)(piVar4 + 3) = (char)iVar2;
+      goto LAB_004e704c;
     }
   }
   else {
-    fixupNode = (int *)node[2];
+    piVar8 = (int *)piVar4[2];
   }
-  parentNode = (int *)node[1];
-  if (*(char *)((int)fixupNode + 0xd) == '\0') {
-    fixupNode[1] = (int)parentNode;
+  piVar7 = (int *)piVar4[1];
+  if (*(char *)((int)piVar8 + 0xd) == '\0') {
+    piVar8[1] = (int)piVar7;
   }
-  if (*(int **)(*in_ECX + 4) == node) {
-    *(int **)(*in_ECX + 4) = fixupNode;
+  if (*(int **)(*(int *)this + 4) == piVar4) {
+    *(int **)(*(int *)this + 4) = piVar8;
   }
-  else if ((int *)*parentNode == node) {
-    *parentNode = (int)fixupNode;
+  else if ((int *)*piVar7 == piVar4) {
+    *piVar7 = (int)piVar8;
   }
   else {
-    parentNode[2] = (int)fixupNode;
+    piVar7[2] = (int)piVar8;
   }
-  puVar1 = (undefined4 *)*in_ECX;
-  if ((int *)*puVar1 == node) {
-    sibling = parentNode;
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      sibling = (int *)rbtree_min_node(fixupNode);
+  puVar1 = *(undefined4 **)this;
+  if ((int *)*puVar1 == piVar4) {
+    piVar5 = piVar7;
+    if (*(char *)((int)piVar8 + 0xd) == '\0') {
+      piVar5 = (int *)rbtree_min_node(piVar8);
     }
-    *puVar1 = sibling;
+    *puVar1 = piVar5;
   }
-  iVar2 = *in_ECX;
-  if (*(int **)(iVar2 + 8) == node) {
-    if (*(char *)((int)fixupNode + 0xd) == '\0') {
-      uVar5 = RBTree_next(fixupNode);
-      *(undefined4 *)(iVar2 + 8) = uVar5;
+  iVar2 = *(int *)this;
+  if (*(int **)(iVar2 + 8) == piVar4) {
+    if (*(char *)((int)piVar8 + 0xd) == '\0') {
+      uVar6 = RBTree_next(piVar8);
+      *(undefined4 *)(iVar2 + 8) = uVar6;
     }
     else {
-      *(int **)(iVar2 + 8) = parentNode;
+      *(int **)(iVar2 + 8) = piVar7;
     }
   }
-  if ((char)node[3] == '\x01') {
-    if (fixupNode != *(int **)(*in_ECX + 4)) {
+LAB_004e704c:
+  if ((char)piVar4[3] == '\x01') {
+    if (piVar8 != *(int **)(*(int *)this + 4)) {
       do {
-        sibling = parentNode;
-        if ((char)fixupNode[3] != '\x01') break;
-        parentNode = (int *)*sibling;
-        if (fixupNode == parentNode) {
-          parentNode = (int *)sibling[2];
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate_left(sibling);
-            parentNode = (int *)sibling[2];
+        piVar5 = piVar7;
+        if ((char)piVar8[3] != '\x01') break;
+        piVar7 = (int *)*piVar5;
+        if (piVar8 == piVar7) {
+          piVar7 = (int *)piVar5[2];
+          if ((char)piVar7[3] == '\0') {
+            *(undefined1 *)(piVar7 + 3) = 1;
+            *(undefined1 *)(piVar5 + 3) = 0;
+            rbtree_rotate_left(this,(int)piVar5);
+            piVar7 = (int *)piVar5[2];
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(*parentNode + 0xc) != '\x01') || (*(char *)(parentNode[2] + 0xc) != '\x01')) {
-              if (*(char *)(parentNode[2] + 0xc) == '\x01') {
-                *(undefined1 *)(*parentNode + 0xc) = 1;
-                *(undefined1 *)(parentNode + 3) = 0;
-                rbtree_rotate(parentNode);
-                parentNode = (int *)sibling[2];
+          if (*(char *)((int)piVar7 + 0xd) == '\0') {
+            if ((*(char *)(*piVar7 + 0xc) != '\x01') || (*(char *)(piVar7[2] + 0xc) != '\x01')) {
+              if (*(char *)(piVar7[2] + 0xc) == '\x01') {
+                *(undefined1 *)(*piVar7 + 0xc) = 1;
+                *(undefined1 *)(piVar7 + 3) = 0;
+                rbtree_rotate(this,piVar7);
+                piVar7 = (int *)piVar5[2];
               }
-              *(char *)(parentNode + 3) = (char)sibling[3];
-              *(undefined1 *)(sibling + 3) = 1;
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              rbtree_rotate_left(sibling);
+              *(char *)(piVar7 + 3) = (char)piVar5[3];
+              *(undefined1 *)(piVar5 + 3) = 1;
+              *(undefined1 *)(piVar7[2] + 0xc) = 1;
+              rbtree_rotate_left(this,(int)piVar5);
               break;
             }
 LAB_004e7117:
-            *(undefined1 *)(parentNode + 3) = 0;
+            *(undefined1 *)(piVar7 + 3) = 0;
           }
         }
         else {
-          if ((char)parentNode[3] == '\0') {
-            *(undefined1 *)(parentNode + 3) = 1;
-            *(undefined1 *)(sibling + 3) = 0;
-            rbtree_rotate(sibling);
-            parentNode = (int *)*sibling;
+          if ((char)piVar7[3] == '\0') {
+            *(undefined1 *)(piVar7 + 3) = 1;
+            *(undefined1 *)(piVar5 + 3) = 0;
+            rbtree_rotate(this,piVar5);
+            piVar7 = (int *)*piVar5;
           }
-          if (*(char *)((int)parentNode + 0xd) == '\0') {
-            if ((*(char *)(parentNode[2] + 0xc) == '\x01') && (*(char *)(*parentNode + 0xc) == '\x01'))
+          if (*(char *)((int)piVar7 + 0xd) == '\0') {
+            if ((*(char *)(piVar7[2] + 0xc) == '\x01') && (*(char *)(*piVar7 + 0xc) == '\x01'))
             goto LAB_004e7117;
-            if (*(char *)(*parentNode + 0xc) == '\x01') {
-              *(undefined1 *)(parentNode[2] + 0xc) = 1;
-              *(undefined1 *)(parentNode + 3) = 0;
-              rbtree_rotate_left(parentNode);
-              parentNode = (int *)*sibling;
+            if (*(char *)(*piVar7 + 0xc) == '\x01') {
+              *(undefined1 *)(piVar7[2] + 0xc) = 1;
+              *(undefined1 *)(piVar7 + 3) = 0;
+              rbtree_rotate_left(this,(int)piVar7);
+              piVar7 = (int *)*piVar5;
             }
-            *(char *)(parentNode + 3) = (char)sibling[3];
-            *(undefined1 *)(sibling + 3) = 1;
-            *(undefined1 *)(*parentNode + 0xc) = 1;
-            rbtree_rotate(sibling);
+            *(char *)(piVar7 + 3) = (char)piVar5[3];
+            *(undefined1 *)(piVar5 + 3) = 1;
+            *(undefined1 *)(*piVar7 + 0xc) = 1;
+            rbtree_rotate(this,piVar5);
             break;
           }
         }
-        parentNode = (int *)sibling[1];
-        fixupNode = sibling;
-      } while (sibling != *(int **)(*in_ECX + 4));
+        piVar7 = (int *)piVar5[1];
+        piVar8 = piVar5;
+      } while (piVar5 != *(int **)(*(int *)this + 4));
     }
-    *(undefined1 *)(fixupNode + 3) = 1;
+    *(undefined1 *)(piVar8 + 3) = 1;
   }
-  puVar1 = (undefined4 *)node[5];
+  puVar1 = (undefined4 *)piVar4[5];
   firstChar = (void *)*puVar1;
   *puVar1 = puVar1;
-  *(int *)(node[5] + 4) = node[5];
-  node[6] = 0;
-  if (firstChar != (void *)node[5]) {
-    operator_delete(firstChar);
+  *(int *)(piVar4[5] + 4) = piVar4[5];
+  piVar4[6] = 0;
+  if (firstChar == (void *)piVar4[5]) {
+    operator_delete((void *)piVar4[5]);
   }
-  operator_delete((void *)node[5]);
+  operator_delete(firstChar);
 }
 
 

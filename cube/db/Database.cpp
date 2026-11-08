@@ -3,14 +3,12 @@
 
 /* cube::Database::ctor_1 @ 00449380 */
 
-void cube::Database::ctor_1(void)
+Database * __thiscall cube::Database::ctor_1(Database *this)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  self[1] = 0;
-  return;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  return this;
 }
 
 
@@ -18,15 +16,13 @@ void cube::Database::ctor_1(void)
 
 /* cube::Database::ctor_0 @ 00449390 */
 
-void cube::Database::ctor_0(void)
+void __thiscall cube::Database::ctor_0(Database *this)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  if (self[1] != 0) {
-    sqlite3_close(self[1]);
-    self[1] = 0;
+  *(undefined ***)this = vftable;
+  if (*(int *)(this + 4) != 0) {
+    sqlite3_close(*(int *)(this + 4));
+    *(undefined4 *)(this + 4) = 0;
   }
   return;
 }
@@ -36,20 +32,18 @@ void cube::Database::ctor_0(void)
 
 /* cube::Database::vfunc_0 @ 004493c0 */
 
-void cube::Database::vfunc_0(byte deleteFlag)
+Database * __thiscall cube::Database::vfunc_0(Database *this,byte deleteFlag)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  if (self[1] != 0) {
-    sqlite3_close(self[1]);
-    self[1] = 0;
+  *(undefined ***)this = vftable;
+  if (*(int *)(this + 4) != 0) {
+    sqlite3_close(*(int *)(this + 4));
+    *(undefined4 *)(this + 4) = 0;
   }
   if ((deleteFlag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

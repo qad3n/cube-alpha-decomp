@@ -3,10 +3,10 @@
 
 /* cube::SpriteWidget::ctor_0 @ 0051c310 */
 
-void cube::SpriteWidget::ctor_0(undefined4 world,undefined4 name,undefined4 owner)
+SpriteWidget * __thiscall
+cube::SpriteWidget::ctor_0(SpriteWidget *this,undefined4 world,int param_2,undefined4 owner)
 
 {
-  undefined4 *self;
   void *local_28 [4];
   undefined4 local_18;
   uint local_14;
@@ -21,19 +21,19 @@ void cube::SpriteWidget::ctor_0(undefined4 world,undefined4 name,undefined4 owne
   local_14 = 7;
   local_18 = 0;
   local_28[0] = (void *)((uint)local_28[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(local_28,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(world,name,local_28);
+  plasma::NamedObject::ctor_4((NamedObject *)this,world,param_2,local_28);
   if (7 < local_14) {
     operator_delete(local_28[0]);
   }
-  self[0x5a] = owner;
-  *self = vftable;
-  self[9] = vftable;
-  self[0x58] = 0;
-  self[0x59] = 0;
+  *(undefined4 *)(this + 0x168) = owner;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = 0;
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -41,24 +41,26 @@ void cube::SpriteWidget::ctor_0(undefined4 world,undefined4 name,undefined4 owne
 
 /* cube::SpriteWidget::vfunc_1 @ 0051c3d0 */
 
-void cube::SpriteWidget::vfunc_1(void)
+void __thiscall cube::SpriteWidget::vfunc_1(SpriteWidget *this)
 
 {
-  float depth;
-  int *piVar2;
-  int iVar3;
-  undefined8 *puVar4;
-  int self;
-  undefined8 *puVar5;
-  int zeroCount;
-  int iVar7;
+  int iVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  int iVar4;
+  int iVar5;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  float fVar6;
+  float fVar7;
   float fVar8;
-  float fVar9;
-  float screenX;
-  float invW;
-  float camX;
+  undefined8 uVar9;
+  int iVar10;
   char *modelName;
-  undefined4 uVar14;
+  float fVar12;
+  float *__return_storage_ptr__;
   undefined4 local_1d8;
   undefined4 uStack_1d4;
   undefined4 local_1d0;
@@ -68,73 +70,74 @@ void cube::SpriteWidget::vfunc_1(void)
   uint local_8;
   
   local_8 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
-  if ((*(int *)(self + 0x160) != 0) || (*(int *)(self + 0x164) != 0)) {
-    piVar2 = *(int **)(*(int *)(self + 0x168) + 0x134);
-    (**(code **)(*piVar2 + 0xe4))(piVar2,7,1);
+  if ((*(int *)(this + 0x160) != 0) || (*(int *)(this + 0x164) != 0)) {
+    __return_storage_ptr__ = *(float **)(*(int *)(this + 0x168) + 0x134);
+    (**(code **)(*(int *)__return_storage_ptr__ + 0xe4))(__return_storage_ptr__,7,1);
     local_1d8 = 0;
     uStack_1d4 = 0;
     local_1d0 = 0;
     uStack_1cc = 0;
-    puVar4 = local_c8;
-    puVar5 = local_1c8;
-    zeroCount = 0x10;
+    puVar2 = local_c8;
+    puVar3 = local_1c8;
+    iVar4 = 0x10;
     do {
-      *puVar5 = 0;
-      *puVar4 = 0;
-      puVar5[1] = 0;
-      *(undefined4 *)(puVar4 + 1) = 0;
-      puVar5 = puVar5 + 2;
-      puVar4 = (undefined8 *)((int)puVar4 + 0xc);
-      zeroCount = zeroCount + -1;
-    } while (zeroCount != 0);
-    render_bindNodeTransformA();
-    render_uploadBoneMatrices(local_1c8,local_c8);
-    render_setVec3Uniform5c(0x3f800000);
-    render_setVec3Uniform58(0);
+      *puVar3 = 0;
+      *puVar2 = 0;
+      puVar3[1] = 0;
+      *(undefined4 *)(puVar2 + 1) = 0;
+      puVar3 = puVar3 + 2;
+      puVar2 = (undefined8 *)((int)puVar2 + 0xc);
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+    render_bindNodeTransformA(*(void **)(*(int *)(this + 0x168) + 0x800580));
+    render_uploadBoneMatrices(*(void **)(*(int *)(this + 0x168) + 0x800580),local_1c8,(int)local_c8);
+    render_setVec3Uniform5c(*(void **)(*(int *)(this + 0x168) + 0x800580),0x3f800000);
+    render_setVec3Uniform58(*(void **)(*(int *)(this + 0x168) + 0x800580),0);
     local_1d8 = 0x3f800000;
     uStack_1d4 = 0x3f800000;
     local_1d0 = 0x3f800000;
     uStack_1cc = 0x3f800000;
-    render_setUniform30(&local_1d8);
-    fVar8 = (float)security_cookie_guard_b();
-    fVar9 = (float)security_cookie_guard_a();
-    zeroCount = *(int *)(self + 0x148);
-    iVar3 = *(int *)(*(int *)(zeroCount + 0x38) + 0x170);
-    iVar7 = *(int *)(*(int *)(zeroCount + 0x38) + 0x19c);
-    camX = *(float *)(iVar7 + iVar3 * 8);
-    depth = *(float *)(iVar7 + 4 + iVar3 * 8);
-    invW = 1.0f / (*(float *)(zeroCount + 0x54) * camX + *(float *)(zeroCount + 100) * depth +
-                   *(float *)(zeroCount + 0x84));
-    modelName = *(char **)(self + 0x164);
-    screenX = (float)fVar8 * 0.5f +
-             invW * (*(float *)(zeroCount + 0x58) * depth + camX * *(float *)(zeroCount + 0x48) +
-                      *(float *)(zeroCount + 0x78));
-    camX = (float)fVar9 * 0.5f +
-             invW * (*(float *)(zeroCount + 0x4c) * camX + *(float *)(zeroCount + 0x5c) * depth +
-                      *(float *)(zeroCount + 0x7c));
+    uVar9 = render_setUniform30(*(void **)(*(int *)(this + 0x168) + 0x800580),&local_1d8);
+    lib_fn_627d50((float *)this,(int)((ulonglong)uVar9 >> 0x20),__return_storage_ptr__);
+    lib_fn_627ce0(__return_storage_ptr__);
+    iVar4 = *(int *)(this + 0x148);
+    iVar10 = *(int *)(*(int *)(iVar4 + 0x38) + 0x170);
+    iVar1 = *(int *)(*(int *)(iVar4 + 0x38) + 0x19c);
+    fVar8 = *(float *)(iVar1 + iVar10 * 8);
+    fVar12 = *(float *)(iVar1 + 4 + iVar10 * 8);
+    fVar7 = 1.0f / (*(float *)(iVar4 + 0x54) * fVar8 + *(float *)(iVar4 + 100) * fVar12 +
+                  *(float *)(iVar4 + 0x84));
+    modelName = *(char **)(this + 0x164);
+    fVar6 = (float)extraout_ST0 * 0.5f +
+            fVar7 * (*(float *)(iVar4 + 0x58) * fVar12 + fVar8 * *(float *)(iVar4 + 0x48) +
+                    *(float *)(iVar4 + 0x78));
+    fVar8 = (float)extraout_ST0_00 * 0.5f +
+            fVar7 * (*(float *)(iVar4 + 0x4c) * fVar8 + *(float *)(iVar4 + 0x5c) * fVar12 +
+                    *(float *)(iVar4 + 0x7c));
     if (modelName == (char *)0x0) {
-      zeroCount = *(int *)(self + 0x160);
-      iVar3 = *(int *)(self + 0x168);
-      iVar7 = *(int *)(zeroCount + 0x44);
-      if (*(int *)(zeroCount + 0x44) < *(int *)(zeroCount + 0x48)) {
-        iVar7 = *(int *)(zeroCount + 0x48);
+      iVar10 = *(int *)(this + 0x160);
+      iVar1 = *(int *)(this + 0x168);
+      iVar5 = *(int *)(iVar10 + 0x44);
+      if (*(int *)(iVar10 + 0x44) < *(int *)(iVar10 + 0x48)) {
+        iVar5 = *(int *)(iVar10 + 0x48);
       }
-      uVar14 = 0;
-      if (iVar7 < *(int *)(zeroCount + 0x4c)) {
-        iVar7 = *(int *)(zeroCount + 0x4c);
+      fVar12 = 0.0f;
+      if (iVar5 < *(int *)(iVar10 + 0x4c)) {
+        iVar5 = *(int *)(iVar10 + 0x4c);
       }
-      fVar8 = (float)security_cookie_guard_b(zeroCount,0);
-      drawModelAtProjectedPos(screenX,camX,iVar3 + 0x800a1c,((float)fVar8 * 0.0006f) / (float)iVar7,zeroCount,
-                   uVar14);
+      lib_fn_627d50((float *)this,iVar4,iVar10);
+      drawModelAtProjectedPos(*(void **)(this + 0x168),fVar6,fVar8,(float *)(iVar1 + 0x800a1c),
+                   ((float)extraout_ST0_02 * 0.0006f) / (float)iVar5,iVar10,fVar12);
     }
     else if (*modelName != '\0') {
-      zeroCount = *(int *)(self + 0x168);
-      uVar14 = 0;
-      fVar8 = (float)security_cookie_guard_b(modelName,0);
-      drawBillboardModelRotated(screenX,camX,zeroCount + 0x800a1c,(float)fVar8 * 0.0006f,modelName,uVar14);
+      iVar10 = *(int *)(this + 0x168);
+      fVar12 = 0.0f;
+      lib_fn_627d50((float *)this,iVar4,modelName);
+      drawBillboardModelRotated(*(void **)(this + 0x168),fVar6,fVar8,(float *)(iVar10 + 0x800a1c),
+                   (float)extraout_ST0_01 * 0.0006f,modelName,fVar12);
     }
-    piVar2 = *(int **)(*(int *)(self + 0x168) + 0x134);
-    (**(code **)(*piVar2 + 0xe4))(piVar2,7,0);
+    (**(code **)(**(int **)(*(int *)(this + 0x168) + 0x134) + 0xe4))
+              (*(int **)(*(int *)(this + 0x168) + 0x134),7,0);
   }
   __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;

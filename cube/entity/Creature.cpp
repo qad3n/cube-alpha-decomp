@@ -7,77 +7,75 @@
  */
 /* Global::Creature_init @ 00411e50 */
 
-void Creature_init(undefined4 owner)
+void * __thiscall Creature_init(void *this,undefined4 owner)
 
 {
-  undefined4 *self;
-  
-  self[1] = 0;
-  self[2] = 0;
-  *self = owner;
-  self[3] = 0;
-  self[4] = 0;
-  self[5] = 0;
-  self[6] = 0;
-  self[7] = 0;
-  self[8] = 0;
-  self[9] = 0;
-  self[10] = 0;
-  self[0xb] = 0;
-  self[0xc] = 0;
-  self[0xd] = 0;
-  self[0xe] = 0;
-  self[0xf] = 0;
-  self[0x10] = 0;
-  self[0x11] = 0;
-  self[0x12] = 0;
-  self[0x13] = 0;
-  self[0x14] = 0;
-  self[0x15] = 0;
-  self[0x16] = 0;
-  self[0x17] = 0;
-  self[0x18] = 0;
-  self[0x19] = 0;
-  self[0x1a] = 0;
-  self[0x1b] = 0;
-  self[0x1c] = 0;
-  self[0x1d] = 0;
-  self[0x1e] = 0;
-  self[0x1f] = 0;
-  self[0x20] = 0;
-  self[0x21] = 0;
-  self[0x22] = 0;
-  self[0x23] = 0;
-  self[0x24] = 0;
-  self[0x25] = 0;
-  self[0x26] = 0;
-  self[0x27] = 0;
-  self[0x28] = 0;
-  self[0x29] = 0;
-  self[0x2a] = 0;
-  self[0x2b] = 0;
-  self[0x2c] = 0;
-  self[0x2d] = 0;
-  self[0x2e] = 0;
-  self[0x2f] = 0;
-  self[0x31] = 0;
-  self[0x32] = 0;
-  self[0x33] = 0;
-  self[0x34] = 0;
-  self[0x35] = 0;
-  self[0x36] = 0;
-  self[0x37] = 0;
-  self[0x39] = 0;
-  self[0x3a] = 0;
-  self[0x21b] = 0;
-  self[0x21c] = 0;
-  self[0x21d] = 0;
-  *(undefined1 *)(self + 0x21e) = 0;
-  self[0x220] = 0;
-  self[0x221] = 0;
-  self[0x222] = 0;
-  self[0x223] = 0;
-  return;
+  *(undefined4 *)((int)this + 4) = 0;
+  *(undefined4 *)((int)this + 8) = 0;
+  *(undefined4 *)this = owner;
+  *(undefined4 *)((int)this + 0xc) = 0;
+  *(undefined4 *)((int)this + 0x10) = 0;
+  *(undefined4 *)((int)this + 0x14) = 0;
+  *(undefined4 *)((int)this + 0x18) = 0;
+  *(undefined4 *)((int)this + 0x1c) = 0;
+  *(undefined4 *)((int)this + 0x20) = 0;
+  *(undefined4 *)((int)this + 0x24) = 0;
+  *(undefined4 *)((int)this + 0x28) = 0;
+  *(undefined4 *)((int)this + 0x2c) = 0;
+  *(undefined4 *)((int)this + 0x30) = 0;
+  *(undefined4 *)((int)this + 0x34) = 0;
+  *(undefined4 *)((int)this + 0x38) = 0;
+  *(undefined4 *)((int)this + 0x3c) = 0;
+  *(undefined4 *)((int)this + 0x40) = 0;
+  *(undefined4 *)((int)this + 0x44) = 0;
+  *(undefined4 *)((int)this + 0x48) = 0;
+  *(undefined4 *)((int)this + 0x4c) = 0;
+  *(undefined4 *)((int)this + 0x50) = 0;
+  *(undefined4 *)((int)this + 0x54) = 0;
+  *(undefined4 *)((int)this + 0x58) = 0;
+  *(undefined4 *)((int)this + 0x5c) = 0;
+  *(undefined4 *)((int)this + 0x60) = 0;
+  *(undefined4 *)((int)this + 100) = 0;
+  *(undefined4 *)((int)this + 0x68) = 0;
+  *(undefined4 *)((int)this + 0x6c) = 0;
+  *(undefined4 *)((int)this + 0x70) = 0;
+  *(undefined4 *)((int)this + 0x74) = 0;
+  *(undefined4 *)((int)this + 0x78) = 0;
+  *(undefined4 *)((int)this + 0x7c) = 0;
+  *(undefined4 *)((int)this + 0x80) = 0;
+  *(undefined4 *)((int)this + 0x84) = 0;
+  *(undefined4 *)((int)this + 0x88) = 0;
+  *(undefined4 *)((int)this + 0x8c) = 0;
+  *(undefined4 *)((int)this + 0x90) = 0;
+  *(undefined4 *)((int)this + 0x94) = 0;
+  *(undefined4 *)((int)this + 0x98) = 0;
+  *(undefined4 *)((int)this + 0x9c) = 0;
+  *(undefined4 *)((int)this + 0xa0) = 0;
+  *(undefined4 *)((int)this + 0xa4) = 0;
+  *(undefined4 *)((int)this + 0xa8) = 0;
+  *(undefined4 *)((int)this + 0xac) = 0;
+  *(undefined4 *)((int)this + 0xb0) = 0;
+  *(undefined4 *)((int)this + 0xb4) = 0;
+  *(undefined4 *)((int)this + 0xb8) = 0;
+  *(undefined4 *)((int)this + 0xbc) = 0;
+  *(undefined4 *)((int)this + 0xc4) = 0;
+  *(undefined4 *)((int)this + 200) = 0;
+  *(undefined4 *)((int)this + 0xcc) = 0;
+  *(undefined4 *)((int)this + 0xd0) = 0;
+  *(undefined4 *)((int)this + 0xd4) = 0;
+  *(undefined4 *)((int)this + 0xd8) = 0;
+  *(undefined4 *)((int)this + 0xdc) = 0;
+  *(undefined4 *)((int)this + 0xe4) = 0;
+  *(undefined4 *)((int)this + 0xe8) = 0;
+  *(undefined4 *)((int)this + 0x86c) = 0;
+  *(undefined4 *)((int)this + 0x870) = 0;
+  *(undefined4 *)((int)this + 0x874) = 0;
+  *(undefined1 *)((int)this + 0x878) = 0;
+  *(undefined4 *)((int)this + 0x880) = 0;
+  *(undefined4 *)((int)this + 0x884) = 0;
+  *(undefined4 *)((int)this + 0x888) = 0;
+  *(undefined4 *)((int)this + 0x88c) = 0;
+  return this;
 }
 
 
@@ -85,12 +83,11 @@ void Creature_init(undefined4 owner)
 
 /* cube::Creature::ctor_0 @ 0043b690 */
 
-void cube::Creature::ctor_0(undefined4 *entityId)
+Creature * __thiscall cube::Creature::ctor_0(Creature *this,undefined4 *entityId)
 
 {
   uint cookie;
   undefined4 alloc;
-  undefined4 *self;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -100,150 +97,150 @@ void cube::Creature::ctor_0(undefined4 *entityId)
   local_10 = ExceptionList;
   cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
-  self[2] = *entityId;
-  self[3] = entityId[1];
-  Creature_init_43c100(cookie);
-  self[0x45e] = 0;
-  self[0x45f] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 8) = *entityId;
+  *(undefined4 *)(this + 0xc) = entityId[1];
+  Creature_init_43c100(this + 0x10);
+  *(undefined4 *)(this + 0x1178) = 0;
+  *(undefined4 *)(this + 0x117c) = 0;
   alloc = list_allocNode32(0,0);
-  self[0x45e] = alloc;
-  self[0x460] = 0;
-  self[0x461] = 0;
-  self[0x462] = 0;
-  self[0x463] = 0;
-  self[0x464] = 0;
-  self[0x465] = 0x3f800000;
-  self[0x466] = 0x3f800000;
-  self[0x467] = 0;
+  *(undefined4 *)(this + 0x1178) = alloc;
+  *(undefined4 *)(this + 0x1180) = 0;
+  *(undefined4 *)(this + 0x1184) = 0;
+  *(undefined4 *)(this + 0x1188) = 0;
+  *(undefined4 *)(this + 0x118c) = 0;
+  *(undefined4 *)(this + 0x1190) = 0;
+  *(undefined4 *)(this + 0x1194) = 0x3f800000;
+  *(undefined4 *)(this + 0x1198) = 0x3f800000;
+  *(undefined4 *)(this + 0x119c) = 0;
   local_8 = 0;
-  self[0x46b] = 0;
-  self[0x46c] = 0;
-  alloc = rbtree_allocHead24();
-  self[0x46b] = alloc;
+  *(undefined4 *)(this + 0x11ac) = 0;
+  *(undefined4 *)(this + 0x11b0) = 0;
+  alloc = rbtree_allocHead24(cookie);
+  *(undefined4 *)(this + 0x11ac) = alloc;
   local_8._0_1_ = 1;
-  self[0x46d] = 0;
-  self[0x46e] = 0;
+  *(undefined4 *)(this + 0x11b4) = 0;
+  *(undefined4 *)(this + 0x11b8) = 0;
   alloc = rbtree_allocHead24();
-  self[0x46d] = alloc;
-  self[0x470] = 0;
-  self[0x471] = 0;
-  self[0x472] = 0;
-  self[0x473] = 0;
-  self[0x474] = 0;
-  self[0x475] = 0;
-  self[0x476] = 0;
-  struct_initWithBuf();
+  *(undefined4 *)(this + 0x11b4) = alloc;
+  *(undefined4 *)(this + 0x11c0) = 0;
+  *(undefined4 *)(this + 0x11c4) = 0;
+  *(undefined4 *)(this + 0x11c8) = 0;
+  *(undefined4 *)(this + 0x11cc) = 0;
+  *(undefined4 *)(this + 0x11d0) = 0;
+  *(undefined4 *)(this + 0x11d4) = 0;
+  *(undefined4 *)(this + 0x11d8) = 0;
+  struct_initWithBuf(this + 0x11dc);
   local_8._0_1_ = 3;
-  self[0x4c3] = 0;
-  self[0x4c4] = 0;
+  *(undefined4 *)(this + 0x130c) = 0;
+  *(undefined4 *)(this + 0x1310) = 0;
   alloc = list_allocNode0x134(0,0);
-  self[0x4c3] = alloc;
-  self[0x4c5] = 0;
-  self[0x4c6] = 0;
-  self[0x4d4] = 0;
-  self[0x4d5] = 0;
-  self[0x4d6] = 0;
-  self[0x4d7] = 0;
-  self[0x4d8] = 0;
-  self[0x4d9] = 0;
-  self[0x4dd] = 0;
-  self[0x4de] = 0;
-  self[0x4df] = 0;
-  self[0x4e6] = 0;
+  *(undefined4 *)(this + 0x130c) = alloc;
+  *(undefined4 *)(this + 0x1314) = 0;
+  *(undefined4 *)(this + 0x1318) = 0;
+  *(undefined4 *)(this + 0x1350) = 0;
+  *(undefined4 *)(this + 0x1354) = 0;
+  *(undefined4 *)(this + 0x1358) = 0;
+  *(undefined4 *)(this + 0x135c) = 0;
+  *(undefined4 *)(this + 0x1360) = 0;
+  *(undefined4 *)(this + 0x1364) = 0;
+  *(undefined4 *)(this + 0x1374) = 0;
+  *(undefined4 *)(this + 0x1378) = 0;
+  *(undefined4 *)(this + 0x137c) = 0;
+  *(undefined4 *)(this + 0x1398) = 0;
   local_8._0_1_ = 4;
-  self[0x4e7] = 0;
-  self[0x4e8] = 0;
+  *(undefined4 *)(this + 0x139c) = 0;
+  *(undefined4 *)(this + 0x13a0) = 0;
   alloc = rbtree_allocHead24();
-  self[0x4e7] = alloc;
+  *(undefined4 *)(this + 0x139c) = alloc;
   local_8._0_1_ = 5;
-  self[0x4e9] = 0;
-  self[0x4ea] = 0;
+  *(undefined4 *)(this + 0x13a4) = 0;
+  *(undefined4 *)(this + 0x13a8) = 0;
   alloc = RBTree_allocSentinelNode();
-  self[0x4e9] = alloc;
+  *(undefined4 *)(this + 0x13a4) = alloc;
   local_8._0_1_ = 6;
-  self[0x4eb] = 0;
-  self[0x4ec] = 0;
+  *(undefined4 *)(this + 0x13ac) = 0;
+  *(undefined4 *)(this + 0x13b0) = 0;
   alloc = RBTree_allocSentinelNode();
-  self[0x4eb] = alloc;
-  self[0x4ed] = 0;
-  *(undefined1 *)(self + 0x4ee) = 0;
-  self[0x4ef] = 0;
-  *(undefined1 *)(self + 0x4f0) = 0;
-  self[0x4f1] = 0;
-  self[0x4f2] = 0;
-  self[0x4f3] = 0;
-  self[0x4f4] = 0;
-  self[0x4f5] = 0;
-  self[0x4f6] = 0x3f800000;
-  self[0x4f7] = 0;
-  self[0x4f8] = 0;
-  self[0x4f9] = 0;
-  self[0x4fa] = 0;
-  self[0x4fb] = 0;
-  self[0x4fc] = 0;
-  self[0x4fd] = 1;
-  self[0x4fe] = 0;
-  self[0x4ff] = 0;
-  self[0x500] = 0;
-  self[0x501] = 0;
-  self[0x502] = 0;
+  *(undefined4 *)(this + 0x13ac) = alloc;
+  *(undefined4 *)(this + 0x13b4) = 0;
+  this[0x13b8] = (Creature)0x0;
+  *(undefined4 *)(this + 0x13bc) = 0;
+  this[0x13c0] = (Creature)0x0;
+  *(undefined4 *)(this + 0x13c4) = 0;
+  *(undefined4 *)(this + 0x13c8) = 0;
+  *(undefined4 *)(this + 0x13cc) = 0;
+  *(undefined4 *)(this + 0x13d0) = 0;
+  *(undefined4 *)(this + 0x13d4) = 0;
+  *(undefined4 *)(this + 0x13d8) = 0x3f800000;
+  *(undefined4 *)(this + 0x13dc) = 0;
+  *(undefined4 *)(this + 0x13e0) = 0;
+  *(undefined4 *)(this + 0x13e4) = 0;
+  *(undefined4 *)(this + 0x13e8) = 0;
+  *(undefined4 *)(this + 0x13ec) = 0;
+  *(undefined4 *)(this + 0x13f0) = 0;
+  *(undefined4 *)(this + 0x13f4) = 1;
+  *(undefined4 *)(this + 0x13f8) = 0;
+  *(undefined4 *)(this + 0x13fc) = 0;
+  *(undefined4 *)(this + 0x1400) = 0;
+  *(undefined4 *)(this + 0x1404) = 0;
+  *(undefined4 *)(this + 0x1408) = 0;
   local_8._0_1_ = 9;
-  self[0x503] = 0;
-  self[0x504] = 0;
+  *(undefined4 *)(this + 0x140c) = 0;
+  *(undefined4 *)(this + 0x1410) = 0;
   alloc = std_list_alloc_sentinel_0x34();
-  self[0x503] = alloc;
+  *(undefined4 *)(this + 0x140c) = alloc;
   local_8._0_1_ = 10;
-  self[0x505] = 0;
-  self[0x506] = 0;
+  *(undefined4 *)(this + 0x1414) = 0;
+  *(undefined4 *)(this + 0x1418) = 0;
   alloc = rbtree_allocHeaderNode_1c();
-  self[0x505] = alloc;
-  self[0x507] = 0xffffffff;
-  self[0x508] = 0xffffffff;
-  self[0x509] = 0xffffffff;
-  self[0x516] = 0;
-  self[0x517] = 0;
+  *(undefined4 *)(this + 0x1414) = alloc;
+  *(undefined4 *)(this + 0x141c) = 0xffffffff;
+  *(undefined4 *)(this + 0x1420) = 0xffffffff;
+  *(undefined4 *)(this + 0x1424) = 0xffffffff;
+  *(undefined4 *)(this + 0x1458) = 0;
+  *(undefined4 *)(this + 0x145c) = 0;
   local_8._0_1_ = 0xb;
-  self[0x518] = 0;
-  self[0x519] = 0;
+  *(undefined4 *)(this + 0x1460) = 0;
+  *(undefined4 *)(this + 0x1464) = 0;
   alloc = list_allocNode20(0,0);
-  self[0x518] = alloc;
+  *(undefined4 *)(this + 0x1460) = alloc;
   local_8._0_1_ = 0xc;
-  self[0x51a] = 0;
-  self[0x51b] = 0;
+  *(undefined4 *)(this + 0x1468) = 0;
+  *(undefined4 *)(this + 0x146c) = 0;
   alloc = std_Tree_allocHeadSentinel();
-  self[0x51a] = alloc;
+  *(undefined4 *)(this + 0x1468) = alloc;
   local_8._0_1_ = 0xd;
-  self[0x51c] = 0;
-  self[0x51d] = 0;
+  *(undefined4 *)(this + 0x1470) = 0;
+  *(undefined4 *)(this + 0x1474) = 0;
   alloc = list_allocNode20(0,0);
-  self[0x51c] = alloc;
-  self[0x51e] = 0xffffffff;
-  self[0x51f] = 0xffffffff;
-  self[0x520] = 0;
-  self[0x521] = 0;
-  self[0x522] = 0;
-  self[0x523] = 0;
-  self[0x524] = 0;
-  self[0x525] = 0;
+  *(undefined4 *)(this + 0x1470) = alloc;
+  *(undefined4 *)(this + 0x1478) = 0xffffffff;
+  *(undefined4 *)(this + 0x147c) = 0xffffffff;
+  *(undefined4 *)(this + 0x1480) = 0;
+  *(undefined4 *)(this + 0x1484) = 0;
+  *(undefined4 *)(this + 0x1488) = 0;
+  *(undefined4 *)(this + 0x148c) = 0;
+  *(undefined4 *)(this + 0x1490) = 0;
+  *(undefined4 *)(this + 0x1494) = 0;
   local_8 = CONCAT31(local_8._1_3_,0xf);
-  Creature_init(self);
-  self[0x74a] = 0;
-  self[0x74b] = 0x43480000;
-  *(undefined1 *)(self + 0x74e) = 0;
-  self[0x74f] = 1;
-  self[0x750] = 0;
-  self[0x751] = 0;
-  *(undefined2 *)(self + 0x756) = 1;
-  *(undefined2 *)(self + 0x752) = 0;
-  self[0x753] = 0;
-  self[0x754] = 0;
-  *(undefined2 *)(self + 0x755) = 0;
-  *(undefined1 *)((int)self + 0x1d56) = 0;
-  self[0x797] = 0;
-  memset(self + 0x757,0,0x100);
+  Creature_init(this + 0x1498,this);
+  *(undefined4 *)(this + 0x1d28) = 0;
+  *(undefined4 *)(this + 0x1d2c) = 0x43480000;
+  this[0x1d38] = (Creature)0x0;
+  *(undefined4 *)(this + 0x1d3c) = 1;
+  *(undefined4 *)(this + 0x1d40) = 0;
+  *(undefined4 *)(this + 0x1d44) = 0;
+  *(undefined2 *)(this + 0x1d58) = 1;
+  *(undefined2 *)(this + 0x1d48) = 0;
+  *(undefined4 *)(this + 0x1d4c) = 0;
+  *(undefined4 *)(this + 0x1d50) = 0;
+  *(undefined2 *)(this + 0x1d54) = 0;
+  this[0x1d56] = (Creature)0x0;
+  *(undefined4 *)(this + 0x1e5c) = 0;
+  memset(this + 0x1d5c,0,0x100);
   ExceptionList = local_10;
-  return;
+  return this;
 }
 
 
@@ -251,34 +248,33 @@ void cube::Creature::ctor_0(undefined4 *entityId)
 
 /* cube::Creature::ctor_1 @ 0043c410 */
 
-void cube::Creature::ctor_1(void)
+void __thiscall cube::Creature::ctor_1(Creature *this)
 
 {
   void *node;
   undefined4 *listHead;
-  undefined4 *self;
   
-  *self = vftable;
-  if ((void *)self[0x4f9] != (void *)0x0) {
-    operator_delete((void *)self[0x4f9]);
+  *(undefined ***)this = vftable;
+  if (*(void **)(this + 0x13e4) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x13e4));
   }
-  node = (void *)self[0x74a];
+  node = *(void **)(this + 0x1d28);
   if (node != (void *)0x0) {
-    Creature_partialDtor();
+    Creature_partialDtor(node);
     operator_delete(node);
   }
-  if ((void *)self[0x523] != (void *)0x0) {
-    operator_delete((void *)self[0x523]);
+  if (*(void **)(this + 0x148c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x148c));
   }
-  listHead = (undefined4 *)self[0x51c];
+  listHead = *(undefined4 **)(this + 0x1470);
   node = (void *)*listHead;
   *listHead = listHead;
-  *(undefined4 *)(self[0x51c] + 4) = self[0x51c];
-  self[0x51d] = 0;
-  if (node != (void *)self[0x51c]) {
+  *(int *)(*(int *)(this + 0x1470) + 4) = *(int *)(this + 0x1470);
+  *(undefined4 *)(this + 0x1474) = 0;
+  if (node != *(void **)(this + 0x1470)) {
     operator_delete(node);
   }
-  operator_delete((void *)self[0x51c]);
+  operator_delete(*(void **)(this + 0x1470));
 }
 
 
@@ -290,20 +286,21 @@ void cube::Creature::ctor_1(void)
  */
 /* Global::Creature_partialDtor @ 0043c790 */
 
-void Creature_partialDtor(void)
+void __thiscall Creature_partialDtor(void *this)
 
 {
-  int self;
-  undefined1 tmp [4];
+  void *local_8;
   
-  if (0xf < *(uint *)(self + 0x3c)) {
-    operator_delete(*(void **)(self + 0x28));
+  local_8 = this;
+  if (0xf < *(uint *)((int)this + 0x3c)) {
+    operator_delete(*(void **)((int)this + 0x28));
   }
-  *(undefined4 *)(self + 0x3c) = 0xf;
-  *(undefined4 *)(self + 0x38) = 0;
-  *(undefined1 *)(self + 0x28) = 0;
-  rbtree_eraseRange_str(tmp,**(undefined4 **)(self + 0x1c),*(undefined4 **)(self + 0x1c));
-  operator_delete(*(void **)(self + 0x1c));
+  *(undefined4 *)((int)this + 0x3c) = 0xf;
+  *(undefined4 *)((int)this + 0x38) = 0;
+  *(undefined1 *)((int)this + 0x28) = 0;
+  rbtree_eraseRange_str((void *)((int)this + 0x1c),&local_8,(int *)**(int **)((int)this + 0x1c),
+               *(int **)((int)this + 0x1c));
+  operator_delete(*(void **)((int)this + 0x1c));
 }
 
 
@@ -311,16 +308,14 @@ void Creature_partialDtor(void)
 
 /* cube::Creature::vfunc_0 @ 0043c840 */
 
-void cube::Creature::vfunc_0(byte deleteFlag)
+Creature * __thiscall cube::Creature::vfunc_0(Creature *this,byte deleteFlag)
 
 {
-  void *self;
-  
   ctor_1();
   if ((deleteFlag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -361,82 +356,82 @@ void list_allocNode0x134(undefined4 *prev,undefined4 *next)
  */
 /* Global::Player_resetFull @ 00446330 */
 
-void Player_resetFull(void)
+void __thiscall Player_resetFull(void *this)
 
 {
   undefined4 *listHead;
   void *node;
-  int self;
   undefined4 local_9;
   undefined1 local_5;
   
-  Player_resetState();
-  if (*(void **)(self + 0x13e4) != (void *)0x0) {
-    operator_delete(*(void **)(self + 0x13e4));
+  Player_resetState((void *)((int)this + 0x10));
+  if (*(void **)((int)this + 0x13e4) != (void *)0x0) {
+    operator_delete(*(void **)((int)this + 0x13e4));
   }
-  *(undefined4 *)(self + 0x1d40) = 0;
-  *(undefined4 *)(self + 0x1d3c) = 1;
-  *(undefined4 *)(self + 0x11c0) = 0;
-  *(undefined4 *)(self + 0x11c4) = 0;
-  *(undefined4 *)(self + 0x11d0) = 0;
-  *(undefined4 *)(self + 0x11d4) = 0;
-  *(undefined4 *)(self + 0x11c8) = 0;
-  *(undefined4 *)(self + 0x11cc) = 0;
-  *(undefined4 *)(self + 0x1314) = 0;
-  *(undefined4 *)(self + 0x1318) = 0;
-  listHead = *(undefined4 **)(self + 0x130c);
+  *(undefined4 *)((int)this + 0x1d40) = 0;
+  *(undefined4 *)((int)this + 0x1d3c) = 1;
+  *(undefined4 *)((int)this + 0x11c0) = 0;
+  *(undefined4 *)((int)this + 0x11c4) = 0;
+  *(undefined4 *)((int)this + 0x11d0) = 0;
+  *(undefined4 *)((int)this + 0x11d4) = 0;
+  *(undefined4 *)((int)this + 0x11c8) = 0;
+  *(undefined4 *)((int)this + 0x11cc) = 0;
+  *(undefined4 *)((int)this + 0x1314) = 0;
+  *(undefined4 *)((int)this + 0x1318) = 0;
+  listHead = *(undefined4 **)((int)this + 0x130c);
   node = (void *)*listHead;
   *listHead = listHead;
-  *(int *)(*(int *)(self + 0x130c) + 4) = *(int *)(self + 0x130c);
-  *(undefined4 *)(self + 0x1310) = 0;
-  if (node != *(void **)(self + 0x130c)) {
+  *(int *)(*(int *)((int)this + 0x130c) + 4) = *(int *)((int)this + 0x130c);
+  *(undefined4 *)((int)this + 0x1310) = 0;
+  if (node != *(void **)((int)this + 0x130c)) {
     operator_delete(node);
   }
-  std_list_clear_67e480();
-  std_list_clear_67e480();
-  std_list_clear_67e480();
-  *(undefined4 *)(self + 0x13cc) = 0;
-  *(undefined4 *)(self + 0x13c8) = 0;
-  *(undefined4 *)(self + 0x13d0) = 0;
-  *(undefined4 *)(self + 0x13e0) = 0;
-  *(undefined4 *)(self + 0x1184) = 0;
-  *(undefined4 *)(self + 0x1190) = 0;
-  *(undefined4 *)(self + 0x1194) = 0x3f800000;
-  *(undefined4 *)(self + 0x1398) = 0;
-  *(undefined4 *)(self + 0x118c) = 0;
-  *(undefined4 *)(self + 0x1188) = 0;
-  *(undefined4 *)(self + 0x13bc) = 0;
-  *(undefined4 *)(self + 0x11d8) = 0;
-  *(undefined4 *)(self + 0x13b4) = 0;
-  *(undefined1 *)(self + 0x13c0) = 0;
-  *(undefined4 *)(self + 0x1404) = 0;
-  std_vector_destroy_ptr_elems_stride3(*(undefined4 *)(self + 0x11dc),*(undefined4 *)(self + 0x11e0),&local_5,local_9);
-  *(undefined4 *)(self + 0x11e0) = *(undefined4 *)(self + 0x11dc);
-  GameController_clearContainers();
-  *(undefined4 *)(self + 0x1478) = 0xffffffff;
-  *(undefined4 *)(self + 0x147c) = 0xffffffff;
-  *(undefined4 *)(self + 0x1480) = 0;
-  listHead = *(undefined4 **)(self + 0x1470);
+  std_list_clear_67e480((void *)((int)this + 0x13a4));
+  std_list_clear_67e480((void *)((int)this + 0x13ac));
+  std_list_clear_67e480((void *)((int)this + 0x139c));
+  *(undefined4 *)((int)this + 0x13cc) = 0;
+  *(undefined4 *)((int)this + 0x13c8) = 0;
+  *(undefined4 *)((int)this + 0x13d0) = 0;
+  *(undefined4 *)((int)this + 0x13e0) = 0;
+  *(undefined4 *)((int)this + 0x1184) = 0;
+  *(undefined4 *)((int)this + 0x1190) = 0;
+  *(undefined4 *)((int)this + 0x1194) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x1398) = 0;
+  *(undefined4 *)((int)this + 0x118c) = 0;
+  *(undefined4 *)((int)this + 0x1188) = 0;
+  *(undefined4 *)((int)this + 0x13bc) = 0;
+  *(undefined4 *)((int)this + 0x11d8) = 0;
+  *(undefined4 *)((int)this + 0x13b4) = 0;
+  *(undefined1 *)((int)this + 0x13c0) = 0;
+  *(undefined4 *)((int)this + 0x1404) = 0;
+  std_vector_destroy_ptr_elems_stride3(*(undefined4 *)((int)this + 0x11dc),*(undefined4 *)((int)this + 0x11e0),&local_5,
+               local_9);
+  *(undefined4 *)((int)this + 0x11e0) = *(undefined4 *)((int)this + 0x11dc);
+  GameController_clearContainers(this);
+  *(undefined4 *)((int)this + 0x1478) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x147c) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1480) = 0;
+  listHead = *(undefined4 **)((int)this + 0x1470);
   node = (void *)*listHead;
   *listHead = listHead;
-  *(int *)(*(int *)(self + 0x1470) + 4) = *(int *)(self + 0x1470);
-  *(undefined4 *)(self + 0x1474) = 0;
-  if (node != *(void **)(self + 0x1470)) {
+  *(int *)(*(int *)((int)this + 0x1470) + 4) = *(int *)((int)this + 0x1470);
+  *(undefined4 *)((int)this + 0x1474) = 0;
+  if (node != *(void **)((int)this + 0x1470)) {
     operator_delete(node);
   }
-  *(undefined4 *)(self + 0x1484) = 0;
-  *(undefined4 *)(self + 0x1488) = 0;
-  *(undefined4 *)(self + 0x141c) = 0xffffffff;
-  *(undefined4 *)(self + 0x1420) = 0xffffffff;
-  *(undefined4 *)(self + 0x1424) = 0xffffffff;
-  *(undefined4 *)(self + 0x1458) = 0;
-  *(undefined4 *)(self + 0x1490) = *(undefined4 *)(self + 0x148c);
-  listHead = *(undefined4 **)(self + 0x1178);
+  *(undefined4 *)((int)this + 0x1484) = 0;
+  *(undefined4 *)((int)this + 0x1488) = 0;
+  *(undefined4 *)((int)this + 0x141c) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1420) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1424) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1458) = 0;
+  *(undefined4 *)((int)this + 0x1490) = *(undefined4 *)((int)this + 0x148c);
+  listHead = *(undefined4 **)((int)this + 0x1178);
   node = (void *)*listHead;
   *listHead = listHead;
-  *(int *)(*(int *)(self + 0x1178) + 4) = *(int *)(self + 0x1178);
-  *(undefined4 *)(self + 0x117c) = 0;
-  if (node != *(void **)(self + 0x1178)) {
+  *(int *)(*(int *)((int)this + 0x1178) + 4) = *(int *)((int)this + 0x1178);
+  *(undefined4 *)((int)this + 0x117c) = 0;
+  if (node != *(void **)((int)this + 0x1178)) {
     operator_delete(node);
   }
   return;
@@ -451,69 +446,69 @@ void Player_resetFull(void)
  */
 /* Global::Player_resetState @ 004465c0 */
 
-void Player_resetState(void)
+void __thiscall Player_resetState(void *this)
 
 {
-  uint cookie;
-  undefined4 hpTable;
-  int self;
+  undefined1 *puVar1;
+  undefined1 local_b4 [172];
+  uint local_8;
   
-  cookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
-  *(undefined4 *)(self + 0x180) = 1;
-  *(undefined4 *)(self + 0x184) = 0;
-  *(undefined4 *)(self + 0x24) = 0;
-  *(undefined4 *)(self + 0x28) = 0;
-  *(undefined4 *)(self + 0x2c) = 0;
-  *(undefined4 *)(self + 0x30) = 0;
-  *(undefined4 *)(self + 0x34) = 0;
-  *(undefined4 *)(self + 0x38) = 0;
-  *(undefined4 *)(self + 0x3c) = 0;
-  *(undefined4 *)(self + 0x40) = 0;
-  *(undefined4 *)(self + 0x44) = 0;
-  *(undefined4 *)(self + 0x168) = 0x42c80000;
-  *(undefined4 *)(self + 0x170) = 0x3f800000;
-  *(undefined4 *)(self + 0x16c) = 0x3f800000;
-  *(undefined1 *)(self + 0x58) = 0;
-  *(undefined4 *)(self + 0x5c) = 0;
-  *(undefined4 *)(self + 0x11c) = 0xfffff448;
-  *(undefined4 *)(self + 0x120) = 0;
-  *(undefined4 *)(self + 0x124) = 0;
-  *(undefined4 *)(self + 0x128) = 0;
-  *(undefined4 *)(self + 300) = 0;
-  memset((void *)(self + 0x2f0),0,0xe38);
-  *(undefined2 *)(self + 0x114) = 0;
-  *(undefined2 *)(self + 0x17c) = 0;
-  *(undefined4 *)(self + 0x60) = 0;
-  *(undefined4 *)(self + 100) = 0;
-  *(undefined4 *)(self + 0x134) = 0;
-  *(undefined4 *)(self + 0x160) = 0;
-  *(undefined4 *)(self + 0x164) = 0;
-  *(undefined4 *)(self + 0x188) = 0;
-  *(undefined4 *)(self + 0x18c) = 0;
-  *(undefined4 *)(self + 400) = 0;
-  *(undefined4 *)(self + 0x194) = 0;
-  *(undefined1 *)(self + 0x198) = 0;
-  *(undefined4 *)(self + 0x138) = 0;
-  *(undefined4 *)(self + 0x13c) = 0;
-  *(undefined4 *)(self + 0x140) = 0;
-  *(undefined4 *)(self + 0x144) = 0;
-  *(undefined4 *)(self + 0x148) = 0;
-  *(undefined4 *)(self + 0x14c) = 0;
-  *(undefined4 *)(self + 0x1a0) = 0xffffffff;
-  *(undefined4 *)(self + 0x1a4) = 0xffffffff;
-  *(undefined4 *)(self + 0x1a8) = 0;
-  *(undefined4 *)(self + 0x1cc) = 0xffffffff;
-  *(undefined4 *)(self + 0x1d0) = 0xffffffff;
-  *(undefined4 *)(self + 0x1d4) = 0;
-  *(undefined1 *)(self + 0x1c8) = 0;
-  *(undefined2 *)(self + 0x130) = 0;
-  hpTable = Spawn_initDefaults();
-  Struct_copy_acBytes(hpTable);
-  *(undefined8 *)(self + 0x1158) = 0;
-  *(undefined8 *)(self + 0x1160) = 0;
-  memset((void *)(self + 0x1128),0,0x2c);
-  *(undefined4 *)(self + 0x1154) = 0;
-  __security_check_cookie(cookie ^ (uint)&stack0xfffffffc);
+  local_8 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  *(undefined4 *)((int)this + 0x180) = 1;
+  *(undefined4 *)((int)this + 0x184) = 0;
+  *(undefined4 *)((int)this + 0x24) = 0;
+  *(undefined4 *)((int)this + 0x28) = 0;
+  *(undefined4 *)((int)this + 0x2c) = 0;
+  *(undefined4 *)((int)this + 0x30) = 0;
+  *(undefined4 *)((int)this + 0x34) = 0;
+  *(undefined4 *)((int)this + 0x38) = 0;
+  *(undefined4 *)((int)this + 0x3c) = 0;
+  *(undefined4 *)((int)this + 0x40) = 0;
+  *(undefined4 *)((int)this + 0x44) = 0;
+  *(undefined4 *)((int)this + 0x168) = 0x42c80000;
+  *(undefined4 *)((int)this + 0x170) = 0x3f800000;
+  *(undefined4 *)((int)this + 0x16c) = 0x3f800000;
+  *(undefined1 *)((int)this + 0x58) = 0;
+  *(undefined4 *)((int)this + 0x5c) = 0;
+  *(undefined4 *)((int)this + 0x11c) = 0xfffff448;
+  *(undefined4 *)((int)this + 0x120) = 0;
+  *(undefined4 *)((int)this + 0x124) = 0;
+  *(undefined4 *)((int)this + 0x128) = 0;
+  *(undefined4 *)((int)this + 300) = 0;
+  memset((void *)((int)this + 0x2f0),0,0xe38);
+  *(undefined2 *)((int)this + 0x114) = 0;
+  *(undefined2 *)((int)this + 0x17c) = 0;
+  *(undefined4 *)((int)this + 0x60) = 0;
+  *(undefined4 *)((int)this + 100) = 0;
+  *(undefined4 *)((int)this + 0x134) = 0;
+  *(undefined4 *)((int)this + 0x160) = 0;
+  *(undefined4 *)((int)this + 0x164) = 0;
+  *(undefined4 *)((int)this + 0x188) = 0;
+  *(undefined4 *)((int)this + 0x18c) = 0;
+  *(undefined4 *)((int)this + 400) = 0;
+  *(undefined4 *)((int)this + 0x194) = 0;
+  *(undefined1 *)((int)this + 0x198) = 0;
+  *(undefined4 *)((int)this + 0x138) = 0;
+  *(undefined4 *)((int)this + 0x13c) = 0;
+  *(undefined4 *)((int)this + 0x140) = 0;
+  *(undefined4 *)((int)this + 0x144) = 0;
+  *(undefined4 *)((int)this + 0x148) = 0;
+  *(undefined4 *)((int)this + 0x14c) = 0;
+  *(undefined4 *)((int)this + 0x1a0) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1a4) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1a8) = 0;
+  *(undefined4 *)((int)this + 0x1cc) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1d0) = 0xffffffff;
+  *(undefined4 *)((int)this + 0x1d4) = 0;
+  *(undefined1 *)((int)this + 0x1c8) = 0;
+  *(undefined2 *)((int)this + 0x130) = 0;
+  puVar1 = Spawn_initDefaults(local_b4);
+  Struct_copy_acBytes((void *)((int)this + 0x68),puVar1);
+  *(undefined8 *)((int)this + 0x1158) = 0;
+  *(undefined8 *)((int)this + 0x1160) = 0;
+  memset((void *)((int)this + 0x1128),0,0x2c);
+  *(undefined4 *)((int)this + 0x1154) = 0;
+  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
   return;
 }
 
@@ -526,14 +521,14 @@ void Player_resetState(void)
  */
 /* Global::list_makeNodeWrapper @ 00449b70 */
 
-int list_makeNodeWrapper(undefined4 list,undefined4 head,undefined4 extra)
+int list_makeNodeWrapper(undefined4 list,undefined4 head,undefined1 *param_3)
 
 {
   int result;
   
   result = allocNode_0x120(list,head);
-  if (result != -8) {
-    entityState_copy(extra);
+  if ((void *)(result + 8) != (void *)0x0) {
+    entityState_copy((void *)(result + 8),param_3);
   }
   return result;
 }
@@ -551,28 +546,31 @@ int list_makeNodeWrapper(undefined4 list,undefined4 head,undefined4 extra)
  * Routed to its true class unit by curated_override.tsv (reconstruct2). See scratchpad/audit/verdicts.json. */
 
 
-void cube::Creature::deserializeState(int param_1)
+void __thiscall cube::Creature::deserializeState(void *this,void *param_1)
 
 {
   void *pvVar1;
-  int *piVar2;
-  int iVar3;
+  uint uVar2;
+  size_t sVar3;
   uint uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined8 *puVar7;
-  int ***pppiVar8;
-  undefined4 *puVar9;
-  int *in_ECX;
-  int *piVar10;
+  void *pvVar5;
+  undefined1 *puVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  undefined8 *puVar9;
+  int ***pppiVar10;
   int iVar11;
-  size_t sVar12;
+  int *piVar12;
+  undefined4 ****this_00;
+  int iVar13;
   undefined1 local_1325;
   int *local_1324;
-  int local_1320;
+  void *local_1320;
   int *local_131c;
   int ***local_1318;
   size_t local_1314;
+  undefined1 local_1310 [816];
+  undefined1 local_fe0 [3640];
   void *local_1a8;
   undefined4 local_1a4;
   undefined2 local_190 [2];
@@ -603,366 +601,367 @@ void cube::Creature::deserializeState(int param_1)
   local_8 = 0xffffffff;
   puStack_c = &LAB_006e2e1f;
   local_10 = ExceptionList;
-  local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar4 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
   local_1320 = param_1;
-  Player_resetFull(local_14);
-  pvVar1 = *(void **)(param_1 + 0x1d28);
-  if (pvVar1 != (void *)0x0) {
-    Creature_partialDtor();
-    operator_delete(pvVar1);
+  local_14 = uVar4;
+  Player_resetFull(param_1);
+  pvVar5 = *(void **)((int)param_1 + 0x1d28);
+  if (pvVar5 != (void *)0x0) {
+    Creature_partialDtor(pvVar5,uVar4);
+    operator_delete(pvVar5);
   }
   local_1318 = operator_new(0x40);
   local_8 = 0;
   if (local_1318 == (void *)0x0) {
-    uVar5 = 0;
+    pvVar5 = (void *)0x0;
   }
   else {
-    uVar5 = ctor_ObjWithListMap();
+    pvVar5 = ctor_ObjWithListMap(local_1318);
   }
-  *(undefined4 *)(param_1 + 0x1d28) = uVar5;
-  uVar5 = Spawn_initNameArrays();
-  dtor_13Strings_0x118(uVar5);
-  iVar6 = struct_initWithBuf();
-  local_1324 = (int *)(param_1 + 0x11dc);
+  *(void **)((int)param_1 + 0x1d28) = pvVar5;
+  puVar6 = Spawn_initNameArrays(local_fe0);
+  dtor_13Strings_0x118((void *)((int)param_1 + 0x300),puVar6);
+  piVar7 = struct_initWithBuf(&local_1a8);
+  local_1324 = (int *)((int)param_1 + 0x11dc);
   local_8 = 1;
-  vector_assignFrom_0xc(iVar6);
-  *(undefined4 *)(param_1 + 0x11e8) = *(undefined4 *)(iVar6 + 0xc);
-  Item_copyStruct(iVar6 + 0x10);
+  vector_assignFrom_0xc(local_1324,piVar7);
+  *(int *)((int)param_1 + 0x11e8) = piVar7[3];
+  Item_copyStruct((void *)((int)param_1 + 0x11ec),(undefined1 *)(piVar7 + 4));
   local_8 = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x1304) = *(undefined4 *)(iVar6 + 0x128);
-  *(undefined4 *)(param_1 + 0x1308) = *(undefined4 *)(iVar6 + 300);
+  *(int *)((int)param_1 + 0x1304) = piVar7[0x4a];
+  *(int *)((int)param_1 + 0x1308) = piVar7[0x4b];
   if (local_1a8 == (void *)0x0) {
-    std_vector_resize_12(4);
-    uVar5 = Creature_init_43c100();
-    copyCtor_EntityLike(uVar5);
-    *(undefined1 *)(param_1 + 0x60) = 0;
-    piVar2 = (int *)*in_ECX;
-    if (piVar2[1] - *piVar2 < piVar2[3] + 4) {
-      piVar2[3] = piVar2[1] - *piVar2;
+    std_vector_resize_12((void *)((int)param_1 + 0x11dc),4);
+    puVar8 = Creature_init_43c100(local_1310);
+    copyCtor_EntityLike((void *)((int)param_1 + 0x10),puVar8);
+    *(undefined1 *)((int)param_1 + 0x60) = 0;
+    piVar7 = *(int **)this;
+    if (piVar7[1] - *piVar7 < piVar7[3] + 4) {
+      piVar7[3] = piVar7[1] - *piVar7;
     }
     else {
-      in_ECX[2] = *(int *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
+      *(undefined4 *)((int)this + 8) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    if (piVar2[1] - *piVar2 < piVar2[3] + 0x18) {
-      piVar2[3] = piVar2[1] - *piVar2;
-    }
-    else {
-      iVar6 = *piVar2;
-      iVar11 = piVar2[3];
-      *(undefined8 *)(param_1 + 0x10) = *(undefined8 *)(iVar11 + iVar6);
-      *(undefined8 *)(param_1 + 0x18) = *(undefined8 *)(iVar11 + 8 + iVar6);
-      *(undefined8 *)(param_1 + 0x20) = *(undefined8 *)(iVar11 + 0x10 + iVar6);
-      piVar2[3] = piVar2[3] + 0x18;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = *piVar2;
-    if (piVar2[1] - iVar6 < piVar2[3] + 0xc) {
-      piVar2[3] = piVar2[1] - iVar6;
+    piVar7 = *(int **)this;
+    if (piVar7[1] - *piVar7 < piVar7[3] + 0x18) {
+      piVar7[3] = piVar7[1] - *piVar7;
     }
     else {
-      iVar11 = piVar2[3];
-      *(undefined8 *)(param_1 + 0x28) = *(undefined8 *)(iVar11 + iVar6);
-      *(undefined4 *)(param_1 + 0x30) = *(undefined4 *)(iVar11 + 8 + iVar6);
-      piVar2[3] = piVar2[3] + 0xc;
+      iVar13 = *piVar7;
+      iVar11 = piVar7[3];
+      *(undefined8 *)((int)param_1 + 0x10) = *(undefined8 *)(iVar11 + iVar13);
+      *(undefined8 *)((int)param_1 + 0x18) = *(undefined8 *)(iVar11 + 8 + iVar13);
+      *(undefined8 *)((int)param_1 + 0x20) = *(undefined8 *)(iVar11 + 0x10 + iVar13);
+      piVar7[3] = piVar7[3] + 0x18;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      *(undefined4 *)(param_1 + 0x16c) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = *piVar7;
+    if (piVar7[1] - iVar13 < piVar7[3] + 0xc) {
+      piVar7[3] = piVar7[1] - iVar13;
     }
     else {
-      *(undefined4 *)(param_1 + 0x194) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
+      iVar11 = piVar7[3];
+      *(undefined8 *)((int)param_1 + 0x28) = *(undefined8 *)(iVar11 + iVar13);
+      *(undefined4 *)((int)param_1 + 0x30) = *(undefined4 *)(iVar11 + 8 + iVar13);
+      piVar7[3] = piVar7[3] + 0xc;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      *(undefined4 *)(param_1 + 400) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 1) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      *(undefined1 *)(param_1 + 0x140) = *(undefined1 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 1;
+      *(undefined4 *)((int)param_1 + 0x16c) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 1) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      *(undefined1 *)(param_1 + 0x141) = *(undefined1 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 1;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      *(undefined4 *)(param_1 + 0x1198) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
+      *(undefined4 *)((int)param_1 + 0x194) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      *(undefined4 *)(param_1 + 0x119c) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0x300),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      *(undefined4 *)((int)param_1 + 400) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0x418),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 1) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0x530),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      *(undefined1 *)((int)param_1 + 0x140) = *(undefined1 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 1;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0x648),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 1) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0x760),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      *(undefined1 *)((int)param_1 + 0x141) = *(undefined1 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 1;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0x878),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0x990),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      *(undefined4 *)((int)param_1 + 0x1198) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0xaa8),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0xbc0),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      *(undefined4 *)((int)param_1 + 0x119c) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0xcd8),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0xdf0),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      memcpy((void *)((int)param_1 + 0x300),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
-    }
-    else {
-      memcpy((void *)(param_1 + 0xf08),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 0x118) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
     }
     else {
-      memcpy((void *)(param_1 + 0x1020),(void *)(piVar2[3] + *piVar2),0x118);
-      piVar2[3] = piVar2[3] + 0x118;
+      memcpy((void *)((int)param_1 + 0x418),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
     }
-    iVar6 = local_1320;
-    piVar2 = (int *)*in_ECX;
-    iVar11 = piVar2[1] - *piVar2;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x530),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x648),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x760),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x878),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x990),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0xaa8),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0xbc0),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0xcd8),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0xdf0),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0xf08),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 0x118) {
+      piVar7[3] = iVar13;
+    }
+    else {
+      memcpy((void *)((int)param_1 + 0x1020),(void *)(piVar7[3] + *piVar7),0x118);
+      piVar7[3] = piVar7[3] + 0x118;
+    }
+    pvVar5 = local_1320;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
     local_1314 = 0;
-    if (iVar11 < piVar2[3] + 4) {
-      piVar2[3] = iVar11;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      local_1314 = *(size_t *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
+      local_1314 = *(size_t *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    if (piVar2[1] - *piVar2 < (int)(piVar2[3] + local_1314)) {
-      piVar2[3] = piVar2[1] - *piVar2;
+    piVar7 = *(int **)this;
+    if (piVar7[1] - *piVar7 < (int)(piVar7[3] + local_1314)) {
+      piVar7[3] = piVar7[1] - *piVar7;
     }
     else {
-      memcpy((void *)(local_1320 + 0x1168),(void *)(*piVar2 + piVar2[3]),local_1314);
-      piVar2[3] = piVar2[3] + local_1314;
+      memcpy((void *)((int)local_1320 + 0x1168),(void *)(*piVar7 + piVar7[3]),local_1314);
+      piVar7[3] = piVar7[3] + local_1314;
     }
-    *(undefined1 *)(iVar6 + 0x1168 + local_1314) = 0;
-    pvVar1 = *(void **)(iVar6 + 0x1d28);
+    *(undefined1 *)((int)pvVar5 + local_1314 + 0x1168) = 0;
+    pvVar1 = *(void **)((int)pvVar5 + 0x1d28);
     if (pvVar1 != (void *)0x0) {
-      Creature_partialDtor();
+      Creature_partialDtor(pvVar1);
       operator_delete(pvVar1);
     }
     local_1318 = operator_new(0x40);
     local_8 = 2;
     if ((int ****)local_1318 == (int ****)0x0) {
-      puVar7 = (undefined8 *)0x0;
+      puVar9 = (undefined8 *)0x0;
     }
     else {
-      puVar7 = (undefined8 *)ctor_ObjWithListMap();
+      puVar9 = ctor_ObjWithListMap(local_1318);
     }
-    *(undefined8 **)(iVar6 + 0x1d28) = puVar7;
-    piVar2 = (int *)*in_ECX;
+    *(undefined8 **)((int)pvVar5 + 0x1d28) = puVar9;
+    piVar7 = *(int **)this;
     local_8 = 0xffffffff;
-    if (piVar2[1] - *piVar2 < piVar2[3] + 0x14) {
-      piVar2[3] = piVar2[1] - *piVar2;
+    if (piVar7[1] - *piVar7 < piVar7[3] + 0x14) {
+      piVar7[3] = piVar7[1] - *piVar7;
     }
     else {
-      iVar11 = *piVar2;
-      iVar3 = piVar2[3];
-      *puVar7 = *(undefined8 *)(iVar3 + iVar11);
-      puVar7[1] = *(undefined8 *)(iVar3 + 8 + iVar11);
-      *(undefined4 *)(puVar7 + 2) = *(undefined4 *)(iVar3 + 0x10 + iVar11);
-      piVar2[3] = piVar2[3] + 0x14;
+      iVar13 = *piVar7;
+      iVar11 = piVar7[3];
+      *puVar9 = *(undefined8 *)(iVar11 + iVar13);
+      puVar9[1] = *(undefined8 *)(iVar11 + 8 + iVar13);
+      *(undefined4 *)(puVar9 + 2) = *(undefined4 *)(iVar11 + 0x10 + iVar13);
+      piVar7[3] = piVar7[3] + 0x14;
     }
-    creature_generateAppearance(iVar6 + 100,iVar6 + 0x78,*(undefined4 *)(iVar6 + 0x1d28));
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
+    creature_generateAppearance((int)pvVar5 + 100,(int)pvVar5 + 0x78,*(undefined4 *)((int)pvVar5 + 0x1d28));
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
     local_1314 = 0;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      local_1314 = *(int *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
+      local_1314 = *(uint *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
     }
-    sVar12 = local_1314;
-    std_vector_resize_12(local_1314);
-    if (0 < (int)sVar12) {
-      iVar6 = 0;
+    sVar3 = local_1314;
+    std_vector_resize_12(local_1324,local_1314);
+    if (0 < (int)sVar3) {
+      iVar13 = 0;
       do {
-        piVar2 = (int *)*in_ECX;
-        iVar11 = 0;
-        local_131c = (int *)(piVar2[3] + 4);
-        piVar10 = (int *)(piVar2[1] - *piVar2);
-        if ((int)local_131c <= piVar2[1] - *piVar2) {
-          iVar11 = *(int *)(*piVar2 + piVar2[3]);
-          piVar10 = local_131c;
+        piVar7 = *(int **)this;
+        uVar4 = 0;
+        local_131c = (int *)(piVar7[3] + 4);
+        piVar12 = (int *)(piVar7[1] - *piVar7);
+        if ((int)local_131c <= piVar7[1] - *piVar7) {
+          uVar4 = *(uint *)(*piVar7 + piVar7[3]);
+          piVar12 = local_131c;
         }
-        piVar2[3] = (int)piVar10;
-        vector_resize_0x11c(iVar11);
-        if (iVar11 != 0) {
-          local_1318 = (int ***)*in_ECX;
-          local_131c = *(int **)(iVar6 + *local_1324);
-          if ((int)local_1318[1] - (int)*local_1318 < (int)(local_1318[3] + iVar11 * 0x47)) {
+        piVar7[3] = (int)piVar12;
+        vector_resize_0x11c((void *)(*local_1324 + iVar13),uVar4);
+        if (uVar4 != 0) {
+          local_1318 = *(int ****)this;
+          local_131c = *(int **)(iVar13 + *local_1324);
+          if ((int)local_1318[1] - (int)*local_1318 < (int)(local_1318[3] + uVar4 * 0x47)) {
             local_1318[3] = (int **)((int)local_1318[1] - (int)*local_1318);
           }
           else {
-            memcpy(local_131c,(void *)((int)*local_1318 + (int)local_1318[3]),iVar11 * 0x11c);
-            local_1318[3] = local_1318[3] + iVar11 * 0x47;
+            memcpy(local_131c,(void *)((int)*local_1318 + (int)local_1318[3]),uVar4 * 0x11c);
+            local_1318[3] = local_1318[3] + uVar4 * 0x47;
           }
         }
-        iVar6 = iVar6 + 0xc;
-        local_1314 = local_1314 + -1;
+        iVar13 = iVar13 + 0xc;
+        local_1314 = local_1314 - 1;
       } while (local_1314 != 0);
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      *(undefined4 *)(local_1320 + 0x1304) = *(undefined4 *)(*piVar2 + piVar2[3]);
-      piVar2[3] = piVar2[3] + 4;
+      *(undefined4 *)((int)local_1320 + 0x1304) = *(undefined4 *)(*piVar7 + piVar7[3]);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      *(undefined4 *)(local_1320 + 0x1308) = *(undefined4 *)(*piVar2 + piVar2[3]);
-      piVar2[3] = piVar2[3] + 4;
+      *(undefined4 *)((int)local_1320 + 0x1308) = *(undefined4 *)(*piVar7 + piVar7[3]);
+      piVar7[3] = piVar7[3] + 4;
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
     local_1324 = (int *)0x0;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      local_1324 = *(int **)(*piVar2 + piVar2[3]);
-      piVar2[3] = piVar2[3] + 4;
+      local_1324 = *(int **)(*piVar7 + piVar7[3]);
+      piVar7[3] = piVar7[3] + 4;
     }
     local_1314 = 0;
     if (0 < (int)local_1324) {
@@ -975,103 +974,104 @@ void cube::Creature::deserializeState(int param_1)
         local_182 = 0;
         local_7c = 0;
         memset(local_17c,0,0x100);
-        iVar11 = local_1320;
-        piVar2 = (int *)*in_ECX;
-        iVar6 = piVar2[3] + 0x118;
-        local_1318 = (int ***)(piVar2[1] - *piVar2);
-        if (iVar6 <= (int)local_1318) {
-          local_1318 = (int ***)iVar6;
-          memcpy(local_190,(void *)(*piVar2 + piVar2[3]),0x118);
+        pvVar5 = local_1320;
+        piVar7 = *(int **)this;
+        iVar13 = piVar7[3] + 0x118;
+        local_1318 = (int ***)(piVar7[1] - *piVar7);
+        if (iVar13 <= (int)local_1318) {
+          local_1318 = (int ***)iVar13;
+          memcpy(local_190,(void *)(*piVar7 + piVar7[3]),0x118);
         }
-        piVar2[3] = (int)local_1318;
-        iVar6 = *(int *)(iVar11 + 0x1d28);
-        local_1318 = *(int ****)(iVar6 + 0x14);
-        pppiVar8 = (int ***)list_makeNodeWrapper(local_1318,local_1318[1],local_190);
-        if (*(int *)(iVar6 + 0x18) == 0xe38e37) {
+        piVar7[3] = (int)local_1318;
+        iVar13 = *(int *)((int)pvVar5 + 0x1d28);
+        local_1318 = *(int ****)(iVar13 + 0x14);
+        pppiVar10 = (int ***)list_makeNodeWrapper(local_1318,local_1318[1],local_190);
+        if (*(int *)(iVar13 + 0x18) == 0xe38e37) {
           std::_Xlength_error("list<T> too long");
         }
-        *(int *)(iVar6 + 0x18) = *(int *)(iVar6 + 0x18) + 1;
-        local_1318[1] = (int **)pppiVar8;
-        *pppiVar8[1] = (int *)pppiVar8;
+        *(int *)(iVar13 + 0x18) = *(int *)(iVar13 + 0x18) + 1;
+        local_1318[1] = (int **)pppiVar10;
+        *pppiVar10[1] = (int *)pppiVar10;
         local_1314 = local_1314 + 1;
       } while ((int)local_1314 < (int)local_1324);
     }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[1] - *piVar2;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
     local_1314 = 0;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      local_1314 = *(int *)(*piVar2 + piVar2[3]);
-      piVar2[3] = piVar2[3] + 4;
+      local_1314 = *(int *)(*piVar7 + piVar7[3]);
+      piVar7[3] = piVar7[3] + 4;
     }
-    iVar6 = local_1320;
+    pvVar5 = local_1320;
     if (0 < (int)local_1314) {
       do {
-        piVar2 = (int *)*in_ECX;
-        iVar11 = piVar2[3];
-        iVar6 = piVar2[1] - *piVar2;
-        if (iVar11 + 4 <= iVar6) {
-          local_1324 = *(int **)(*piVar2 + iVar11);
-          iVar6 = iVar11 + 4;
+        piVar7 = *(int **)this;
+        iVar11 = piVar7[3];
+        iVar13 = piVar7[1] - *piVar7;
+        if (iVar11 + 4 <= iVar13) {
+          local_1324 = *(int **)(*piVar7 + iVar11);
+          iVar13 = iVar11 + 4;
         }
-        piVar2[3] = iVar6;
-        piVar2 = (int *)*in_ECX;
-        sVar12 = 0;
-        iVar11 = piVar2[3];
-        iVar6 = piVar2[1] - *piVar2;
-        if (iVar11 + 4 <= iVar6) {
-          sVar12 = *(size_t *)(*piVar2 + iVar11);
-          iVar6 = iVar11 + 4;
+        piVar7[3] = iVar13;
+        piVar7 = *(int **)this;
+        uVar4 = 0;
+        iVar11 = piVar7[3];
+        iVar13 = piVar7[1] - *piVar7;
+        if (iVar11 + 4 <= iVar13) {
+          uVar4 = *(uint *)(*piVar7 + iVar11);
+          iVar13 = iVar11 + 4;
         }
-        piVar2[3] = iVar6;
+        piVar7[3] = iVar13;
         local_30 = 0xf;
         local_34 = 0;
         local_44[0] = (int ***)((uint)local_44[0] & 0xffffff00);
         local_8 = 3;
-        if (sVar12 == 0) {
+        if (uVar4 == 0) {
           local_44[0]._0_1_ = 0;
           local_34 = 0;
         }
         else {
-          string_appendFill(sVar12,0);
+          string_appendFill(local_44,uVar4,0);
         }
-        local_131c = (int *)*in_ECX;
+        local_131c = *(int **)this;
         local_1318 = (int ***)local_44;
         if (0xf < local_30) {
           local_1318 = local_44[0];
         }
-        iVar6 = local_131c[1] - *local_131c;
-        if (iVar6 < (int)(local_131c[3] + sVar12)) {
-          local_131c[3] = iVar6;
+        iVar13 = local_131c[1] - *local_131c;
+        if (iVar13 < (int)(local_131c[3] + uVar4)) {
+          local_131c[3] = iVar13;
         }
         else {
-          memcpy(local_1318,(void *)(local_131c[3] + *local_131c),sVar12);
-          local_131c[3] = local_131c[3] + sVar12;
+          memcpy(local_1318,(void *)(local_131c[3] + *local_131c),uVar4);
+          local_131c[3] = local_131c[3] + uVar4;
         }
-        piVar2 = (int *)*in_ECX;
-        iVar6 = piVar2[3];
-        iVar11 = *piVar2;
-        if (piVar2[1] - iVar11 < iVar6 + 0x18) {
-          piVar2[3] = piVar2[1] - iVar11;
+        piVar7 = *(int **)this;
+        iVar13 = piVar7[3];
+        iVar11 = *piVar7;
+        if (piVar7[1] - iVar11 < iVar13 + 0x18) {
+          piVar7[3] = piVar7[1] - iVar11;
         }
         else {
-          local_5c = *(undefined8 *)(iVar11 + iVar6);
-          local_54 = *(undefined8 *)(iVar11 + 8 + iVar6);
-          local_4c = *(undefined8 *)(iVar11 + 0x10 + iVar6);
-          piVar2[3] = iVar6 + 0x18;
+          local_5c = *(undefined8 *)(iVar11 + iVar13);
+          local_54 = *(undefined8 *)(iVar11 + 8 + iVar13);
+          local_4c = *(undefined8 *)(iVar11 + 0x10 + iVar13);
+          piVar7[3] = iVar13 + 0x18;
         }
-        uVar5 = string_assignSwapTmp(local_78,&local_1324,local_44);
-        iVar6 = local_1320;
+        piVar7 = (int *)string_assignSwapTmp(local_78,&local_1324,local_44);
+        pvVar5 = local_1320;
         local_8 = CONCAT31(local_8._1_3_,4);
-        puVar9 = (undefined4 *)WorldInfo_mapInsertUnique(uVar5);
-        *puVar9 = (undefined4)local_5c;
-        puVar9[1] = local_5c._4_4_;
-        puVar9[2] = (undefined4)local_54;
-        puVar9[4] = (undefined4)local_4c;
-        puVar9[3] = local_54._4_4_;
-        puVar9[5] = local_4c._4_4_;
+        puVar8 = (undefined4 *)
+                 WorldInfo_mapInsertUnique((void *)(*(int *)((int)local_1320 + 0x1d28) + 0x1c),piVar7);
+        *puVar8 = (undefined4)local_5c;
+        puVar8[1] = local_5c._4_4_;
+        puVar8[2] = (undefined4)local_54;
+        puVar8[4] = (undefined4)local_4c;
+        puVar8[3] = local_54._4_4_;
+        puVar8[5] = local_4c._4_4_;
         if (0xf < local_60) {
           operator_delete(local_74);
         }
@@ -1081,84 +1081,85 @@ void cube::Creature::deserializeState(int param_1)
         local_1314 = local_1314 + -1;
       } while (local_1314 != 0);
     }
-    piVar2 = (int *)*in_ECX;
-    local_1318 = *(int ****)(iVar6 + 0x1d28);
-    iVar6 = piVar2[1] - *piVar2;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    piVar7 = *(int **)this;
+    local_1318 = *(int ****)((int)pvVar5 + 0x1d28);
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      *(undefined4 *)((int)local_1318 + 0x24) = *(undefined4 *)(*piVar2 + piVar2[3]);
-      piVar2[3] = piVar2[3] + 4;
+      *(undefined4 *)((int)local_1318 + 0x24) = *(undefined4 *)(*piVar7 + piVar7[3]);
+      piVar7[3] = piVar7[3] + 4;
     }
     local_18 = 0xf;
     local_1c = 0;
-    uVar4 = (uint)local_2c[0] >> 8;
-    local_2c[0] = (undefined4 ***)(uVar4 << 8);
-    piVar2 = (int *)*in_ECX;
-    sVar12 = 0;
-    iVar6 = piVar2[1] - *piVar2;
+    uVar2 = (uint)local_2c[0] >> 8;
+    local_2c[0] = (undefined4 ***)(uVar2 << 8);
+    piVar7 = *(int **)this;
+    uVar4 = 0;
+    iVar13 = piVar7[1] - *piVar7;
     local_8 = 5;
-    if (iVar6 < piVar2[3] + 4) {
-      piVar2[3] = iVar6;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
       local_1c = 0;
-      local_2c[0] = (undefined4 ***)(uVar4 << 8);
+      local_2c[0] = (undefined4 ***)(uVar2 << 8);
     }
     else {
-      sVar12 = *(size_t *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
-      if (sVar12 == 0) {
+      uVar4 = *(uint *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
+      if (uVar4 == 0) {
         local_2c[0]._0_1_ = 0;
         local_1c = 0;
       }
       else {
-        string_appendFill(sVar12,0);
+        string_appendFill(local_2c,uVar4,0);
       }
     }
-    local_131c = (int *)*in_ECX;
+    local_131c = *(int **)this;
     local_1318 = (int ***)local_2c;
     if (0xf < local_18) {
       local_1318 = local_2c[0];
     }
-    iVar6 = local_131c[1] - *local_131c;
-    if (iVar6 < (int)(local_131c[3] + sVar12)) {
-      local_131c[3] = iVar6;
+    iVar13 = local_131c[1] - *local_131c;
+    if (iVar13 < (int)(local_131c[3] + uVar4)) {
+      local_131c[3] = iVar13;
     }
     else {
-      memcpy(local_1318,(void *)(local_131c[3] + *local_131c),sVar12);
-      local_131c[3] = local_131c[3] + sVar12;
+      memcpy(local_1318,(void *)(local_131c[3] + *local_131c),uVar4);
+      local_131c[3] = local_131c[3] + uVar4;
     }
-    iVar6 = local_1320;
-    if ((undefined4 ****)(*(int *)(local_1320 + 0x1d28) + 0x28) != local_2c) {
-      string_assignSubstr(local_2c,0,0xffffffff);
+    pvVar5 = local_1320;
+    this_00 = (undefined4 ****)(*(int *)((int)local_1320 + 0x1d28) + 0x28);
+    if (this_00 != local_2c) {
+      string_assignSubstr(this_00,local_2c,0,0xffffffff);
     }
-    piVar2 = (int *)*in_ECX;
-    iVar11 = piVar2[1] - *piVar2;
-    if (iVar11 < piVar2[3] + 4) {
-      piVar2[3] = iVar11;
-    }
-    else {
-      *(undefined4 *)(iVar6 + 0x1164) = *(undefined4 *)(piVar2[3] + *piVar2);
-      piVar2[3] = piVar2[3] + 4;
-    }
-    piVar2 = (int *)*in_ECX;
-    iVar6 = piVar2[3];
-    iVar11 = piVar2[1] - *piVar2;
-    if (iVar11 < iVar6 + 4) {
-      piVar2[3] = iVar11;
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[1] - *piVar7;
+    if (iVar13 < piVar7[3] + 4) {
+      piVar7[3] = iVar13;
     }
     else {
-      iVar11 = *(int *)(iVar6 + *piVar2);
-      piVar2[3] = iVar6 + 4;
+      *(undefined4 *)((int)pvVar5 + 0x1164) = *(undefined4 *)(piVar7[3] + *piVar7);
+      piVar7[3] = piVar7[3] + 4;
+    }
+    piVar7 = *(int **)this;
+    iVar13 = piVar7[3];
+    iVar11 = piVar7[1] - *piVar7;
+    if (iVar11 < iVar13 + 4) {
+      piVar7[3] = iVar11;
+    }
+    else {
+      iVar11 = *(int *)(iVar13 + *piVar7);
+      piVar7[3] = iVar13 + 4;
       if (iVar11 == 0xb) {
-        piVar2 = (int *)*in_ECX;
-        iVar6 = piVar2[1] - *piVar2;
-        if (iVar6 < piVar2[3] + 0x2c) {
-          piVar2[3] = iVar6;
+        piVar7 = *(int **)this;
+        iVar13 = piVar7[1] - *piVar7;
+        if (iVar13 < piVar7[3] + 0x2c) {
+          piVar7[3] = iVar13;
         }
         else {
-          memcpy((void *)(local_1320 + 0x1138),(void *)(piVar2[3] + *piVar2),0x2c);
-          piVar2[3] = piVar2[3] + 0x2c;
+          memcpy((void *)((int)local_1320 + 0x1138),(void *)(piVar7[3] + *piVar7),0x2c);
+          piVar7[3] = piVar7[3] + 0x2c;
         }
       }
     }

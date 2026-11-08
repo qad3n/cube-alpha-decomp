@@ -3,13 +3,11 @@
 
 /* cube::SpawnLocationBehavior::ctor_0 @ 004dfab0 */
 
-void cube::SpawnLocationBehavior::ctor_0(void)
+SpawnLocationBehavior * __thiscall cube::SpawnLocationBehavior::ctor_0(SpawnLocationBehavior *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
@@ -17,7 +15,7 @@ void cube::SpawnLocationBehavior::ctor_0(void)
 
 /* cube::SpawnLocationBehavior::vfunc_0 @ 004dfad0 */
 
-void cube::SpawnLocationBehavior::vfunc_0(int self,int region)
+undefined8 cube::SpawnLocationBehavior::vfunc_0(int self,void *param_2)
 
 {
   uint *puVar1;
@@ -52,8 +50,8 @@ void cube::SpawnLocationBehavior::vfunc_0(int self,int region)
   local_8 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   spawnEnd = *(int *)(self + 0x1490);
   if (*(int *)(self + 0x148c) == spawnEnd) {
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar15;
   }
   bestIndex = 0;
   index = 0;
@@ -62,14 +60,14 @@ void cube::SpawnLocationBehavior::vfunc_0(int self,int region)
     do {
       spawnTime = *spawnPtr;
       spawnPtr = spawnPtr + 8;
-      if (spawnTime <= *(int *)(region + 0x80015c)) {
+      if (spawnTime <= *(int *)((int)param_2 + 0x80015c)) {
         bestIndex = index;
       }
       index = index + 1;
     } while (index < spawnEnd - *(int *)(self + 0x148c) >> 5);
   }
   if (bestIndex != *(int *)(self + 0x1488)) {
-    GameController_clearContainers();
+    GameController_clearContainers(self);
     *(int *)(self + 0x1488) = bestIndex;
     randOffset[6] = 0;
     randOffset[7] = 0;
@@ -114,15 +112,15 @@ void cube::SpawnLocationBehavior::vfunc_0(int self,int region)
                                 *(int *)(self + 0x1454) -
                                 (uint)(*(uint *)(self + 0x1450) < 0x10000),0);
           if (((*(byte *)(bestIndex + 3) & 0x1f) != 0) && ((*(byte *)(bestIndex + 3) & 0x1f) != 2)) {
-            Creature_expandNeighbors(self);
+            Creature_expandNeighbors(param_2,self);
             *(undefined4 *)(self + 0x1458) = 0x40800000;
             Creature_runPathfindingLoop(self);
             Pathfinding_reconstructPath(self);
             *(undefined4 *)(self + 0x40) = 0;
             *(undefined4 *)(self + 0x44) = 0;
             *(undefined4 *)(self + 0x48) = 0;
-            __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-            return;
+            uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+            return uVar15;
           }
           puVar1 = (uint *)(self + 0x1450);
           uVar3 = *puVar1;
@@ -139,11 +137,11 @@ void cube::SpawnLocationBehavior::vfunc_0(int self,int region)
       spawnEnd = spawnEnd + 1;
     } while (spawnEnd < 0xb);
 LAB_004dfcb4:
-    __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-    return;
+    uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+    return uVar15;
   }
   if (*(int *)(self + 0x1484) == *(int *)(self + 0x1488)) goto LAB_004dfcb4;
-  spawnPtr = *(int **)(region + 4);
+  spawnPtr = *(int **)((int)param_2 + 4);
   fVar14 = 40000.0f;
   piVar8 = (int *)*spawnPtr;
   if (piVar8 != spawnPtr) {
@@ -237,7 +235,7 @@ LAB_004dffc5:
       if (uVar3 != 0) goto LAB_004e002f;
     }
   }
-  GameController_clearContainers();
+  GameController_clearContainers(self);
   *(undefined4 *)(self + 0x40) = 0;
   *(undefined4 *)(self + 0x44) = 0;
   *(undefined4 *)(self + 0x48) = 0;
@@ -250,8 +248,8 @@ LAB_004dffc5:
   *(undefined4 *)(self + 0x1d0) = spawnEntry[4];
   *(undefined4 *)(self + 0x1d4) = spawnEntry[5];
 LAB_004e002f:
-  __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar15 = __security_check_cookie(local_8 ^ (uint)&stack0xfffffffc);
+  return uVar15;
 }
 
 

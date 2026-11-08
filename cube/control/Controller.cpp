@@ -3,25 +3,23 @@
 
 /* cube::Controller::ctor_0 @ 0043b4c0 */
 
-void cube::Controller::ctor_0(undefined4 owner)
+Controller * __thiscall cube::Controller::ctor_0(Controller *this,undefined4 owner)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  self[0x49] = 0;
-  self[0x4a] = 0;
-  self[0x4b] = 0;
-  self[0x4c] = 0;
-  self[0x4d] = owner;
-  memset((void *)((int)self + 0x19),0,0x100);
-  *(undefined2 *)((int)self + 0x119) = 0;
-  *(undefined1 *)((int)self + 0x11b) = 0;
-  *(undefined8 *)(self + 1) = 0;
-  *(undefined8 *)(self + 3) = 0;
-  self[5] = 0;
-  *(undefined1 *)(self + 6) = 0;
-  return;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x124) = 0;
+  *(undefined4 *)(this + 0x128) = 0;
+  *(undefined4 *)(this + 300) = 0;
+  *(undefined4 *)(this + 0x130) = 0;
+  *(undefined4 *)(this + 0x134) = owner;
+  memset(this + 0x19,0,0x100);
+  *(undefined2 *)(this + 0x119) = 0;
+  this[0x11b] = (Controller)0x0;
+  *(undefined8 *)(this + 4) = 0;
+  *(undefined8 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  this[0x18] = (Controller)0x0;
+  return this;
 }
 
 
@@ -29,12 +27,10 @@ void cube::Controller::ctor_0(undefined4 owner)
 
 /* cube::Controller::ctor_1 @ 0043b540 */
 
-void cube::Controller::ctor_1(void)
+void __thiscall cube::Controller::ctor_1(Controller *this)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
+  *(undefined ***)this = vftable;
   return;
 }
 
@@ -43,16 +39,14 @@ void cube::Controller::ctor_1(void)
 
 /* cube::Controller::vfunc_0 @ 0043b550 */
 
-void cube::Controller::vfunc_0(byte deleteFlag)
+Controller * __thiscall cube::Controller::vfunc_0(Controller *this,byte deleteFlag)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
+  *(undefined ***)this = vftable;
   if ((deleteFlag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -60,12 +54,10 @@ void cube::Controller::vfunc_0(byte deleteFlag)
 
 /* cube::Controller::vfunc_7 @ 0043b580 */
 
-void cube::Controller::vfunc_7(int slot)
+void __thiscall cube::Controller::vfunc_7(Controller *this,int slot)
 
 {
-  int self;
-  
-  *(undefined1 *)(slot + 0x119 + self) = 1;
+  this[slot + 0x119] = (Controller)0x1;
   return;
 }
 
@@ -74,12 +66,10 @@ void cube::Controller::vfunc_7(int slot)
 
 /* cube::Controller::vfunc_8 @ 0043b5a0 */
 
-void cube::Controller::vfunc_8(int slot)
+void __thiscall cube::Controller::vfunc_8(Controller *this,int slot)
 
 {
-  int self;
-  
-  *(undefined1 *)(slot + 0x119 + self) = 0;
+  this[slot + 0x119] = (Controller)0x0;
   return;
 }
 
@@ -88,12 +78,10 @@ void cube::Controller::vfunc_8(int slot)
 
 /* cube::Controller::vfunc_2 @ 0043b5c0 */
 
-void cube::Controller::vfunc_2(byte slot)
+void __thiscall cube::Controller::vfunc_2(Controller *this,byte slot)
 
 {
-  int self;
-  
-  *(undefined1 *)(slot + 0x19 + self) = 1;
+  this[slot + 0x19] = (Controller)0x1;
   return;
 }
 
@@ -102,12 +90,10 @@ void cube::Controller::vfunc_2(byte slot)
 
 /* cube::Controller::vfunc_3 @ 0043b5d0 */
 
-void cube::Controller::vfunc_3(byte slot)
+void __thiscall cube::Controller::vfunc_3(Controller *this,byte slot)
 
 {
-  int self;
-  
-  *(undefined1 *)(slot + 0x19 + self) = 0;
+  this[slot + 0x19] = (Controller)0x0;
   return;
 }
 

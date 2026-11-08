@@ -3,15 +3,15 @@
 
 /* cube::SequentialBehavior::ctor_0 @ 004dc200 */
 
-undefined4 * cube::SequentialBehavior::ctor_0(int source)
+SequentialBehavior * __thiscall
+cube::SequentialBehavior::ctor_0(SequentialBehavior *this,int source)
 
 {
-  int *piVar1;
+  SequentialBehavior *pSVar1;
   uint uVar2;
   int list;
   int inserted;
-  undefined4 *self;
-  int *srcNode;
+  int *piVar5;
   undefined4 copy;
   void *local_10;
   undefined1 *puStack_c;
@@ -22,30 +22,30 @@ undefined4 * cube::SequentialBehavior::ctor_0(int source)
   local_10 = ExceptionList;
   uVar2 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  piVar1 = self + 1;
-  *self = vftable;
-  *piVar1 = 0;
-  self[2] = 0;
+  pSVar1 = this + 4;
+  *(undefined ***)this = vftable;
+  *(int *)pSVar1 = 0;
+  *(undefined4 *)(this + 8) = 0;
   list = list_buyNode_0c(0,0);
-  *piVar1 = list;
+  *(int *)pSVar1 = list;
   local_8 = 0;
-  srcNode = (int *)**(int **)(source + 4);
-  if (srcNode != *(int **)(source + 4)) {
+  piVar5 = (int *)**(int **)(source + 4);
+  if (piVar5 != *(int **)(source + 4)) {
     do {
-      copy = (**(code **)(*(int *)srcNode[2] + 4))(uVar2);
-      list = *piVar1;
+      copy = (**(code **)(*(int *)piVar5[2] + 4))(uVar2);
+      list = *(int *)pSVar1;
       inserted = IntMap_SetScalar(list,*(undefined4 *)(list + 4),&copy);
-      if (self[2] == 0x15555554) {
+      if (*(int *)(this + 8) == 0x15555554) {
         std::_Xlength_error("list<T> too long");
       }
-      self[2] = self[2] + 1;
+      *(int *)(this + 8) = *(int *)(this + 8) + 1;
       *(int *)(list + 4) = inserted;
       **(int **)(inserted + 4) = inserted;
-      srcNode = (int *)*srcNode;
-    } while (srcNode != (int *)*(int *)(source + 4));
+      piVar5 = (int *)*piVar5;
+    } while (piVar5 != (int *)*(int *)(source + 4));
   }
   ExceptionList = local_10;
-  return self;
+  return this;
 }
 
 
@@ -53,18 +53,17 @@ undefined4 * cube::SequentialBehavior::ctor_0(int source)
 
 /* cube::SequentialBehavior::ctor_1 @ 004dc2d0 */
 
-void cube::SequentialBehavior::ctor_1(void)
+SequentialBehavior * __thiscall cube::SequentialBehavior::ctor_1(SequentialBehavior *this)
 
 {
   undefined4 list;
-  undefined4 *self;
   
-  *self = vftable;
-  self[1] = 0;
-  self[2] = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
   list = list_buyNode_0c(0,0);
-  self[1] = list;
-  return;
+  *(undefined4 *)(this + 4) = list;
+  return this;
 }
 
 
@@ -72,28 +71,27 @@ void cube::SequentialBehavior::ctor_1(void)
 
 /* cube::SequentialBehavior::ctor_2 @ 004dc300 */
 
-void cube::SequentialBehavior::ctor_2(void)
+void __thiscall cube::SequentialBehavior::ctor_2(SequentialBehavior *this)
 
 {
   int *node;
   undefined4 *listHead;
   void *firstNode;
-  undefined4 *self;
   
-  *self = vftable;
-  node = *(int **)self[1];
-  if (node != (int *)self[1]) {
+  *(undefined ***)this = vftable;
+  node = (int *)**(int **)(this + 4);
+  if (node != *(int **)(this + 4)) {
     operator_delete((void *)node[2]);
   }
-  listHead = (undefined4 *)self[1];
+  listHead = *(undefined4 **)(this + 4);
   firstNode = (void *)*listHead;
   *listHead = listHead;
-  *(undefined4 *)(self[1] + 4) = self[1];
-  self[2] = 0;
-  if (firstNode != (void *)self[1]) {
+  *(int *)(*(int *)(this + 4) + 4) = *(int *)(this + 4);
+  *(undefined4 *)(this + 8) = 0;
+  if (firstNode != *(void **)(this + 4)) {
     operator_delete(firstNode);
   }
-  operator_delete((void *)self[1]);
+  operator_delete(*(void **)(this + 4));
 }
 
 
@@ -101,16 +99,15 @@ void cube::SequentialBehavior::ctor_2(void)
 
 /* cube::SequentialBehavior::vfunc_2 @ 004dc360 */
 
-void cube::SequentialBehavior::vfunc_2(byte param_1)
+SequentialBehavior * __thiscall
+cube::SequentialBehavior::vfunc_2(SequentialBehavior *this,byte param_1)
 
 {
-  void *in_ECX;
-  
   ctor_2();
   if ((param_1 & 1) != 0) {
-    operator_delete(in_ECX);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -118,29 +115,30 @@ void cube::SequentialBehavior::vfunc_2(byte param_1)
 
 /* cube::SequentialBehavior::vfunc_0 @ 004dc390 */
 
-undefined4
+uint __thiscall
 cube::SequentialBehavior::vfunc_0
-          (int entity,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+          (SequentialBehavior *this,int entity,undefined4 param_2,undefined4 param_3,
+          undefined4 param_4)
 
 {
-  char handled;
-  int self;
-  int *behaviorNode;
+  int *piVar1;
+  int *piVar2;
   
-  behaviorNode = (int *)**(int **)(self + 4);
-  if (behaviorNode != *(int **)(self + 4)) {
+  piVar1 = *(int **)(this + 4);
+  piVar2 = (int *)*piVar1;
+  if (piVar2 != piVar1) {
     do {
-      handled = (*(code *)**(undefined4 **)behaviorNode[2])(entity,param_2,param_3,param_4);
-      if (handled != '\0') {
-        return 1;
+      piVar1 = (int *)(*(code *)**(undefined4 **)piVar2[2])(entity,param_2,param_3,param_4);
+      if ((char)piVar1 != '\0') {
+        return CONCAT31((int3)((uint)piVar1 >> 8),1);
       }
-      behaviorNode = (int *)*behaviorNode;
-    } while (behaviorNode != (int *)*(int *)(self + 4));
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)*(int *)(this + 4));
   }
   *(undefined4 *)(entity + 0x40) = 0;
   *(undefined4 *)(entity + 0x44) = 0;
   *(undefined4 *)(entity + 0x48) = 0;
-  return 0;
+  return (uint)piVar1 & 0xffffff00;
 }
 
 
@@ -148,12 +146,10 @@ cube::SequentialBehavior::vfunc_0
 
 /* cube::SequentialBehavior::vfunc_1 @ 004dc400 */
 
-undefined4 cube::SequentialBehavior::vfunc_1(void)
+SequentialBehavior * __thiscall cube::SequentialBehavior::vfunc_1(SequentialBehavior *this)
 
 {
-  void *mem;
-  undefined4 obj;
-  undefined4 self;
+  SequentialBehavior *pSVar1;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
@@ -162,15 +158,15 @@ undefined4 cube::SequentialBehavior::vfunc_1(void)
   puStack_c = &LAB_006f661b;
   local_10 = ExceptionList;
   ExceptionList = &local_10;
-  mem = operator_new(0xc);
+  pSVar1 = operator_new(0xc);
   local_8 = 0;
-  if (mem != (void *)0x0) {
-    obj = ctor_0(self);
+  if (pSVar1 != (SequentialBehavior *)0x0) {
+    pSVar1 = ctor_0(pSVar1,(int)this);
     ExceptionList = local_10;
-    return obj;
+    return pSVar1;
   }
   ExceptionList = local_10;
-  return 0;
+  return (SequentialBehavior *)0;
 }
 
 

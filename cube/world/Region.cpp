@@ -3,46 +3,46 @@
 
 /* cube::Region::ctor_0 @ 005c3ac0 */
 
-void cube::Region::ctor_0(void)
+Region * __thiscall cube::Region::ctor_0(Region *this)
 
 {
   undefined4 uVar1;
-  undefined4 *self;
-  int count;
-  int cursor;
-  undefined4 *puVar4;
+  int iVar2;
+  Region *pRVar3;
   
-  *self = vftable;
-  *(undefined1 *)(self + 2) = 1;
-  self[3] = 1;
-  self[4] = 0;
-  self[5] = 0;
-  count = 0xfff;
-  cursor = (int)self + 0x1a;
+  *(undefined ***)this = vftable;
+  this[8] = (Region)0x1;
+  *(undefined4 *)(this + 0xc) = 1;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  iVar2 = 0xfff;
+  pRVar3 = this + 0x1a;
   do {
-    count = count + -1;
-    *(undefined4 *)(cursor + -2) = 0;
-    *(undefined4 *)(cursor + 2) = 0;
-    *(undefined4 *)(cursor + 6) = 1;
-    *(undefined1 *)(cursor + 10) = 0;
-    cursor = cursor + 0x10;
-  } while (-1 < count);
-  cursor = 0x3f;
+    iVar2 = iVar2 + -1;
+    *(undefined4 *)(pRVar3 + -2) = 0;
+    *(undefined4 *)(pRVar3 + 2) = 0;
+    *(undefined4 *)(pRVar3 + 6) = 1;
+    pRVar3[10] = (Region)0x0;
+    pRVar3 = pRVar3 + 0x10;
+  } while (-1 < iVar2);
+  pRVar3 = this + 0x14018;
+  iVar2 = 0x3f;
   do {
-    Region_ctor();
-    cursor = cursor + -1;
-  } while (-1 < cursor);
-  *(undefined1 *)(self + 0x5686) = 0;
-  self[0x5687] = 0;
-  self[0x5688] = 0;
+    Region_ctor(pRVar3);
+    pRVar3 = pRVar3 + 0x68;
+    iVar2 = iVar2 + -1;
+  } while (-1 < iVar2);
+  this[0x15a18] = (Region)0x0;
+  *(undefined4 *)(this + 0x15a1c) = 0;
+  *(undefined4 *)(this + 0x15a20) = 0;
   uVar1 = rbtree_allocHeaderNode_1c();
-  self[0x5687] = uVar1;
-  puVar4 = self + 0x4006;
-  for (cursor = 0x1000; cursor != 0; cursor = cursor + -1) {
-    *puVar4 = 0;
-    puVar4 = puVar4 + 1;
+  *(undefined4 *)(this + 0x15a1c) = uVar1;
+  pRVar3 = this + 0x10018;
+  for (iVar2 = 0x1000; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *(undefined4 *)pRVar3 = 0;
+    pRVar3 = pRVar3 + 4;
   }
-  return;
+  return this;
 }
 
 
@@ -50,42 +50,44 @@ void cube::Region::ctor_0(void)
 
 /* cube::Region::ctor_1 @ 005c3cc0 */
 
-void cube::Region::ctor_1(void)
+void __thiscall cube::Region::ctor_1(Region *this)
 
 {
-  uint uVar1;
-  undefined4 *self;
+  Region *pRVar1;
+  uint uVar2;
   int row;
-  int *slot;
+  Region *pRVar4;
   int col;
-  undefined4 *local_14;
+  Region *local_14;
   void *local_10;
   undefined1 *puStack_c;
   undefined4 local_8;
   
   puStack_c = &LAB_006f3d4e;
   local_10 = ExceptionList;
-  uVar1 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
+  uVar2 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  *self = vftable;
+  *(undefined ***)this = vftable;
   local_8 = 0;
-  slot = self + 0x4006;
+  pRVar4 = this + 0x10018;
   row = 0x40;
-  local_14 = self;
+  local_14 = this;
   do {
     col = 0x40;
     do {
-      if ((undefined4 *)*slot != (undefined4 *)0x0) {
-        (*(code *)**(undefined4 **)*slot)(1,uVar1);
+      if (*(undefined4 **)pRVar4 != (undefined4 *)0x0) {
+        (**(code **)**(undefined4 **)pRVar4)(1,uVar2);
       }
-      slot = slot + 1;
+      pRVar1 = local_14;
+      pRVar4 = pRVar4 + 4;
       col = col + -1;
     } while (col != 0);
     row = row + -1;
   } while (row != 0);
   local_8 = 0xffffffff;
-  std_Tree_eraseRange(&local_14,*(undefined4 *)local_14[0x5687],(undefined4 *)local_14[0x5687]);
-  operator_delete((void *)local_14[0x5687]);
+  std_Tree_eraseRange(local_14 + 0x15a1c,&local_14,(int *)**(int **)(local_14 + 0x15a1c),
+               *(int **)(local_14 + 0x15a1c));
+  operator_delete(*(void **)(pRVar1 + 0x15a1c));
 }
 
 
@@ -93,16 +95,14 @@ void cube::Region::ctor_1(void)
 
 /* cube::Region::vfunc_0 @ 005c3fb0 */
 
-void cube::Region::vfunc_0(byte flags)
+Region * __thiscall cube::Region::vfunc_0(Region *this,byte flags)
 
 {
-  void *self;
-  
   ctor_1();
   if ((flags & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 

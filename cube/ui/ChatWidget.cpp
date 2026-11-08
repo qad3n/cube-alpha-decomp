@@ -3,11 +3,11 @@
 
 /* cube::ChatWidget::ctor_0 @ 004393b0 */
 
-void cube::ChatWidget::ctor_0(undefined4 param_1,undefined4 param_2)
+undefined4 __thiscall cube::ChatWidget::ctor_0(ChatWidget *this,int param_1,int param_2)
 
 {
-  undefined4 tmp;
-  undefined4 *self;
+  undefined4 uVar1;
+  undefined8 uVar2;
   void *nameBuf [4];
   undefined4 nameLen;
   uint nameCap;
@@ -27,43 +27,43 @@ void cube::ChatWidget::ctor_0(undefined4 param_1,undefined4 param_2)
   nameCap = 7;
   nameLen = 0;
   nameBuf[0] = (void *)((uint)nameBuf[0] & 0xffff0000);
-  u16string_assignPtrLen(&PTR_006fccac,0);
+  u16string_assignPtrLen(nameBuf,&PTR_006fccac,0);
   local_8 = 0;
-  plasma::NamedObject::ctor_4(param_1,param_2,nameBuf);
+  plasma::NamedObject::ctor_4((NamedObject *)this,param_1,param_2,nameBuf);
   local_8._0_1_ = 2;
   if (7 < nameCap) {
     operator_delete(nameBuf[0]);
   }
-  *self = vftable;
-  self[9] = vftable;
+  *(undefined ***)this = vftable;
+  *(undefined ***)(this + 0x24) = vftable;
   nameCap = 7;
   nameLen = 0;
   nameBuf[0] = (void *)((uint)nameBuf[0] & 0xffff0000);
-  self[0x58] = 0;
-  self[0x59] = 0;
-  tmp = rbtree_allocNode_10(0,0);
-  self[0x58] = tmp;
-  self[0x5f] = 7;
-  self[0x5e] = 0;
-  *(undefined2 *)(self + 0x5a) = 0;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = 0;
+  uVar1 = rbtree_allocNode_10(0,0);
+  *(undefined4 *)(this + 0x160) = uVar1;
+  *(undefined4 *)(this + 0x17c) = 7;
+  *(undefined4 *)(this + 0x178) = 0;
+  *(undefined2 *)(this + 0x168) = 0;
   local_8._0_1_ = 4;
-  *(undefined1 *)(self + 0x60) = 0;
-  self[0x62] = 0;
-  self[99] = 0;
+  this[0x180] = (ChatWidget)0x0;
+  *(undefined4 *)(this + 0x188) = 0;
+  *(undefined4 *)(this + 0x18c) = 0;
   resNameCap = 7;
   resNameLen = 0;
   resNameBuf = (void *)((uint)resNameBuf._2_2_ << 0x10);
-  u16string_assignPtrLen(L"resource1.dat",0xd);
+  u16string_assignPtrLen(&resNameBuf,L"resource1.dat",0xd);
   local_8 = CONCAT31(local_8._1_3_,5);
-  tmp = FontCache_find_or_create_scalable(&resNameBuf);
-  self[0x61] = tmp;
+  uVar1 = FontCache_find_or_create_scalable(*(void **)(param_1 + 0x34),&resNameBuf);
+  *(undefined4 *)(this + 0x184) = uVar1;
   if (7 < resNameCap) {
     operator_delete(resNameBuf);
   }
-  self[0x4a] = self[0x4a] | 0x40;
+  *(uint *)(this + 0x128) = *(uint *)(this + 0x128) | 0x40;
   ExceptionList = local_10;
-  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
-  return;
+  uVar2 = __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return (int)uVar2;
 }
 
 
@@ -75,19 +75,17 @@ void cube::ChatWidget::ctor_0(undefined4 param_1,undefined4 param_2)
  */
 /* Global::ChatWidget_clearText @ 00439530 */
 
-void ChatWidget_clearText(void)
+void __thiscall ChatWidget_clearText(void *this)
 
 {
-  int self;
-  
-  if (7 < *(uint *)(self + 0x17c)) {
-    operator_delete(*(void **)(self + 0x168));
+  if (7 < *(uint *)((int)this + 0x17c)) {
+    operator_delete(*(void **)((int)this + 0x168));
   }
-  *(undefined4 *)(self + 0x17c) = 7;
-  *(undefined4 *)(self + 0x178) = 0;
-  *(undefined2 *)(self + 0x168) = 0;
-  list_clear();
-  operator_delete(*(void **)(self + 0x160));
+  *(undefined4 *)((int)this + 0x17c) = 7;
+  *(undefined4 *)((int)this + 0x178) = 0;
+  *(undefined2 *)((int)this + 0x168) = 0;
+  list_clear((void *)((int)this + 0x160));
+  operator_delete(*(void **)((int)this + 0x160));
 }
 
 
@@ -95,16 +93,14 @@ void ChatWidget_clearText(void)
 
 /* cube::ChatWidget::vfunc_0 @ 00439590 */
 
-void cube::ChatWidget::vfunc_0(byte deleteFlag)
+ChatWidget * __thiscall cube::ChatWidget::vfunc_0(ChatWidget *this,byte deleteFlag)
 
 {
-  void *self;
-  
   ChatWidget_clearText();
   if ((deleteFlag & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return;
+  return this;
 }
 
 
@@ -112,11 +108,11 @@ void cube::ChatWidget::vfunc_0(byte deleteFlag)
 
 /* cube::ChatWidget::vfunc_3 @ 00439660 */
 
-undefined4 cube::ChatWidget::vfunc_3(undefined4 obj)
+float * __thiscall cube::ChatWidget::vfunc_3(ChatWidget *this,float *param_1)
 
 {
-  AdaptionWidget_getBoundsRect(obj);
-  return obj;
+  AdaptionWidget_getBoundsRect(this,param_1);
+  return param_1;
 }
 
 
@@ -128,20 +124,19 @@ undefined4 cube::ChatWidget::vfunc_3(undefined4 obj)
  */
 /* Global::list_clear @ 00439680 */
 
-void list_clear(void)
+void __thiscall list_clear(void *this)
 
 {
   int *listHead;
   int firstNode;
-  int *self;
   
-  listHead = (int *)*self;
+  listHead = *(int **)this;
   firstNode = *listHead;
   *listHead = (int)listHead;
-  *(int *)(*self + 4) = *self;
-  self[1] = 0;
-  if (firstNode != *self) {
-    listNode_free_ownsString();
+  *(int *)(*(int *)this + 4) = *(int *)this;
+  *(undefined4 *)((int)this + 4) = 0;
+  if (firstNode != *(int *)this) {
+    listNode_free_ownsString((void *)(firstNode + 8));
     operator_delete(*(void **)(firstNode + 8));
   }
   return;
@@ -152,30 +147,32 @@ void list_clear(void)
 
 /* cube::ChatWidget::vfunc_1 @ 00439730 */
 
-void cube::ChatWidget::vfunc_1(void)
+void __thiscall cube::ChatWidget::vfunc_1(ChatWidget *this)
 
 {
-  int maxPos;
-  int pos;
-  int hasColor;
-  uint msgCount;
-  int self;
+  ChatWidget *pCVar1;
+  int iVar2;
+  int iVar3;
   int *segNode;
   int *msgNode;
-  bool bVar7;
+  bool bVar6;
+  float extraout_ST0;
+  float extraout_ST0_00;
+  float extraout_ST0_01;
+  float extraout_ST0_02;
+  undefined8 uVar7;
   float fVar8;
   undefined4 uVar9;
   undefined4 uVar10;
   undefined4 uVar11;
-  undefined4 uVar12;
-  undefined4 uVar13;
+  float fVar12;
+  undefined4 *puVar13;
   undefined4 *puVar14;
   undefined4 *puVar15;
-  undefined4 *puVar16;
+  uint uVar16;
   undefined4 uVar17;
-  undefined4 uVar18;
   int yPos;
-  undefined1 local_e4 [8];
+  float local_e4 [2];
   float bounds0 [2];
   float bounds1 [2];
   undefined4 local_cc;
@@ -230,28 +227,28 @@ void cube::ChatWidget::vfunc_1(void)
   local_10 = ExceptionList;
   local_14 = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &local_10;
-  msgCount = *(uint *)(self + 0x164);
+  uVar16 = *(uint *)(this + 0x164);
   yPos = 0x13;
-  while (10 < msgCount) {
-    msgNode = (int *)**(int **)(self + 0x160);
-    if (msgNode != *(int **)(self + 0x160)) {
+  while (10 < uVar16) {
+    msgNode = (int *)**(int **)(this + 0x160);
+    if (msgNode != *(int **)(this + 0x160)) {
       *(int *)msgNode[1] = *msgNode;
       *(int *)(*msgNode + 4) = msgNode[1];
-      listNode_free_ownsString();
+      listNode_free_ownsString(msgNode + 2);
       operator_delete((void *)msgNode[2]);
     }
-    msgCount = *(uint *)(self + 0x164);
+    uVar16 = *(uint *)(this + 0x164);
   }
-  (**(code **)(**(int **)(self + 4) + 0x40))(*(undefined4 *)(self + 0x148),local_14);
-  msgNode = (int *)**(int **)(self + 0x160);
-  if (msgNode != *(int **)(self + 0x160)) {
+  (**(code **)(**(int **)(this + 4) + 0x40))(*(undefined4 *)(this + 0x148),local_14);
+  msgNode = (int *)**(int **)(this + 0x160);
+  if (msgNode != *(int **)(this + 0x160)) {
     do {
       xPos = 3.0f;
       segNode = *(int **)msgNode[2];
       if (segNode != (int *)msgNode[2]) {
         do {
-          hasColor = u16string_compare(0,segNode[6],&DAT_006fd844,1);
-          if (hasColor == 0) {
+          uVar7 = u16string_compare(segNode + 2,0,segNode[6],(ushort *)&DAT_006fd844,1);
+          if ((int)uVar7 == 0) {
             xPos = xPos + 5.0f;
           }
           else {
@@ -259,8 +256,8 @@ void cube::ChatWidget::vfunc_1(void)
             colG = (float)*(byte *)((int)segNode + 0x21) / 255.0f;
             colB = (float)*(byte *)((int)segNode + 0x22) / 255.0f;
             uStack_78 = 0x3f800000;
-            Font_measureTextScaled(segNode + 2,*(int *)(self + 0x148) + 0x48,0x41200000,0x40000000,0,0,0,
-                         bounds0,bounds1,0,1,0xffffffff,0);
+            Font_measureTextScaled(*(void **)(this + 0x184),segNode + 2,*(int *)(this + 0x148) + 0x48,10.0f,
+                         0x40000000,0,0,0.0f,bounds0,bounds1,0,1,0xffffffff,0);
             _local_5c = CONCAT44(colG * 0.0f,colR * 0.0f);
             _local_54 = CONCAT44(uStack_78,colB * 0.0f);
             local_6c = 0;
@@ -271,8 +268,8 @@ void cube::ChatWidget::vfunc_1(void)
             local_38 = 0;
             local_34 = 0;
             local_30 = 0;
-            Font_drawTextTransformed(segNode + 2,xPos,(float)yPos,0x41200000,0x40000000,0,0,0,&local_3c,
-                         &local_5c,&local_6c,0,1);
+            Font_drawTextTransformed(*(void **)(this + 0x184),segNode + 2,xPos,(float)yPos,10.0f,
+                         0x40000000,0,0,0.0f,&local_3c,&local_5c,&local_6c,0,1);
             local_4c = 0;
             local_48 = 0;
             local_44 = 0;
@@ -281,8 +278,8 @@ void cube::ChatWidget::vfunc_1(void)
             local_28 = 0;
             local_24 = 0;
             local_20 = 0;
-            Font_drawTextTransformed(segNode + 2,xPos,(float)yPos,0x41200000,0x40000000,0,0,0,&colR,
-                         &local_2c,&local_4c,0,1);
+            Font_drawTextTransformed(*(void **)(this + 0x184),segNode + 2,xPos,(float)yPos,10.0f,
+                         0x40000000,0,0,0.0f,&colR,&local_2c,&local_4c,0,1);
             xPos = (bounds1[0] - bounds0[0]) + xPos;
           }
           segNode = (int *)*segNode;
@@ -290,17 +287,17 @@ void cube::ChatWidget::vfunc_1(void)
       }
       msgNode = (int *)*msgNode;
       yPos = yPos + 0x12;
-    } while (msgNode != (int *)*(int *)(self + 0x160));
+    } while (msgNode != (int *)*(int *)(this + 0x160));
   }
-  uVar18 = 1;
-  uVar17 = 0;
-  puVar16 = &local_2c;
-  puVar15 = &local_4c;
-  puVar14 = &local_3c;
-  uVar13 = 0;
-  uVar12 = 0;
+  uVar17 = 1;
+  uVar16 = 0;
+  puVar15 = &local_2c;
+  puVar14 = &local_4c;
+  puVar13 = &local_3c;
+  fVar12 = 0.0f;
   uVar11 = 0;
-  uVar10 = 0x40000000;
+  uVar10 = 0;
+  uVar9 = 0x40000000;
   local_2c = 0;
   local_28 = 0;
   local_24 = 0;
@@ -313,20 +310,20 @@ void cube::ChatWidget::vfunc_1(void)
   local_38 = 0;
   local_34 = 0;
   local_30 = 0;
-  hasColor = self + 0x168;
-  uVar9 = 0x41200000;
-  fVar8 = (float)security_cookie_guard_a(0x41200000,0x40000000,0,0,0,puVar14,puVar15,puVar16,0,1);
-  Font_drawTextTransformed(hasColor,0x40400000,(float)fVar8 - 12.0f,uVar9,uVar10,uVar11,uVar12,uVar13,puVar14,
-               puVar15,puVar16,uVar17,uVar18);
-  uVar18 = 1;
-  uVar17 = 0;
-  puVar16 = &local_2c;
-  puVar15 = &local_4c;
-  puVar14 = &local_3c;
-  uVar13 = 0;
-  uVar12 = 0;
+  pCVar1 = this + 0x168;
+  fVar8 = 10.0f;
+  lib_fn_627ce0((float *)0x41200000);
+  Font_drawTextTransformed(*(void **)(this + 0x184),(undefined4 *)pCVar1,0x40400000,(float)extraout_ST0 - 12.0f,
+               fVar8,uVar9,uVar10,uVar11,fVar12,puVar13,puVar14,puVar15,uVar16,uVar17);
+  uVar17 = 1;
+  uVar16 = 0;
+  puVar15 = &local_2c;
+  puVar14 = &local_4c;
+  puVar13 = &local_3c;
+  fVar12 = 0.0f;
   uVar11 = 0;
-  uVar10 = 0x40000000;
+  uVar10 = 0;
+  uVar9 = 0x40000000;
   local_2c = 0;
   local_28 = 0;
   local_24 = 0;
@@ -339,46 +336,47 @@ void cube::ChatWidget::vfunc_1(void)
   local_38 = 0x3f800000;
   local_34 = 0x3f800000;
   local_30 = 0x3f800000;
-  uVar9 = 0x41200000;
-  fVar8 = (float)security_cookie_guard_a(0x41200000,0x40000000,0,0,0,puVar14,puVar15,puVar16,0,1);
-  Font_drawTextTransformed(hasColor,0x40400000,(float)fVar8 - 12.0f,uVar9,uVar10,uVar11,uVar12,uVar13,puVar14,
-               puVar15,puVar16,uVar17,uVar18);
-  if (*(char *)(self + 0x180) != '\0') {
-    msgCount = *(int *)(*(int *)(self + 4) + 0xe8) / 500 & 0x80000001;
-    bVar7 = msgCount == 0;
-    if ((int)msgCount < 0) {
-      bVar7 = (msgCount - 1 | 0xfffffffe) == 0xffffffff;
+  fVar8 = 10.0f;
+  lib_fn_627ce0((float *)0x41200000);
+  Font_drawTextTransformed(*(void **)(this + 0x184),(undefined4 *)pCVar1,0x40400000,
+               (float)extraout_ST0_00 - 12.0f,fVar8,uVar9,uVar10,uVar11,fVar12,puVar13,puVar14,
+               puVar15,uVar16,uVar17);
+  if (this[0x180] != (ChatWidget)0x0) {
+    uVar16 = *(int *)(*(int *)(this + 4) + 0xe8) / 500 & 0x80000001;
+    bVar6 = uVar16 == 0;
+    if ((int)uVar16 < 0) {
+      bVar6 = (uVar16 - 1 | 0xfffffffe) == 0xffffffff;
     }
-    if (!bVar7) {
-      if (*(int *)(self + 0x188) < 0) {
-        *(undefined4 *)(self + 0x188) = 0;
+    if (!bVar6) {
+      if (*(int *)(this + 0x188) < 0) {
+        *(undefined4 *)(this + 0x188) = 0;
       }
-      maxPos = *(int *)(self + 0x178);
-      if (maxPos < *(int *)(self + 0x188)) {
-        *(int *)(self + 0x188) = maxPos;
+      iVar2 = *(int *)(this + 0x178);
+      if (iVar2 < *(int *)(this + 0x188)) {
+        *(int *)(this + 0x188) = iVar2;
       }
-      pos = *(int *)(self + 0x188);
-      if (*(int *)(self + 0x18c) + pos < 0) {
-        *(int *)(self + 0x18c) = -pos;
+      iVar3 = *(int *)(this + 0x188);
+      if (*(int *)(this + 0x18c) + iVar3 < 0) {
+        *(int *)(this + 0x18c) = -iVar3;
       }
-      if (maxPos < *(int *)(self + 0x18c) + pos) {
-        *(int *)(self + 0x188) = maxPos - *(int *)(self + 0x18c);
+      if (iVar2 < *(int *)(this + 0x18c) + iVar3) {
+        *(int *)(this + 0x188) = iVar2 - *(int *)(this + 0x18c);
       }
-      ChatWidget_measureChatText(hasColor,*(undefined4 *)(self + 0x188),*(int *)(self + 0x148) + 0x48,0x41200000,
-                   0x40000000,0,0,0,&local_1c,local_e4,0,1);
+      ChatWidget_measureChatText(*(void **)(this + 0x184),(undefined4 *)pCVar1,*(undefined4 *)(this + 0x188),
+                   *(int *)(this + 0x148) + 0x48,10.0,0x40000000,0,0,0.0,&local_1c,local_e4,0,1);
       local_60 = 7;
       local_64 = 0;
       local_74[0] = (void *)((uint)local_74[0] & 0xffff0000);
-      u16string_assignPtrLen(&DAT_006fd848,1);
-      uVar18 = 1;
-      uVar17 = 0;
-      puVar16 = &local_2c;
-      puVar15 = &local_4c;
-      puVar14 = &local_3c;
-      uVar13 = 0;
-      uVar12 = 0;
+      u16string_assignPtrLen(local_74,&DAT_006fd848,1);
+      uVar17 = 1;
+      uVar16 = 0;
+      puVar15 = &local_2c;
+      puVar14 = &local_4c;
+      puVar13 = &local_3c;
+      fVar12 = 0.0f;
       uVar11 = 0;
-      uVar10 = 0x40000000;
+      uVar10 = 0;
+      uVar9 = 0x40000000;
       local_8 = 0;
       local_2c = 0;
       local_28 = 0;
@@ -392,10 +390,10 @@ void cube::ChatWidget::vfunc_1(void)
       local_38 = 0;
       local_34 = 0;
       local_30 = 0;
-      uVar9 = 0x41200000;
-      fVar8 = (float)security_cookie_guard_a(0x41200000,0x40000000,0,0,0,puVar14,puVar15,puVar16,0,1);
-      Font_drawTextTransformed(local_74,local_1c + 3.0f,(float)fVar8 - 12.0f,uVar9,uVar10,uVar11,uVar12,uVar13,
-                   puVar14,puVar15,puVar16,uVar17,uVar18);
+      fVar8 = 10.0f;
+      lib_fn_627ce0((float *)0x41200000);
+      Font_drawTextTransformed(*(void **)(this + 0x184),local_74,local_1c + 3.0f,(float)extraout_ST0_01 - 12.0f,
+                   fVar8,uVar9,uVar10,uVar11,fVar12,puVar13,puVar14,puVar15,uVar16,uVar17);
       local_8 = 0xffffffff;
       if (7 < local_60) {
         operator_delete(local_74[0]);
@@ -403,16 +401,16 @@ void cube::ChatWidget::vfunc_1(void)
       local_88 = 7;
       local_8c = 0;
       local_9c = (void *)((uint)local_9c._2_2_ << 0x10);
-      u16string_assignPtrLen(&DAT_006fd848,1);
-      uVar18 = 1;
-      uVar17 = 0;
-      puVar16 = &local_cc;
-      puVar15 = &local_bc;
-      puVar14 = &local_ac;
-      uVar13 = 0;
-      uVar12 = 0;
+      u16string_assignPtrLen(&local_9c,&DAT_006fd848,1);
+      uVar17 = 1;
+      uVar16 = 0;
+      puVar15 = &local_cc;
+      puVar14 = &local_bc;
+      puVar13 = &local_ac;
+      fVar12 = 0.0f;
       uVar11 = 0;
-      uVar10 = 0x40000000;
+      uVar10 = 0;
+      uVar9 = 0x40000000;
       local_8 = 1;
       local_cc = 0;
       local_c8 = 0;
@@ -426,10 +424,10 @@ void cube::ChatWidget::vfunc_1(void)
       local_a8 = 0x3f800000;
       local_a4 = 0x3f800000;
       local_a0 = 0x3f800000;
-      uVar9 = 0x41200000;
-      fVar8 = (float)security_cookie_guard_a(0x41200000,0x40000000,0,0,0,puVar14,puVar15,puVar16,0,1);
-      Font_drawTextTransformed(&local_9c,local_1c + 3.0f,(float)fVar8 - 12.0f,uVar9,uVar10,uVar11,uVar12,uVar13,
-                   puVar14,puVar15,puVar16,uVar17,uVar18);
+      fVar8 = 10.0f;
+      lib_fn_627ce0((float *)0x41200000);
+      Font_drawTextTransformed(*(void **)(this + 0x184),&local_9c,local_1c + 3.0f,(float)extraout_ST0_02 - 12.0f,
+                   fVar8,uVar9,uVar10,uVar11,fVar12,puVar13,puVar14,puVar15,uVar16,uVar17);
       local_8 = 0xffffffff;
       if (7 < local_88) {
         operator_delete(local_9c);
@@ -439,7 +437,7 @@ void cube::ChatWidget::vfunc_1(void)
       local_9c = (void *)((uint)local_9c & 0xffff0000);
     }
   }
-  (**(code **)(**(int **)(self + 4) + 0x44))(*(undefined4 *)(self + 0x148));
+  (**(code **)(**(int **)(this + 4) + 0x44))(*(undefined4 *)(this + 0x148));
   ExceptionList = local_10;
   __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
   return;
@@ -465,13 +463,14 @@ undefined1 cube::ChatWidget::vfunc_4(void)
  */
 /* Global::ChatWidget_measureChatText @ 0065e8d0 */
 
-void ChatWidget_measureChatText(undefined4 text,undefined4 lineIndex,undefined4 arg3,float size,
-                 undefined4 arg5,undefined4 arg6,undefined4 arg7,float arg8,
-                 float *minOut,float *maxOut,uint flags,undefined4 param_12)
+void __thiscall
+ChatWidget_measureChatText(void *this,undefined4 *param_1,int param_2,undefined4 arg3,float size,
+            undefined4 arg5,undefined4 arg6,undefined4 arg7,float arg8,float *minOut,
+            float *maxOut,uint flags,undefined4 param_12)
 
 {
-  int self;
-  float scaleY;
+  float fVar1;
+  float fVar2;
   void *clippedText [4];
   undefined4 clipStub;
   uint clipCap;
@@ -485,33 +484,33 @@ void ChatWidget_measureChatText(undefined4 text,undefined4 lineIndex,undefined4 
   savedExceptionList = ExceptionList;
   stackCookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
   ExceptionList = &savedExceptionList;
-  EnterCriticalSection((LPCRITICAL_SECTION)(self + 0x10c));
-  TextRender_configureSize(size,arg5,arg6,arg7,arg3,param_12);
-  scaleY = size / *(float *)(self + 0xe4);
-  size = size / *(float *)(self + 0xe0);
+  EnterCriticalSection((LPCRITICAL_SECTION)((int)this + 0x10c));
+  TextRender_configureSize(this,size,arg5,arg6,arg7,arg3,(char)param_12);
+  fVar1 = size / *(float *)((int)this + 0xe4);
+  fVar2 = size / *(float *)((int)this + 0xe0);
   if ((char)param_12 != '\0') {
-    arg8 = arg8 / size;
+    arg8 = arg8 / fVar2;
   }
   if ((flags & 0x10) == 0) {
-    Font_measureTextBlock(text,lineIndex,minOut,maxOut,flags);
+    Font_measureTextBlock(this,param_1,param_2,minOut,maxOut,flags);
   }
   else {
     clipCap = 7;
     clipStub = 0;
     clippedText[0] = (void *)((uint)clippedText[0] & 0xffff0000);
-    u16string_replaceRange(text,0,0xffffffff);
+    u16string_replaceRange(clippedText,param_1,0,0xffffffff);
     ehState = 0;
-    TextRender_layoutAndWrap(clippedText,arg8);
-    Font_measureTextBlock(clippedText,lineIndex,minOut,maxOut,flags);
+    TextRender_layoutAndWrap(this,clippedText,arg8);
+    Font_measureTextBlock(this,clippedText,param_2,minOut,maxOut,flags);
     if (7 < clipCap) {
       operator_delete(clippedText[0]);
     }
   }
-  *minOut = *minOut * size;
-  minOut[1] = minOut[1] * scaleY;
-  *maxOut = *maxOut * size;
-  maxOut[1] = maxOut[1] * scaleY;
-  LeaveCriticalSection((LPCRITICAL_SECTION)(self + 0x10c));
+  *minOut = *minOut * fVar2;
+  minOut[1] = minOut[1] * fVar1;
+  *maxOut = *maxOut * fVar2;
+  maxOut[1] = maxOut[1] * fVar1;
+  LeaveCriticalSection((LPCRITICAL_SECTION)((int)this + 0x10c));
   ExceptionList = savedExceptionList;
   __security_check_cookie(stackCookie ^ (uint)&stack0xfffffffc);
   return;
@@ -526,38 +525,39 @@ void ChatWidget_measureChatText(undefined4 text,undefined4 lineIndex,undefined4 
  */
 /* Global::TextRender_configureSize @ 006605c0 */
 
-void TextRender_configureSize(undefined4 size,undefined4 arg2,undefined4 arg3,undefined4 arg4,
-                 undefined4 text,char useKerning)
+void __thiscall
+TextRender_configureSize(void *this,float param_1,float param_2,float param_3,float param_4,float *param_5,
+            char useKerning)
 
 {
-  int self;
-  undefined4 outMin;
-  undefined4 outSize;
-  undefined4 outAdvance;
-  undefined4 outScaleX;
-  undefined4 outScaleY;
+  void *local_1c;
+  float local_18;
+  float local_14;
+  undefined4 *local_10;
+  undefined4 *local_c;
   uint stackCookie;
   
   stackCookie = DAT_0076aa78 ^ (uint)&stack0xfffffffc;
-  if (*(int *)(self + 0xf4) == 0) {
+  if (*(int *)((int)this + 0xf4) == 0) {
     if (useKerning != '\0') {
-      TextRender_computeScaledSize(text,size,arg2,arg3,arg4,&outScaleX,&outMin,&outAdvance,&outSize);
-      Font_setPixelSizeAndCacheGlyphs(outScaleX,outScaleY,outMin);
-      *(undefined4 *)(self + 0xec) = outAdvance;
-      arg4 = outSize;
+      TextRender_computeScaledSize(this,param_5,param_1,param_2,param_3,param_4,(float *)&local_10,
+                   (float *)&local_1c,&local_14,&local_18);
+      Font_setPixelSizeAndCacheGlyphs(this,local_10,local_c,local_1c);
+      *(float *)((int)this + 0xec) = local_14;
+      param_4 = local_18;
       goto LAB_006606cb;
     }
-    TextRender_setTransform(size,arg2,text);
+    TextRender_setTransform(this,param_1,param_2,param_5);
   }
   else {
-    *(undefined4 *)(self + 0xe0) = size;
-    *(undefined4 *)(self + 0xe4) = size;
-    *(undefined4 *)(self + 0xe8) = arg2;
-    *(undefined1 *)(self + 0x108) = 0;
+    *(float *)((int)this + 0xe0) = param_1;
+    *(float *)((int)this + 0xe4) = param_1;
+    *(float *)((int)this + 0xe8) = param_2;
+    *(undefined1 *)((int)this + 0x108) = 0;
   }
-  *(undefined4 *)(self + 0xec) = arg3;
+  *(float *)((int)this + 0xec) = param_3;
 LAB_006606cb:
-  *(undefined4 *)(self + 0xf0) = arg4;
+  *(float *)((int)this + 0xf0) = param_4;
   __security_check_cookie(stackCookie ^ (uint)&stack0xfffffffc);
   return;
 }
@@ -571,16 +571,15 @@ LAB_006606cb:
  */
 /* Global::TextRender_setTransform @ 006606f0 */
 
-void TextRender_setTransform(float size,float arg2,float *matrix)
+void __thiscall TextRender_setTransform(void *this,float size,float arg2,float *matrix)
 
 {
   void *pvVar1;
   uint stackCookie;
   undefined4 **ppuVar3;
-  undefined4 uVar4;
-  undefined4 *glyphSlot;
   int *matrixPtr;
-  int self;
+  undefined4 *glyphSlot;
+  undefined4 uVar6;
   undefined4 *roundedSize;
   double len;
   float dx;
@@ -606,22 +605,22 @@ void TextRender_setTransform(float size,float arg2,float *matrix)
   savedExceptionList = ExceptionList;
   stackCookie = DAT_0076aa78 ^ (uint)&stack0xffffffa0;
   ExceptionList = &savedExceptionList;
-  *(float *)(self + 0x88) = *matrix;
-  *(float *)(self + 0x8c) = matrix[1];
-  *(float *)(self + 0x9c) = matrix[5];
-  *(float *)(self + 0x98) = matrix[4];
-  matrixPtr = (int *)(self + 0x78);
+  *(float *)((int)this + 0x88) = *matrix;
+  *(float *)((int)this + 0x8c) = matrix[1];
+  *(float *)((int)this + 0x9c) = matrix[5];
+  *(float *)((int)this + 0x98) = matrix[4];
+  matrixPtr = (int *)((int)this + 0x78);
   *matrixPtr = (int)(*matrix * 65536.0);
-  *(int *)(self + 0x80) = -(int)(matrix[1] * 65536.0);
-  *(int *)(self + 0x84) = (int)(matrix[5] * 65536.0);
-  *(int *)(self + 0x7c) = -(int)(matrix[4] * 65536.0);
+  *(int *)((int)this + 0x80) = -(int)(matrix[1] * 65536.0);
+  *(int *)((int)this + 0x84) = (int)(matrix[5] * 65536.0);
+  *(int *)((int)this + 0x7c) = -(int)(matrix[4] * 65536.0);
   if (size <= 0.0) {
     ExceptionList = pvVar1;
     return;
   }
-  *(float *)(self + 0xe0) = size;
-  *(float *)(self + 0xe4) = size;
-  *(undefined1 *)(self + 0x108) = 0;
+  *(float *)((int)this + 0xe0) = size;
+  *(float *)((int)this + 0xe4) = size;
+  *(undefined1 *)((int)this + 0x108) = 0;
   faceSizeX = (undefined4 *)(matrix[4] * 0.0 + *matrix);
   dx = *matrix * 0.0 + matrix[4];
   faceSizeY = (undefined4 *)(matrix[5] * 0.0 + matrix[1]);
@@ -636,29 +635,29 @@ void TextRender_setTransform(float size,float arg2,float *matrix)
   if ((float)len <= (float)metric) {
     ppuVar3 = &faceSizeX;
   }
-  *(float *)(self + 0xe8) = (float)*ppuVar3 * arg2;
+  *(float *)((int)this + 0xe8) = (float)*ppuVar3 * arg2;
   roundedSize = (undefined4 *)(int)(size * 64.0 + 0.5);
   metric = roundedSize;
-  FT_Set_Pixel_Sizes(*(undefined4 *)(self + 0xd8),roundedSize,roundedSize,0,0,stackCookie);
-  ChatWidget_setBindTransform(*(undefined4 *)(self + 0xd8),matrixPtr,0);
+  FT_Set_Pixel_Sizes(*(undefined4 *)((int)this + 0xd8),roundedSize,roundedSize,0,0,stackCookie);
+  ChatWidget_setBindTransform(*(undefined4 *)((int)this + 0xd8),matrixPtr,0);
   charData = (int *)0x0;
   local_3c = 0;
   local_38 = 0;
-  vectorInt_resize(4);
+  vectorInt_resize(&charData,4);
   ehState._0_1_ = 0;
   ehState._1_3_ = 0;
   *charData = *matrixPtr;
-  charData[1] = *(int *)(self + 0x7c);
-  charData[2] = *(int *)(self + 0x80);
-  charData[3] = *(int *)(self + 0x84);
+  charData[1] = *(int *)((int)this + 0x7c);
+  charData[2] = *(int *)((int)this + 0x80);
+  charData[3] = *(int *)((int)this + 0x84);
   local_4c = 0;
   faceSizeX = roundedSize;
-  uVar4 = Pair_constructMoveKeyString(vecTmp,&faceSizeX,&charData);
-  std_map_findVecKeyNode(&faceSizeX,uVar4);
+  matrixPtr = (int *)Pair_constructMoveKeyString(vecTmp,&faceSizeX,&charData);
+  std_map_findVecKeyNode((void *)((int)this + 0x70),(int *)&faceSizeX,matrixPtr);
   if (allocGuard != (void *)0x0) {
     operator_delete(allocGuard);
   }
-  if (faceSizeX == *(undefined4 **)(self + 0x70)) {
+  if (faceSizeX == *(undefined4 **)((int)this + 0x70)) {
     glyphSlot = operator_new(8);
     ehState._0_1_ = 1;
     if (glyphSlot == (undefined4 *)0x0) {
@@ -668,39 +667,39 @@ void TextRender_setTransform(float size,float arg2,float *matrix)
       *glyphSlot = 0;
       glyphSlot[1] = 0;
       faceSizeX = glyphSlot;
-      uVar4 = rbtree_allocHead24();
-      *glyphSlot = uVar4;
+      uVar6 = rbtree_allocHead24();
+      *glyphSlot = uVar6;
     }
     roundedSize = metric;
-    *(undefined4 **)(self + 200) = glyphSlot;
+    *(undefined4 **)((int)this + 200) = glyphSlot;
     ehState._0_1_ = 0;
     faceSizeX = metric;
     local_4c = 0;
-    uVar4 = Pair_constructMoveKeyString(vecTmp,&faceSizeX,&charData);
+    matrixPtr = (int *)Pair_constructMoveKeyString(vecTmp,&faceSizeX,&charData);
     ehState._0_1_ = 2;
-    glyphSlot = (undefined4 *)std_map_insertOrAssignMoveVal(uVar4);
-    *glyphSlot = *(undefined4 *)(self + 200);
+    matrixPtr = std_map_insertOrAssignMoveVal((void *)((int)this + 0x70),matrixPtr);
+    *matrixPtr = *(int *)((int)this + 200);
     ehState._0_1_ = 0;
     if (allocGuard != (void *)0x0) {
       operator_delete(allocGuard);
     }
   }
   else {
-    *(undefined4 *)(self + 200) = faceSizeX[9];
+    *(undefined4 *)((int)this + 200) = faceSizeX[9];
   }
   if (arg2 <= 0.0) {
-    *(undefined4 *)(self + 0xcc) = 0;
+    *(undefined4 *)((int)this + 0xcc) = 0;
   }
   else {
     faceSizeX = (undefined4 *)(int)(arg2 * 64.0 + 0.5);
     matrixField = roundedSize;
     local_30 = faceSizeX;
-    uVar4 = Pair_constructMoveKeyString(vecTmp,&matrixField,&charData);
-    matrixPtr = (int *)std_map_findVecKeyNode(&faceSizeY,uVar4);
+    matrixPtr = (int *)Pair_constructMoveKeyString(vecTmp,&matrixField,&charData);
+    matrixPtr = (int *)std_map_findVecKeyNode((void *)((int)this + 0x70),(int *)&faceSizeY,matrixPtr);
     if (allocGuard != (void *)0x0) {
       operator_delete(allocGuard);
     }
-    if (*matrixPtr == *(int *)(self + 0x70)) {
+    if (*matrixPtr == *(int *)((int)this + 0x70)) {
       roundedSize = operator_new(8);
       ehState._0_1_ = 3;
       faceSizeY = roundedSize;
@@ -710,26 +709,26 @@ void TextRender_setTransform(float size,float arg2,float *matrix)
       else {
         *roundedSize = 0;
         roundedSize[1] = 0;
-        uVar4 = rbtree_allocHead24();
-        *roundedSize = uVar4;
+        uVar6 = rbtree_allocHead24();
+        *roundedSize = uVar6;
       }
       matrixField = metric;
       local_30 = faceSizeX;
       ehState._0_1_ = 0;
-      *(undefined4 **)(self + 0xcc) = roundedSize;
-      uVar4 = Pair_constructMoveKeyString(vecTmp,&matrixField,&charData);
+      *(undefined4 **)((int)this + 0xcc) = roundedSize;
+      matrixPtr = (int *)Pair_constructMoveKeyString(vecTmp,&matrixField,&charData);
       ehState._0_1_ = 4;
-      roundedSize = (undefined4 *)std_map_insertOrAssignMoveVal(uVar4);
-      *roundedSize = *(undefined4 *)(self + 0xcc);
+      matrixPtr = std_map_insertOrAssignMoveVal((void *)((int)this + 0x70),matrixPtr);
+      *matrixPtr = *(int *)((int)this + 0xcc);
       if (allocGuard != (void *)0x0) {
         operator_delete(allocGuard);
       }
     }
     else {
-      *(undefined4 *)(self + 0xcc) = *(undefined4 *)(*matrixPtr + 0x24);
+      *(undefined4 *)((int)this + 0xcc) = *(undefined4 *)(*matrixPtr + 0x24);
     }
-    ft_stroker_set_params(*(undefined4 *)(self + 0xdc),(int)(*(float *)(self + 0xe8) * 64.0 + 0.5),1,0,0)
-    ;
+    ft_stroker_set_params(*(undefined4 *)((int)this + 0xdc),(int)(*(float *)((int)this + 0xe8) * 64.0 + 0.5),
+                 1,0,0);
   }
   operator_delete(charData);
 }
@@ -743,11 +742,11 @@ void TextRender_setTransform(float size,float arg2,float *matrix)
  */
 /* Global::TextRender_computeScaledSize @ 00660b60 */
 
-void TextRender_computeScaledSize(float *matrix,float size,float arg3,float arg4,float arg5,
-                 float *outSizeVec,float *outAdvance,float *outWidth,float *outHeight)
+void __thiscall
+TextRender_computeScaledSize(void *this,float *matrix,float size,float arg3,float arg4,float arg5,
+            float *outSizeVec,float *outAdvance,float *outWidth,float *outHeight)
 
 {
-  int self;
   double lenX;
   double lenY;
   float basisX;
@@ -755,7 +754,7 @@ void TextRender_computeScaledSize(float *matrix,float size,float arg3,float arg4
   float basisX2;
   float basisY2;
   
-  if (*(int *)(self + 0xf4) != 0) {
+  if (*(int *)((int)this + 0xf4) != 0) {
     *outSizeVec = size;
     outSizeVec[1] = size;
     *outAdvance = arg3;
@@ -805,17 +804,16 @@ void TextRender_computeScaledSize(float *matrix,float size,float arg3,float arg4
  */
 /* Global::TextRender_layoutAndWrap @ 00660d50 */
 
-void TextRender_layoutAndWrap(undefined4 *text,float maxWidth)
+void __thiscall TextRender_layoutAndWrap(void *this,undefined4 *text,float maxWidth)
 
 {
-  undefined2 charCode;
-  uint strFlag;
+  ushort uVar1;
+  uint uVar2;
   undefined4 *textStr;
   float fVar4;
   undefined4 *charPtr;
   int glyph;
   undefined4 uVar7;
-  int self;
   int charIndex;
   float nextWidth;
   int kernPair [2];
@@ -832,16 +830,17 @@ void TextRender_layoutAndWrap(undefined4 *text,float maxWidth)
   wordStart = 0.0f;
   lastSpace = -1;
   scaleY = 1.0f;
-  if (*(int *)(self + 0xf4) != 0) {
-    scaleY = *(float *)(self + 0xe4) / (*(float *)(self + 0x104) - *(float *)(self + 0xfc));
+  if (*(int *)((int)this + 0xf4) != 0) {
+    scaleY = *(float *)((int)this + 0xe4) /
+               (*(float *)((int)this + 0x104) - *(float *)((int)this + 0xfc));
   }
   charIndex = 0;
   if (0 < charCount) {
     do {
       nextWidth = 0.0f;
-      strFlag = textStr[5];
+      uVar2 = textStr[5];
       charPtr = textStr;
-      if (7 < strFlag) {
+      if (7 < uVar2) {
         charPtr = (undefined4 *)*textStr;
       }
       if (*(short *)((int)charPtr + charIndex * 2) == 0x20) {
@@ -851,7 +850,7 @@ LAB_00660e03:
         if (maxWidth <= lineWidth) {
           if (-1 < lastSpace) {
             charPtr = textStr;
-            if (7 < strFlag) {
+            if (7 < uVar2) {
               charPtr = (undefined4 *)*textStr;
             }
             *(undefined2 *)((int)charPtr + lastSpace * 2) = 10;
@@ -862,12 +861,12 @@ LAB_00660e03:
       }
       else {
         charPtr = textStr;
-        if (7 < strFlag) {
+        if (7 < uVar2) {
           charPtr = (undefined4 *)*textStr;
         }
         if (*(short *)((int)charPtr + charIndex * 2) == 10) goto LAB_00660e03;
         charPtr = textStr;
-        if (7 < strFlag) {
+        if (7 < uVar2) {
           charPtr = (undefined4 *)*textStr;
         }
         if ((*(short *)((int)charPtr + charIndex * 2) == 0xd) ||
@@ -875,9 +874,9 @@ LAB_00660e03:
       }
       wordStart = fVar4;
       lastSpace = glyph;
-      strFlag = textStr[5];
+      uVar2 = textStr[5];
       charPtr = textStr;
-      if (7 < strFlag) {
+      if (7 < uVar2) {
         charPtr = (undefined4 *)*textStr;
       }
       if (*(short *)((int)charPtr + charIndex * 2) == 10) {
@@ -886,33 +885,33 @@ LAB_00661027:
       }
       else {
         charPtr = textStr;
-        if (7 < strFlag) {
+        if (7 < uVar2) {
           charPtr = (undefined4 *)*textStr;
         }
         if (*(short *)((int)charPtr + charIndex * 2) == 0xd) goto LAB_00661027;
         charPtr = textStr;
-        if (7 < strFlag) {
+        if (7 < uVar2) {
           charPtr = (undefined4 *)*textStr;
         }
-        charCode = *(undefined2 *)((int)charPtr + charIndex * 2);
-        if (*(int *)(self + 0xf4) == 0) {
-          if (*(char *)(self + 0x108) == '\0') {
-            glyph = Font_rasterizeGlyph3D(*(undefined4 *)(self + 200),charCode,0);
+        uVar1 = *(ushort *)((int)charPtr + charIndex * 2);
+        if (*(int *)((int)this + 0xf4) == 0) {
+          if (*(char *)((int)this + 0x108) == '\0') {
+            glyph = Font_rasterizeGlyph3D(this,*(int **)((int)this + 200),uVar1,'\0');
           }
           else {
-            glyph = Font_rasterizeGlyphBitmap(*(undefined4 *)(self + 200),charCode,0);
+            glyph = Font_rasterizeGlyphBitmap(this,*(int **)((int)this + 200),uVar1,'\0');
           }
         }
         else {
-          glyph = Font_findCachedGlyph3D(charCode);
+          glyph = Font_findCachedGlyph3D(this,uVar1);
         }
         text = (undefined4 *)0x0;
         if (glyph != 0) {
           text = *(undefined4 **)(glyph + 0x10);
         }
         if (charIndex < charCount + -1) {
-          if (*(int *)(self + 0xf4) == 0) {
-            if (*(char *)(self + 0x108) == '\0') {
+          if (*(int *)((int)this + 0xf4) == 0) {
+            if (*(char *)((int)this + 0x108) == '\0') {
               if ((uint)textStr[5] < 8) {
                 charPtr2 = textStr;
                 charPtr = textStr;
@@ -921,14 +920,14 @@ LAB_00661027:
                 charPtr2 = (undefined4 *)*textStr;
                 charPtr = (undefined4 *)*textStr;
               }
-              uVar7 = FT_Get_Char_Index(*(undefined4 *)(self + 0xd8),
+              uVar7 = FT_Get_Char_Index(*(undefined4 *)((int)this + 0xd8),
                                    *(undefined2 *)((int)charPtr + charIndex * 2 + 2),2,kernPair);
-              uVar7 = FT_Get_Char_Index(*(undefined4 *)(self + 0xd8),
+              uVar7 = FT_Get_Char_Index(*(undefined4 *)((int)this + 0xd8),
                                    *(undefined2 *)((int)charPtr2 + charIndex * 2),uVar7);
-              FT_Get_Kerning(*(undefined4 *)(self + 0xd8),uVar7);
+              FT_Get_Kerning(*(undefined4 *)((int)this + 0xd8),uVar7);
               text = (undefined4 *)
-                        (((float)kernPair[0] * *(float *)(self + 0xe0)) /
-                         (float)*(ushort *)(*(int *)(self + 0xd8) + 0x44) + (float)text);
+                        (((float)kernPair[0] * *(float *)((int)this + 0xe0)) /
+                         (float)*(ushort *)(*(int *)((int)this + 0xd8) + 0x44) + (float)text);
             }
             else {
               if ((uint)textStr[5] < 8) {
@@ -939,17 +938,17 @@ LAB_00661027:
                 charPtr2 = (undefined4 *)*textStr;
                 charPtr = (undefined4 *)*textStr;
               }
-              uVar7 = FT_Get_Char_Index(*(undefined4 *)(self + 0xd8),
+              uVar7 = FT_Get_Char_Index(*(undefined4 *)((int)this + 0xd8),
                                    *(undefined2 *)((int)charPtr + charIndex * 2 + 2),0,kernPair);
-              uVar7 = FT_Get_Char_Index(*(undefined4 *)(self + 0xd8),
+              uVar7 = FT_Get_Char_Index(*(undefined4 *)((int)this + 0xd8),
                                    *(undefined2 *)((int)charPtr2 + charIndex * 2),uVar7);
-              FT_Get_Kerning(*(undefined4 *)(self + 0xd8),uVar7);
+              FT_Get_Kerning(*(undefined4 *)((int)this + 0xd8),uVar7);
               text = (undefined4 *)((float)(kernPair[0] >> 6) + (float)text);
             }
           }
-          lineWidth = *(float *)(self + 0xec) + lineWidth;
+          lineWidth = *(float *)((int)this + 0xec) + lineWidth;
         }
-        if (*(char *)(self + 0x108) == '\0') {
+        if (*(char *)((int)this + 0x108) == '\0') {
           nextWidth = (float)text * scaleY + lineWidth;
         }
         else {

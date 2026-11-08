@@ -3,14 +3,12 @@
 
 /* cube::Field::ctor_0 @ 00450c30 */
 
-void cube::Field::ctor_0(void)
+void __thiscall cube::Field::ctor_0(Field *this)
 
 {
-  undefined4 *self;
-  
-  *self = vftable;
-  if ((void *)self[6] != (void *)0x0) {
-    operator_delete((void *)self[6]);
+  *(undefined ***)this = vftable;
+  if (*(void **)(this + 0x18) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x18));
   }
   return;
 }
@@ -20,23 +18,21 @@ void cube::Field::ctor_0(void)
 
 /* cube::Field::vfunc_0 @ 00624700 */
 
-void * cube::Field::vfunc_0(uint flags)
+Field * __thiscall cube::Field::vfunc_0(Field *this,uint flags)
 
 {
-  void *self;
-  
   if ((flags & 2) != 0) {
-    _eh_vector_destructor_iterator_(self,0x20,*(int *)((int)self + -4),ctor_0);
+    _eh_vector_destructor_iterator_(this,0x20,*(int *)(this + -4),ctor_0);
     if ((flags & 1) != 0) {
-      operator_delete__((void *)((int)self + -4));
+      operator_delete__(this + -4);
     }
-    return (void *)((int)self + -4);
+    return this + -4;
   }
-  ctor_0();
+  ctor_0(this);
   if ((flags & 1) != 0) {
-    operator_delete(self);
+    operator_delete(this);
   }
-  return self;
+  return this;
 }
 
 
